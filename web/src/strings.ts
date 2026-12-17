@@ -19,6 +19,10 @@ const STRINGS = {
   asking: { en: 'Checking…', ar: 'جارٍ التحقق…' },
   examples: { en: 'Try one', ar: 'جرّب سؤالًا' },
   replayOn: { en: 'Replaying', ar: 'إعادة تشغيل' },
+  replayNote: {
+    en: 'The city notices are the copy saved at that moment. Maps, parcels and the holiday delay list are read today.',
+    ar: 'إشعارات البلدية هي النسخة المحفوظة في تلك اللحظة، أما الخرائط والعقارات وقائمة تأخيرات العطل فتُقرأ اليوم.',
+  },
   replayExit: { en: 'Back to today', ar: 'العودة إلى اليوم' },
   replayButton: { en: 'Replay 16 Dec at 7:07 PM', ar: 'إعادة 16 ديسمبر الساعة 7:07 مساءً' },
   sources: { en: 'Sources', ar: 'المصادر' },

@@ -66,7 +66,7 @@ function parcelSource(dp: DataProvider): Source {
     kind: 'gis',
     title: `${dp.city.shortName} parcel layer (address and zoning district)`,
     url: dp.city.endpoints.parcels,
-    checkedAt: dp.now().toISOString(),
+    checkedAt: new Date().toISOString(),
   };
 }
 
@@ -245,7 +245,7 @@ export async function trashPickupTool(
       if (live) {
         routeWeekday = live.weekday;
         via = 'live';
-        sources.push({ kind: 'gis', title: `${dp.city.shortName} refuse collection districts`, url: dp.city.endpoints.trashLookupApp, checkedAt: dp.now().toISOString() });
+        sources.push({ kind: 'gis', title: `${dp.city.shortName} refuse collection districts`, url: dp.city.endpoints.trashLookupApp, checkedAt: new Date().toISOString() });
       }
     } catch (e) {
       warnings.push(`The city's map server did not answer (${(e as Error).message}).`);
@@ -338,7 +338,7 @@ export async function resolveDistrict(dp: DataProvider, parcel: ParcelMatch): Pr
   if (parcel.lon !== null && parcel.lat !== null) {
     try {
       map = await zoningAt(dp.fetch, dp.city.endpoints.zoningMap, parcel.lon, parcel.lat);
-      sources.push({ kind: 'gis', title: `${dp.city.shortName} zoning map layer`, url: dp.city.endpoints.zoningMap, checkedAt: dp.now().toISOString() });
+      sources.push({ kind: 'gis', title: `${dp.city.shortName} zoning map layer`, url: dp.city.endpoints.zoningMap, checkedAt: new Date().toISOString() });
     } catch (e) {
       warnings.push(`The zoning map did not answer (${(e as Error).message}), so the district comes from the parcel record.`);
     }

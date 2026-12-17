@@ -119,6 +119,7 @@ export function App() {
         <div className="replay" role="status">
           <span>
             <strong>{s('replayOn', lang)}:</strong> {replayLabel}
+            <span className="replay-note">{s('replayNote', lang)}</span>
           </span>
           <button
             type="button"
