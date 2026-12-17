@@ -1,0 +1,627 @@
+{
+  "city": "sterling-heights",
+  "retrieved": "2026-12-16",
+  "districts": {
+    "R-60": {
+      "code": "R-60",
+      "name": "One Family Residential",
+      "sideYardLeastFt": 5,
+      "sideYardTotalFt": 15,
+      "rearYardFt": 35,
+      "maxHeightFt": 30,
+      "maxHeightStories": 2,
+      "minLotAreaSqft": 7200,
+      "minLotWidthFt": 60,
+      "footnotes": [
+        {
+          "id": "front_setback_measured_from_centerline",
+          "text": "a. Front and street-side setbacks shall be measured from the centerline of each road right-of way (R.O.W.) in accordance with the city's Master Road Plan, as follows:"
+        },
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement or common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 40 feet for major and regional roads and one-half of the actual right-of-way plus 30 feet for all other roads."
+        },
+        {
+          "id": "side_entry_garage_22ft",
+          "text": "Where a side entry garage is to be constructed, the distance between the side lot line and the front entrance of the side entry garage shall not be less than 22 feet."
+        },
+        {
+          "id": "platted_subdivision_shallow_lots",
+          "text": "With the approval of the Planning Department, where the size and the shape of the parcel or the proposed curvilinear road pattern requires greater flexibility in subdivision design, a platted subdivision (except a subdivision developed under the Planned Subdivision Option) may be permitted to contain not more than 15% of all lots with less than the minimum required lot depth. Where such permission is granted, the minimum lot width of such lot shall be increased by two feet in all residential districts for each one foot reduction in lot depth; however, in no case shall the lot depth of the R-60, R-70, R-80, R-90 and R-100 districts be decreased by more than ten feet from the standard noted in section 3.04 above."
+        },
+        {
+          "id": "nonresidential_parking_setback",
+          "text": "9. Parking for uses other than one family dwellings shall be located at least 35 feet from any property line."
+        },
+        {
+          "id": "front_yard_paving_45pct",
+          "text": "14. Except as otherwise provided in this subparagraph, the maximum front yard impervious and hard surface pervious material coverage allowed upon a single family residential site is 45%."
+        },
+        {
+          "id": "nonconforming_lots_of_record",
+          "text": "A. In any district in which single family dwellings are permitted, a single family dwelling and customary accessory buildings may be erected on any single lot of record at the effective date of adoption or amendment of this ordinance; provided that yard setback dimensions and all other requirements not involving area or width, or both, shall conform to the regulations for the district in which such lot is located. Variance to yard requirements may be obtained through approval of the Zoning Board of Appeals."
+        },
+        {
+          "id": "site_condominiums_use_district_setbacks",
+          "text": "D. District requirements. The development of all condominium subdivisions shall observe the applicable yard setback and minimum floor area requirements of the district within which the project is located. The dwelling unit density of the project shall be no greater and spacing no less than would be permitted if the parcel were subdivided for that specific zoning district, pursuant to the Subdivision Control Act, Public Act 288 of 1967, as amended."
+        },
+        {
+          "id": "one_family_cluster_option",
+          "text": "10. Except as provided herein, the area, height and bulk requirements of the applicable residential zoning district shall apply. 11. Yard requirements shall be provided as follows: [followed by building-spacing and centerline-setback tables that replace the normal yards]"
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [],
+      "caveatsAr": [],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 3.04 (R-60)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73428#JD_ZoningSec.3.04",
+        "quote": "Sec. 3.04.A table (R-100 | R-90 | R-80 | R-70 | R-60): \"c. Rear: | 40 | 35 | 35 | 35 | 35\"",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "R-70": {
+      "code": "R-70",
+      "name": "One Family Residential",
+      "sideYardLeastFt": 5,
+      "sideYardTotalFt": 15,
+      "rearYardFt": 35,
+      "maxHeightFt": 30,
+      "maxHeightStories": 2,
+      "minLotAreaSqft": 8400,
+      "minLotWidthFt": 70,
+      "footnotes": [
+        {
+          "id": "front_setback_measured_from_centerline",
+          "text": "a. Front and street-side setbacks shall be measured from the centerline of each road right-of way (R.O.W.) in accordance with the city's Master Road Plan, as follows:"
+        },
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement or common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 40 feet for major and regional roads and one-half of the actual right-of-way plus 30 feet for all other roads."
+        },
+        {
+          "id": "side_entry_garage_22ft",
+          "text": "Where a side entry garage is to be constructed, the distance between the side lot line and the front entrance of the side entry garage shall not be less than 22 feet."
+        },
+        {
+          "id": "platted_subdivision_shallow_lots",
+          "text": "With the approval of the Planning Department, where the size and the shape of the parcel or the proposed curvilinear road pattern requires greater flexibility in subdivision design, a platted subdivision (except a subdivision developed under the Planned Subdivision Option) may be permitted to contain not more than 15% of all lots with less than the minimum required lot depth. Where such permission is granted, the minimum lot width of such lot shall be increased by two feet in all residential districts for each one foot reduction in lot depth; however, in no case shall the lot depth of the R-60, R-70, R-80, R-90 and R-100 districts be decreased by more than ten feet from the standard noted in section 3.04 above."
+        },
+        {
+          "id": "nonresidential_parking_setback",
+          "text": "9. Parking for uses other than one family dwellings shall be located at least 35 feet from any property line."
+        },
+        {
+          "id": "front_yard_paving_45pct",
+          "text": "14. Except as otherwise provided in this subparagraph, the maximum front yard impervious and hard surface pervious material coverage allowed upon a single family residential site is 45%."
+        },
+        {
+          "id": "nonconforming_lots_of_record",
+          "text": "A. In any district in which single family dwellings are permitted, a single family dwelling and customary accessory buildings may be erected on any single lot of record at the effective date of adoption or amendment of this ordinance; provided that yard setback dimensions and all other requirements not involving area or width, or both, shall conform to the regulations for the district in which such lot is located. Variance to yard requirements may be obtained through approval of the Zoning Board of Appeals."
+        },
+        {
+          "id": "site_condominiums_use_district_setbacks",
+          "text": "D. District requirements. The development of all condominium subdivisions shall observe the applicable yard setback and minimum floor area requirements of the district within which the project is located. The dwelling unit density of the project shall be no greater and spacing no less than would be permitted if the parcel were subdivided for that specific zoning district, pursuant to the Subdivision Control Act, Public Act 288 of 1967, as amended."
+        },
+        {
+          "id": "one_family_cluster_option",
+          "text": "10. Except as provided herein, the area, height and bulk requirements of the applicable residential zoning district shall apply. 11. Yard requirements shall be provided as follows: [followed by building-spacing and centerline-setback tables that replace the normal yards]"
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [],
+      "caveatsAr": [],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 3.04 (R-70)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73428#JD_ZoningSec.3.04",
+        "quote": "Sec. 3.04.A table (R-100 | R-90 | R-80 | R-70 | R-60): \"c. Rear: | 40 | 35 | 35 | 35 | 35\"",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "R-80": {
+      "code": "R-80",
+      "name": "One Family Residential",
+      "sideYardLeastFt": 5,
+      "sideYardTotalFt": 15,
+      "rearYardFt": 35,
+      "maxHeightFt": 30,
+      "maxHeightStories": 2,
+      "minLotAreaSqft": 10000,
+      "minLotWidthFt": 80,
+      "footnotes": [
+        {
+          "id": "front_setback_measured_from_centerline",
+          "text": "a. Front and street-side setbacks shall be measured from the centerline of each road right-of way (R.O.W.) in accordance with the city's Master Road Plan, as follows:"
+        },
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement or common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 40 feet for major and regional roads and one-half of the actual right-of-way plus 30 feet for all other roads."
+        },
+        {
+          "id": "side_entry_garage_22ft",
+          "text": "Where a side entry garage is to be constructed, the distance between the side lot line and the front entrance of the side entry garage shall not be less than 22 feet."
+        },
+        {
+          "id": "platted_subdivision_shallow_lots",
+          "text": "With the approval of the Planning Department, where the size and the shape of the parcel or the proposed curvilinear road pattern requires greater flexibility in subdivision design, a platted subdivision (except a subdivision developed under the Planned Subdivision Option) may be permitted to contain not more than 15% of all lots with less than the minimum required lot depth. Where such permission is granted, the minimum lot width of such lot shall be increased by two feet in all residential districts for each one foot reduction in lot depth; however, in no case shall the lot depth of the R-60, R-70, R-80, R-90 and R-100 districts be decreased by more than ten feet from the standard noted in section 3.04 above."
+        },
+        {
+          "id": "nonresidential_parking_setback",
+          "text": "9. Parking for uses other than one family dwellings shall be located at least 35 feet from any property line."
+        },
+        {
+          "id": "front_yard_paving_45pct",
+          "text": "14. Except as otherwise provided in this subparagraph, the maximum front yard impervious and hard surface pervious material coverage allowed upon a single family residential site is 45%."
+        },
+        {
+          "id": "nonconforming_lots_of_record",
+          "text": "A. In any district in which single family dwellings are permitted, a single family dwelling and customary accessory buildings may be erected on any single lot of record at the effective date of adoption or amendment of this ordinance; provided that yard setback dimensions and all other requirements not involving area or width, or both, shall conform to the regulations for the district in which such lot is located. Variance to yard requirements may be obtained through approval of the Zoning Board of Appeals."
+        },
+        {
+          "id": "site_condominiums_use_district_setbacks",
+          "text": "D. District requirements. The development of all condominium subdivisions shall observe the applicable yard setback and minimum floor area requirements of the district within which the project is located. The dwelling unit density of the project shall be no greater and spacing no less than would be permitted if the parcel were subdivided for that specific zoning district, pursuant to the Subdivision Control Act, Public Act 288 of 1967, as amended."
+        },
+        {
+          "id": "one_family_cluster_option",
+          "text": "10. Except as provided herein, the area, height and bulk requirements of the applicable residential zoning district shall apply. 11. Yard requirements shall be provided as follows: [followed by building-spacing and centerline-setback tables that replace the normal yards]"
+        },
+        {
+          "id": "planned_subdivision_option",
+          "text": "1. This option may be utilized by modification of the R-80, R-90 and R-100 single family residential, district standards outlined in this article, subject to the conditions herein imposed. The overall density permitted in these single family residential districts remains substantially the same as is permitted in a conventional subdivision development. Lot table: \"R-100 | 90 | 11,700/130 | 12,150/135\"; \"R-90 | 80 | 10,000/125 | 10,400/130\"; \"R-80 | 70 | 8,750/125 | 8,750/125\" (columns: Zoning District | Minimum Lot Width | Minimum Lot Area/Lot Depth (where lots to rear to common areas) | Minimum Lot Area/Lot Depth (where lots rear rear or rear to side)). Side-yard table: \"R-100 | 10 | 20\"; \"R-90 | 8 | 20\"; \"R-80 | 5 | 15\" (columns: Zoning District | Least Side Yard | Total of Both Side Yards)."
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [],
+      "caveatsAr": [],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 3.04 (R-80)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73428#JD_ZoningSec.3.04",
+        "quote": "Sec. 3.04.A table (R-100 | R-90 | R-80 | R-70 | R-60): \"c. Rear: | 40 | 35 | 35 | 35 | 35\"",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "R-90": {
+      "code": "R-90",
+      "name": "One Family Residential",
+      "sideYardLeastFt": 8,
+      "sideYardTotalFt": 20,
+      "rearYardFt": 35,
+      "maxHeightFt": 30,
+      "maxHeightStories": 2,
+      "minLotAreaSqft": 11700,
+      "minLotWidthFt": 90,
+      "footnotes": [
+        {
+          "id": "front_setback_measured_from_centerline",
+          "text": "a. Front and street-side setbacks shall be measured from the centerline of each road right-of way (R.O.W.) in accordance with the city's Master Road Plan, as follows:"
+        },
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement or common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 40 feet for major and regional roads and one-half of the actual right-of-way plus 30 feet for all other roads."
+        },
+        {
+          "id": "side_entry_garage_22ft",
+          "text": "Where a side entry garage is to be constructed, the distance between the side lot line and the front entrance of the side entry garage shall not be less than 22 feet."
+        },
+        {
+          "id": "platted_subdivision_shallow_lots",
+          "text": "With the approval of the Planning Department, where the size and the shape of the parcel or the proposed curvilinear road pattern requires greater flexibility in subdivision design, a platted subdivision (except a subdivision developed under the Planned Subdivision Option) may be permitted to contain not more than 15% of all lots with less than the minimum required lot depth. Where such permission is granted, the minimum lot width of such lot shall be increased by two feet in all residential districts for each one foot reduction in lot depth; however, in no case shall the lot depth of the R-60, R-70, R-80, R-90 and R-100 districts be decreased by more than ten feet from the standard noted in section 3.04 above."
+        },
+        {
+          "id": "nonresidential_parking_setback",
+          "text": "9. Parking for uses other than one family dwellings shall be located at least 35 feet from any property line."
+        },
+        {
+          "id": "rear_yard_reduction_abutting_private_open_space",
+          "text": "11. The required rear yard may be reduced by five feet in R-100 and R-90 districts where the rear lot abuts a private open space area of not less than 20 feet in depth which is part of the development. This provision shall also apply to the planned plat subdivisions for which tentative preliminary plan approval was granted by the City Council prior to the effective date of this amendment."
+        },
+        {
+          "id": "front_yard_paving_45pct",
+          "text": "14. Except as otherwise provided in this subparagraph, the maximum front yard impervious and hard surface pervious material coverage allowed upon a single family residential site is 45%."
+        },
+        {
+          "id": "nonconforming_lots_of_record",
+          "text": "A. In any district in which single family dwellings are permitted, a single family dwelling and customary accessory buildings may be erected on any single lot of record at the effective date of adoption or amendment of this ordinance; provided that yard setback dimensions and all other requirements not involving area or width, or both, shall conform to the regulations for the district in which such lot is located. Variance to yard requirements may be obtained through approval of the Zoning Board of Appeals."
+        },
+        {
+          "id": "site_condominiums_use_district_setbacks",
+          "text": "D. District requirements. The development of all condominium subdivisions shall observe the applicable yard setback and minimum floor area requirements of the district within which the project is located. The dwelling unit density of the project shall be no greater and spacing no less than would be permitted if the parcel were subdivided for that specific zoning district, pursuant to the Subdivision Control Act, Public Act 288 of 1967, as amended."
+        },
+        {
+          "id": "one_family_cluster_option",
+          "text": "10. Except as provided herein, the area, height and bulk requirements of the applicable residential zoning district shall apply. 11. Yard requirements shall be provided as follows: [followed by building-spacing and centerline-setback tables that replace the normal yards]"
+        },
+        {
+          "id": "planned_subdivision_option",
+          "text": "1. This option may be utilized by modification of the R-80, R-90 and R-100 single family residential, district standards outlined in this article, subject to the conditions herein imposed. The overall density permitted in these single family residential districts remains substantially the same as is permitted in a conventional subdivision development. Lot table: \"R-100 | 90 | 11,700/130 | 12,150/135\"; \"R-90 | 80 | 10,000/125 | 10,400/130\"; \"R-80 | 70 | 8,750/125 | 8,750/125\" (columns: Zoning District | Minimum Lot Width | Minimum Lot Area/Lot Depth (where lots to rear to common areas) | Minimum Lot Area/Lot Depth (where lots rear rear or rear to side)). Side-yard table: \"R-100 | 10 | 20\"; \"R-90 | 8 | 20\"; \"R-80 | 5 | 15\" (columns: Zoning District | Least Side Yard | Total of Both Side Yards)."
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [
+        "The rear yard may be reduced by five feet where the rear lot line abuts a private open space at least 20 feet deep that is part of the development (Section 3.04, note 11)."
+      ],
+      "caveatsAr": [
+        "يمكن تقليل الفناء الخلفي خمسة أقدام إذا كان خط الملكية الخلفي ملاصقًا لمساحة مفتوحة خاصة بعمق 20 قدمًا على الأقل ضمن المشروع السكني (المادة 3.04، الملاحظة 11)."
+      ],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 3.04 (R-90)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73428#JD_ZoningSec.3.04",
+        "quote": "Sec. 3.04.A table (R-100 | R-90 | R-80 | R-70 | R-60): \"c. Rear: | 40 | 35 | 35 | 35 | 35\"",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "R-100": {
+      "code": "R-100",
+      "name": "One Family Residential",
+      "sideYardLeastFt": 10,
+      "sideYardTotalFt": 25,
+      "rearYardFt": 40,
+      "maxHeightFt": 30,
+      "maxHeightStories": 2,
+      "minLotAreaSqft": 14000,
+      "minLotWidthFt": 100,
+      "footnotes": [
+        {
+          "id": "front_setback_measured_from_centerline",
+          "text": "a. Front and street-side setbacks shall be measured from the centerline of each road right-of way (R.O.W.) in accordance with the city's Master Road Plan, as follows:"
+        },
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement or common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 40 feet for major and regional roads and one-half of the actual right-of-way plus 30 feet for all other roads."
+        },
+        {
+          "id": "side_entry_garage_22ft",
+          "text": "Where a side entry garage is to be constructed, the distance between the side lot line and the front entrance of the side entry garage shall not be less than 22 feet."
+        },
+        {
+          "id": "platted_subdivision_shallow_lots",
+          "text": "With the approval of the Planning Department, where the size and the shape of the parcel or the proposed curvilinear road pattern requires greater flexibility in subdivision design, a platted subdivision (except a subdivision developed under the Planned Subdivision Option) may be permitted to contain not more than 15% of all lots with less than the minimum required lot depth. Where such permission is granted, the minimum lot width of such lot shall be increased by two feet in all residential districts for each one foot reduction in lot depth; however, in no case shall the lot depth of the R-60, R-70, R-80, R-90 and R-100 districts be decreased by more than ten feet from the standard noted in section 3.04 above."
+        },
+        {
+          "id": "nonresidential_parking_setback",
+          "text": "9. Parking for uses other than one family dwellings shall be located at least 35 feet from any property line."
+        },
+        {
+          "id": "rear_yard_reduction_abutting_private_open_space",
+          "text": "11. The required rear yard may be reduced by five feet in R-100 and R-90 districts where the rear lot abuts a private open space area of not less than 20 feet in depth which is part of the development. This provision shall also apply to the planned plat subdivisions for which tentative preliminary plan approval was granted by the City Council prior to the effective date of this amendment."
+        },
+        {
+          "id": "front_yard_paving_45pct",
+          "text": "14. Except as otherwise provided in this subparagraph, the maximum front yard impervious and hard surface pervious material coverage allowed upon a single family residential site is 45%."
+        },
+        {
+          "id": "nonconforming_lots_of_record",
+          "text": "A. In any district in which single family dwellings are permitted, a single family dwelling and customary accessory buildings may be erected on any single lot of record at the effective date of adoption or amendment of this ordinance; provided that yard setback dimensions and all other requirements not involving area or width, or both, shall conform to the regulations for the district in which such lot is located. Variance to yard requirements may be obtained through approval of the Zoning Board of Appeals."
+        },
+        {
+          "id": "site_condominiums_use_district_setbacks",
+          "text": "D. District requirements. The development of all condominium subdivisions shall observe the applicable yard setback and minimum floor area requirements of the district within which the project is located. The dwelling unit density of the project shall be no greater and spacing no less than would be permitted if the parcel were subdivided for that specific zoning district, pursuant to the Subdivision Control Act, Public Act 288 of 1967, as amended."
+        },
+        {
+          "id": "one_family_cluster_option",
+          "text": "10. Except as provided herein, the area, height and bulk requirements of the applicable residential zoning district shall apply. 11. Yard requirements shall be provided as follows: [followed by building-spacing and centerline-setback tables that replace the normal yards]"
+        },
+        {
+          "id": "planned_subdivision_option",
+          "text": "1. This option may be utilized by modification of the R-80, R-90 and R-100 single family residential, district standards outlined in this article, subject to the conditions herein imposed. The overall density permitted in these single family residential districts remains substantially the same as is permitted in a conventional subdivision development. Lot table: \"R-100 | 90 | 11,700/130 | 12,150/135\"; \"R-90 | 80 | 10,000/125 | 10,400/130\"; \"R-80 | 70 | 8,750/125 | 8,750/125\" (columns: Zoning District | Minimum Lot Width | Minimum Lot Area/Lot Depth (where lots to rear to common areas) | Minimum Lot Area/Lot Depth (where lots rear rear or rear to side)). Side-yard table: \"R-100 | 10 | 20\"; \"R-90 | 8 | 20\"; \"R-80 | 5 | 15\" (columns: Zoning District | Least Side Yard | Total of Both Side Yards)."
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [
+        "Section 3.04 sets a 40 foot rear yard here, but the Schedule of Regulations in Section 33.05 lists 35 feet, which would allow a deck within 20 feet. The Building Division can say which one it applies.",
+        "The rear yard may be reduced by five feet where the rear lot line abuts a private open space at least 20 feet deep that is part of the development (Section 3.04, note 11)."
+      ],
+      "caveatsAr": [
+        "تحدد المادة 3.04 فناءً خلفيًا بعمق 40 قدمًا هنا، لكن جدول الأنظمة في المادة 33.05 يذكر 35 قدمًا، وهذا يسمح بسطح خشبي حتى 20 قدمًا من الخط. يمكن لقسم البناء أن يحدد أيهما يطبق.",
+        "يمكن تقليل الفناء الخلفي خمسة أقدام إذا كان خط الملكية الخلفي ملاصقًا لمساحة مفتوحة خاصة بعمق 20 قدمًا على الأقل ضمن المشروع السكني (المادة 3.04، الملاحظة 11)."
+      ],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 3.04 (R-100)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73428#JD_ZoningSec.3.04",
+        "quote": "Sec. 3.04.A table (R-100 | R-90 | R-80 | R-70 | R-60): \"c. Rear: | 40 | 35 | 35 | 35 | 35\"",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "R-2": {
+      "code": "R-2",
+      "name": "Two Family Residential",
+      "sideYardLeastFt": 10,
+      "sideYardTotalFt": 20,
+      "rearYardFt": 35,
+      "maxHeightFt": 25,
+      "maxHeightStories": 2,
+      "minLotAreaSqft": 12000,
+      "minLotWidthFt": 100,
+      "footnotes": [
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement or common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 40 feet for major and regional roads and one-half of the actual right-of-way plus (30) feet for all other roads."
+        },
+        {
+          "id": "nonconforming_lots_of_record",
+          "text": "A. In any district in which single family dwellings are permitted, a single family dwelling and customary accessory buildings may be erected on any single lot of record at the effective date of adoption or amendment of this ordinance; provided that yard setback dimensions and all other requirements not involving area or width, or both, shall conform to the regulations for the district in which such lot is located. Variance to yard requirements may be obtained through approval of the Zoning Board of Appeals."
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [],
+      "caveatsAr": [],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 4.04 (R-2)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73503#JD_ZoningSec.4.04",
+        "quote": "\"1. Minimum lot size in square feet: 12,000.\" \"2. Minimum lot dimensions in feet: a. Width: 100. b. Depth: 120.\" \"3. Maximum height of building: a. In stories: 2. b. In feet: 25.\" \"a. Front and street-side setbacks shall be measured from the centerline of each road right-of-way (",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "RM-1": {
+      "code": "RM-1",
+      "name": "Multiple Family Residential",
+      "sideYardLeastFt": 35,
+      "rearYardFt": 35,
+      "maxHeightFt": 30,
+      "maxHeightStories": 2,
+      "footnotes": [
+        {
+          "id": "rm1_max_8_units_per_building",
+          "text": "In the RM-1 District, not more than eight dwelling units shall be permitted per building. This density standard shall not apply to elderly housing developments."
+        },
+        {
+          "id": "front_setback_measured_from_centerline",
+          "text": "a. Front and street-side setbacks shall be measured from the centerline of each road right-of-way (R.O.W.) in accordance with the city's Master Road Plan, as follows:"
+        },
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement of common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 50 feet for secondary, major and regional roads and one-half of the actual right-of-way plus 35 feet for all other roads."
+        },
+        {
+          "id": "see_paragraphs_D_and_G",
+          "text": "Also see paragraphs D and G below. [Sec. 6.04 as published has paragraphs A-E only; there is no paragraph G.]"
+        },
+        {
+          "id": "density_area_excludes_row",
+          "text": "B. The area used for computing dwelling unit density shall be the total site exclusive of any existing public right-of-way of perimeter bounding roads at the time of initial approval."
+        },
+        {
+          "id": "yard_shift_up_to_10ft",
+          "text": "6. To encourage innovative, aesthetically pleasing building arrangement, the minimum perimeter and interior yard spacing requirements may be reduced by up to ten feet upon approval of the Planning Department, provided where the yard space on one side of the building is reduced, the yard space on the opposite side of the building is increased by the same amount. (For example, if a front yard is reduced by ten feet, then the rear yard shall be increased by ten feet.) This reduction shall not apply to those perimeter yards abutting single family zoning districts or public roadways."
+        },
+        {
+          "id": "building_spacing_formula",
+          "text": "D. Except for two family dwellings, the minimum distance between any two buildings shall be governed by the formula noted below, and in no instance shall this distance be less than 30 feet. The minimum distance between two family dwelling structures shall be 20 feet. [formula: S = (LA + LB + 2(HA + HB)) / 6]"
+        },
+        {
+          "id": "fifty_ft_project_yards",
+          "text": "C. Front, side or rear yards for the project of not less than 50 feet shall be provided whenever such yard abuts on major or secondary thoroughfares having a right-of-way width of 86 feet or more as indicated on the Master Road Plan or abuts on a single family residential district, subject to the provisions of section 6.04C6."
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [
+        "Multiple family yards apply to the edge of the whole development, and many units are condominiums whose site plan and master deed set the deck limits."
+      ],
+      "caveatsAr": [
+        "في المجمعات متعددة الأسر تُطبق الأفنية على حدود المشروع كله، وكثير من الوحدات شقق مملوكة (Condominium) يحدد مخططها وصك ملكيتها الرئيسي حدود السطح الخشبي."
+      ],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 6.04 (RM-1)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73619#JD_ZoningSec.6.04",
+        "quote": "Sec. 6.04.C table (columns: RM-1 | RM-2): \"a. In stories | 2 | 2\"; \"b. In feet | 30 | 30\"; \"b. Side | 35 | 35\"; \"c. Rear | 35 | 35\". Unit-type table (columns: Efficiency | 1-BR | 2-BR | 3-BR | 4-BR): \"4. Maximum lot coverage by all buildings | 30% | 30% | 30% | 30% | 30%\". Front ",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "RM-2": {
+      "code": "RM-2",
+      "name": "Multiple Family Residential",
+      "sideYardLeastFt": 35,
+      "rearYardFt": 35,
+      "maxHeightFt": 30,
+      "maxHeightStories": 2,
+      "footnotes": [
+        {
+          "id": "front_setback_measured_from_centerline",
+          "text": "a. Front and street-side setbacks shall be measured from the centerline of each road right-of-way (R.O.W.) in accordance with the city's Master Road Plan, as follows:"
+        },
+        {
+          "id": "freeway_measured_from_row_line",
+          "text": "* Freeways shall be measured from the established right-of-way line."
+        },
+        {
+          "id": "private_road_measured_from_easement",
+          "text": "** In the case of private roads, the front yard setback shall be measured from the road easement of common usage line abutting the subject lot."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus 50 feet for secondary, major and regional roads and one-half of the actual right-of-way plus 35 feet for all other roads."
+        },
+        {
+          "id": "see_paragraphs_D_and_G",
+          "text": "Also see paragraphs D and G below. [Sec. 6.04 as published has paragraphs A-E only; there is no paragraph G.]"
+        },
+        {
+          "id": "density_area_excludes_row",
+          "text": "B. The area used for computing dwelling unit density shall be the total site exclusive of any existing public right-of-way of perimeter bounding roads at the time of initial approval."
+        },
+        {
+          "id": "yard_shift_up_to_10ft",
+          "text": "6. To encourage innovative, aesthetically pleasing building arrangement, the minimum perimeter and interior yard spacing requirements may be reduced by up to ten feet upon approval of the Planning Department, provided where the yard space on one side of the building is reduced, the yard space on the opposite side of the building is increased by the same amount. (For example, if a front yard is reduced by ten feet, then the rear yard shall be increased by ten feet.) This reduction shall not apply to those perimeter yards abutting single family zoning districts or public roadways."
+        },
+        {
+          "id": "building_spacing_formula",
+          "text": "D. Except for two family dwellings, the minimum distance between any two buildings shall be governed by the formula noted below, and in no instance shall this distance be less than 30 feet. The minimum distance between two family dwelling structures shall be 20 feet. [formula: S = (LA + LB + 2(HA + HB)) / 6]"
+        },
+        {
+          "id": "fifty_ft_project_yards",
+          "text": "C. Front, side or rear yards for the project of not less than 50 feet shall be provided whenever such yard abuts on major or secondary thoroughfares having a right-of-way width of 86 feet or more as indicated on the Master Road Plan or abuts on a single family residential district, subject to the provisions of section 6.04C6."
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [
+        "Multiple family yards apply to the edge of the whole development, and many units are condominiums whose site plan and master deed set the deck limits."
+      ],
+      "caveatsAr": [
+        "في المجمعات متعددة الأسر تُطبق الأفنية على حدود المشروع كله، وكثير من الوحدات شقق مملوكة (Condominium) يحدد مخططها وصك ملكيتها الرئيسي حدود السطح الخشبي."
+      ],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 6.04 (RM-2)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73619#JD_ZoningSec.6.04",
+        "quote": "Sec. 6.04.C table (columns: RM-1 | RM-2): \"a. In stories | 2 | 2\"; \"b. In feet | 30 | 30\"; \"b. Side | 35 | 35\"; \"c. Rear | 35 | 35\". Unit-type table (columns: Efficiency | 1-BR | 2-BR | 3-BR | 4-BR): \"4. Maximum lot coverage by all buildings | 30% | 30% | 30% | 30% | 30%\". Front ",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "RM-3": {
+      "code": "RM-3",
+      "name": "Multiple Family Residential (High Rise)",
+      "footnotes": [
+        {
+          "id": "project_yards_and_spacing",
+          "text": "D. The minimum project yards shall be equal to the height of the building, but in no instance shall any project yard setback be less than 50 feet. The minimum distance between any two buildings shall be regulated according to the length and height of such buildings and in no instance shall this distance be less than 30 feet."
+        },
+        {
+          "id": "wider_existing_right_of_way",
+          "text": "If the existing right-of-way is greater than that shown on the Master Road Plan, the front yard setback (or street-side setback) as measured from the centerline of the right-of-way shall be equal to one-half of the actual right-of-way of the street plus the height of the building for all classes of roads. Parking may be permitted to occupy a portion of the required front yard setback, provided it does not encroach into the first 50 feet of the project front yard."
+        },
+        {
+          "id": "six_inch_as_built_tolerance",
+          "text": "D. A building or structure that has been constructed which does not exceed the square footage of the building or structure as shown on the approved plot plan or site plan may project not more than six inches into the required yard area without obtaining a variance to the minimum setback."
+        }
+      ],
+      "caveats": [],
+      "caveatsAr": [],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 7.04 (RM-3)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73725#JD_ZoningSec.7.04",
+        "quote": "\"1. Maximum height of building: a. In stories: None. b. In feet: None.\" \"a. Front and street-side setbacks shall be measured from the centerline of each road right-of-way (R.O.W.) in accordance with the city's Master Road Plan, as specified in the following schedule, plus the hei",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    },
+    "MHP": {
+      "code": "MHP",
+      "name": "Mobile Home Park",
+      "minLotAreaSqft": 5500,
+      "footnotes": [
+        {
+          "id": "state_rules_referenced",
+          "text": "A. Lot size. The mobile home park shall be developed with sites averaging 5,500 square feet per mobile home unit. This 5,500 square feet for any one site may be reduced by 20%, provided that the individual site shall be equal to at least 4,400 square feet. For each square foot of land gained through a reduction of a site below 5,500 square feet, at least an equal amount of land shall be dedicated as open space; but in no case shall the open space and distance requirements be less than that required under R 125.1946, rule 946 and R 125.1941, rules 941 and 944 of the Michigan Administrative Code."
+        }
+      ],
+      "caveats": [],
+      "caveatsAr": [],
+      "source": {
+        "kind": "ordinance",
+        "title": "Zoning Ordinance Section 5.02 (MHP)",
+        "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-73541#JD_ZoningSec.5.02",
+        "quote": "\"A. Lot size. The mobile home park shall be developed with sites averaging 5,500 square feet per mobile home unit. This 5,500 square feet for any one site may be reduced by 20%, provided that the individual site shall be equal to at least 4,400 square feet. For each square foot o",
+        "checkedAt": "2026-12-16T12:00:00Z"
+      }
+    }
+  },
+  "deck": {
+    "maxRearProjectionFt": 15,
+    "conditions": [
+      "The deck does not encroach into any easement.",
+      "The deck conforms with applicable side yard setback requirements.",
+      "The deck is located not less than ten feet from any detached accessory building.",
+      "Any additional structure attached to the deck, such as a gazebo or sauna, shall be located at least ten feet from the principal residential structure.",
+      "The deck and all other appurtenant facilities shall conform with any applicable codes and ordinances."
+    ],
+    "source": {
+      "kind": "ordinance",
+      "title": "Zoning Ordinance Section 28.10.C (decks)",
+      "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-76142#JD_ZoningSec.28.10",
+      "quote": "C. A decorative deck shall be permitted to project not more than 15 feet into the required rear yard or open space, provided the following conditions are met:",
+      "checkedAt": "2026-12-16T12:00:00Z"
+    }
+  },
+  "notes": [
+    "A deck may not sit in any easement. Rear utility easements are normally 6 feet on each lot, and lots that back onto a major or secondary road also carry a non-access easement of at least 20 feet, which can keep a deck farther from the line than the zoning number (Subdivision Regulations 4.02.D.1 and 4.03.B.4).",
+    "A corner lot has two front yards, and Section 28.10.C only covers the rear yard.",
+    "Subdivision deed restrictions or an association can be stricter than the ordinance."
+  ]
+}

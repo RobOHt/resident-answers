@@ -161,12 +161,13 @@ export async function facilityStatusTool(
 export interface TrashToolData {
   address: string;
   parcelId: string;
-  routeWeekday: number;
-  routeDay: string;
-  /** "snapshot" when the city's server was down and the copied districts answered. */
+  /** Null when the collection map could not be read; the holiday rule is still filled in. */
+  routeWeekday: number | null;
+  routeDay: string | null;
+  /** "snapshot" when the copied districts answered, "live" when the city's server did. */
   via: 'snapshot' | 'live';
-  pickup: PickupResult;
-  holiday?: { date: string; name: string; listed: boolean; delay?: RefuseDelay; pickup: PickupResult };
+  pickup: PickupResult | null;
+  holiday?: { date: string; name: string; listed: boolean; delay?: RefuseDelay; pickup: PickupResult | null };
   upcomingDelays: RefuseDelay[];
   rules: string[];
 }
@@ -230,9 +231,24 @@ export async function trashPickupTool(
     }
   }
   if (routeWeekday === null) {
+    // The address is real but the district map is out of reach. The holiday rule is still useful, so it is
+    // returned for every route instead of an error.
+    const holidayDelay = input.holiday && refuse ? refuse.delays.find((d) => d.date === input.holiday!.date) : undefined;
+    if (refuse) sources.push({ kind: 'schedule', title: `${dp.city.shortName} Refuse Collection page, holiday delays`, url: refuse.url, checkedAt: refuse.checkedAt, quote: holidayDelay?.ruleVerbatim });
     return {
       ok: false,
-      error: `I found ${parcel.address}, but not its collection district. The city's own lookup is at ${dp.city.endpoints.trashLookupApp}.`,
+      error: `I found ${parcel.address}, but the city's collection map is not answering right now, so I can't tell its pickup day. The city's own lookup is ${dp.city.endpoints.trashLookupApp}.`,
+      data: {
+        address: parcel.address,
+        parcelId: parcel.parcelId,
+        routeWeekday: null,
+        routeDay: null,
+        via: 'snapshot',
+        pickup: null,
+        holiday: input.holiday ? { date: input.holiday.date, name: input.holiday.name, listed: Boolean(holidayDelay), delay: holidayDelay, pickup: null } : undefined,
+        upcomingDelays: (refuse?.delays ?? []).filter((d) => diffDays(today(dp), d.date) >= 0 && diffDays(today(dp), d.date) <= 45),
+        rules: refuse?.rules.map((r) => r.text) ?? [],
+      },
       sources,
       warnings,
     };

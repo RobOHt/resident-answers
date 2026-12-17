@@ -131,6 +131,22 @@ describe('answers for the questions askSterling missed on 16 December 2026', () 
     expect(s.details.join(' ')).toContain('it stays on **Wednesday, December 23**');
   });
 
+  it('says so when the collection map is down, and still gives the holiday rule', async () => {
+    const dp = provider(WEDNESDAY_EVENING);
+    const down = {
+      ...dp,
+      trashDistricts: async () => null,
+      fetch: async (url: string) => (url.includes('Trash_Collection') ? { ok: false, status: 500, text: async () => 'error', json: async () => ({}) } : parcelFetch(url)),
+    };
+    const a = await answerQuestion(down, 'What day is my trash picked up at 40555 Utica Road? Does Christmas change it?');
+    const s = a.sections[0];
+    expect(s.tone).toBe('warn');
+    expect(s.headline).toContain("collection map is not answering right now");
+    expect(s.headline).not.toMatch(/Wednesday|Monday|Tuesday|Thursday|Friday/);
+    expect(s.details.join(' ')).toContain('Friday routes move to **Saturday, December 26**');
+    expect(s.links.some((l) => l.url === STERLING_HEIGHTS.endpoints.trashLookupApp)).toBe(true);
+  });
+
   it('asks for an address when the question needs one', async () => {
     const a = await answerQuestion(provider(WEDNESDAY_EVENING), 'What day is my trash picked up?');
     expect(a.needsAddress).toBe(true);

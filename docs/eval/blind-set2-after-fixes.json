@@ -1,0 +1,369 @@
+{
+  "tag": "set2-after-fixes",
+  "set": "understanding-blind-2.json",
+  "ranAt": "2026-12-17T01:12:56.424Z",
+  "passed": 60,
+  "total": 60,
+  "rows": [
+    {
+      "question": "are the city offices open tomorrow or are you guys already off for the holidays",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "شوكت تجي سيارة الزبالة لبيتنا؟ عنواننا 38150 Sandwood Drive",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "what's the required rear setback for a deck?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "how do i get a business license to sell cakes out of my house",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "المكتبة العامة فاتحة يوم السبت؟ ولأي ساعة؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What zoning district is 2875 16 1/2 Mile Rd in?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What's closed on Christmas Day, and does my garbage pickup get pushed back a day?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "أريد أسوي سياج حول الحديقة، أحتاج إجازة بناء لو لا؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "dpw hours sat",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "the garbage truck cracked my recycling cart at 38720 Moers, how do I get a new one?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "شو الأماكن التابعة للمدينة اللي بتكون مسكّرة يوم راس السنة؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Do I need a permit to replace my roof? Just a tear-off and new shingles, nothing structural.",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Hello, my mother attends programs at the Senior Center most days. Will it be open on Christmas Eve, and what about the day after Christmas? Thank you so much.",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "ما هو تصنيف التقسيم (zoning) للعقار الكائن في 33860 Van Dyke Ave؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "garbadge day for 8650 18 Mile Rd?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "متى سيعقد مجلس استئناف التقسيم (Zoning Board of Appeals) اجتماعه القادم؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Do I need a permit to build a deck, and how close to the property line can it go?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "is the libary open on xmas eve",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "ما هي ساعات عمل محكمة المقاطعة 41-A يوم ٢٤ ديسمبر؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "When is the next Zoning Board of Appeals meeting?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "anything shut down tomorrow bc of the snowstorm?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "ناوي أعمل deck ورا البيت، بدي رخصة؟ وقديش لازم يبعد عن حدود الأرض؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Good morning, could you please tell me what time the City Clerk's office opens on Monday? I need to drop off some paperwork. Thank you!",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Thinking about putting in an above-ground pool next summer, is a permit required for that?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "أي يوم بيجمعوا إعادة التدوير عند ٤١٢٠٠ Ryan Rd؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Can I drop off old TVs at the electronics recycling event on Saturday?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "what's the zoning at 37900 Mound Road and can I put up a 6 foot privacy fence there without a permit",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "مركز كبار السن فاتح باچر لو عطلة؟ أمي تروح له كل يوم",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "hi i just moved into 39821 Brightmore Dr and have no idea what day recyling goes out, also do they still take yard waste in the winter or is that done for the year",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What time does the conservatory close today?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "كيف فيني ادفع فاتورة المي أونلاين؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What is my house zoned? I assume residential but want to double check",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What city facilities will be closed on Christmas Eve?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "ما هي أقل مسافة مسموح بها بين السطح الخشبي في الفناء الخلفي وخط حدود الأرض الخلفي؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "is the treasurers office open dec 31st? want to pay my winter tax bill before the end of the year",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Does the city have a list of licensed contractors who build decks?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "البلدية فاتحة يوم الخميس؟ وكمان بدي أعرف إذا الزبالة رح تتأخر الأسبوع الجاي بسبب عيد الميلاد",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "do i need a permit for one of those 8x10 sheds from home depot",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "is the athletic hub open on MLK day? kids are off school and want to shoot hoops",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل أحتاج إلى تصريح لتوسيع ممر السيارات أمام منزلي؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "My address is 41250 Dodge Park Road. What zoning district am I in, and what's the minimum distance between a deck and the rear lot line?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Are there any open jobs at the library? looking for part time work",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل مكتب الجوازات مفتوح غداً؟ أريد أن أقدّم طلب جواز سفر لابني.",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "New Year's Day is a Friday — does that push my Friday trash pickup to Saturday?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Building department open next Thursday? need to ask an inspector something",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "لازم طلّع رخصة للكلب؟ وقديش بتكلّف؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "zonning for 36047 heatherwood ct",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "any holiday closures or notices I should know about this week?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل توجد أي إغلاقات أو إشعارات تخص مرافق المدينة يوم ٣١/١٢؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Is the 41A District Court open on the 28th? I have a court date and want to make sure they aren't closed between the holidays",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Do I need a permit to replace my furnace and water heater?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "عنوان بيتنا ٣٧٦٠٠ Dequindre Rd، شنو الزوننغ مالته؟ سكني لو تجاري؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Is City Hall open the day after Christmas? And is trash pickup delayed that week?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Are the library and the comunity center both open this Saturday?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "حاوية الزبالة مالتنا انكسرت، شلون نبدلها؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What day is trash day at 11820 Clinton River Rd, and how is that address zoned?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Are the municipal offices closed for Thanksgiving?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "الـ Nature Center رح يكون فاتح بعيد الشكر؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "how much is it to get a second garbage cart? we have a big family",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "can i build my deck right up to the back property line or does it have to be a certain distance away",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    }
+  ]
+}

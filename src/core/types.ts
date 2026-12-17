@@ -167,6 +167,10 @@ export interface DistrictRules {
   minLotAreaSqft?: number;
   minLotWidthFt?: number;
   footnotes: { id: string; text: string }[];
+  /** Conflicts or exceptions the resident should know about, in plain words. */
+  caveats?: string[];
+  /** The same caveats in Arabic, in the same order. */
+  caveatsAr?: string[];
   source: Source;
 }
 
@@ -186,6 +190,7 @@ export interface PermitRule {
   project: string;
   required: 'yes' | 'no' | 'conditional' | 'unknown';
   summary: string;
+  summaryAr?: string;
   conditions?: string;
   documents: { title: string; url: string }[];
   sources: Source[];

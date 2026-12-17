@@ -11,7 +11,7 @@ import { fetchRefuse } from './fetch-refuse';
 import { fetchStreets, fetchTrashDistricts } from './fetch-gis';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { readData, ROOT, writeData } from './http';
+import { DATA_DIR, readData, ROOT, writeData } from './http';
 
 const EVENT_CACHE = join(ROOT, '.cache', 'calendar-events.json');
 
@@ -79,7 +79,8 @@ async function main() {
       const changed = writeData('trash-districts.json', t, ['snapshotAt']);
       record('trash', 'Refuse collection districts', true, undefined, changed);
     } catch (e) {
-      record('trash', 'Refuse collection districts', false, `${(e as Error).message} (kept the last good copy)`);
+      const kept = existsSync(join(DATA_DIR, 'trash-districts.json')) ? 'kept the last good copy' : 'no copy yet, so trash answers say the map is down';
+      record('trash', 'Refuse collection districts', false, `${(e as Error).message} (${kept})`);
     }
   }
 

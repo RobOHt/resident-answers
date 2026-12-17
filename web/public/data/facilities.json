@@ -10,9 +10,11 @@
         "city hall",
         "city offices?",
         "municipal offices?",
-        "clerk(?:'s)? office",
-        "treasurer(?:'s)? office",
-        "building department"
+        "(?:city )?clerk(?:'?s)? office",
+        "treasur(?:er|y)(?:'?s)? office",
+        "building department",
+        "assessing office",
+        "passport office"
       ],
       "aliasesAr": [
         "مبنى البلدية",

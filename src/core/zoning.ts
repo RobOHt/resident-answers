@@ -13,6 +13,11 @@ export interface DeckAnswer {
   minFromRearLotLineFt: number;
   sideYardLeastFt?: number;
   conditions: string[];
+  /** Exceptions for this district, such as a conflict between two sections. */
+  caveats: string[];
+  caveatsAr: string[];
+  /** Notes that apply to every deck (easements, corner lots, deed restrictions). */
+  notes: string[];
   sources: Source[];
 }
 
@@ -42,6 +47,9 @@ export function deckRule(ordinance: OrdinanceFile, district: string | null): Dec
       minFromRearLotLineFt: Math.max(0, rules.rearYardFt - projection),
       sideYardLeastFt: rules.sideYardLeastFt,
       conditions: ordinance.deck.conditions,
+      caveats: rules.caveats ?? [],
+      caveatsAr: rules.caveatsAr ?? [],
+      notes: ordinance.notes,
       sources: [rules.source, ordinance.deck.source],
     },
   };

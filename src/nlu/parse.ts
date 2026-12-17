@@ -35,8 +35,12 @@ const TRASH_DAY_EN = /\b(?:trash|garbage|refuse|recycling|pick[- ]?up|collection
 const SCHEDULE_EN = /\b(when|what day|which day|days?|schedule|picked up|pick[- ]?up(?!\s+(?:a|an|my|the|some)\b)|collected|collection|delay(?:ed|s)?|shift(?:ed|s)?|mov(?:e|ed|es)|chang(?:e|ed|es)|come|comes|coming|this week|next week|tomorrow|today|holiday)\b/i;
 // "جمع" alone is avoided on purpose: it is part of "الجمعة" (Friday).
 const TRASH_AR = /القمامة|القمامه|النفايات|الزبالة|زبالة|الزباله|إعادة التدوير|اعادة التدوير|التدوير|مخلفات الحديقة|الحاويات|الحاوية|البراميل|جمع القمامة|جمع النفايات/u;
+// As in English, a trash word needs a word about the schedule ("a broken bin" is not a pickup question).
+// Includes the Iraqi and Levantine "when" (شوكت، إمتى، وقتيش) and "take away" (يشيلون، ياخذون).
+const SCHEDULE_AR = /متى|شوكت|شوقت|إمتى|امتى|ايمتى|إيمتى|أيمتى|وقتيش|متين|يوم|أيام|ايام|موعد|مواعيد|جدول|يمر|يمرون|تمر|يجي|يجون|تجي|يأخذ|ياخذ|يشيل|يشيلون|يلم|يجمع|تجمع|تُجمع|جمع|يتأخر|يتاخر|تأخير|تاخير|يتغير|تتغير|تغيير|الأسبوع|الاسبوع|العطلة|عطلة|العيد|عيد|الجمعة|السبت|الأحد|الاحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الاربعاء|الخميس|غدا|بكرة|بكره|باچر|باجر/u;
 
-const STATUS_EN = /\b(open|opened|opening|closed|close|closing|closure|hours|in[- ]service|operating|staffed|drop (?:off|by)|go to|visit)\b/i;
+// "open jobs" or "open house" describe something else that is open, not the building.
+const STATUS_EN = /\b(open(?!\s+(?:jobs?|positions?|roles?|vacanc(?:y|ies)|house|enrollment|registration|records?|data|mic|swim|skate|gym)\b)|opened|opening|closed|close|closing|closure|hours|in[- ]service|operating|staffed|drop (?:off|by)|go to|visit)\b/i;
 // Modern Standard Arabic plus common Levantine and Iraqi forms ("فاتح", "مسكر", "بيفتح").
 const STATUS_AR = /مفتوح|مفتوحة|مفتوحين|يفتح|تفتح|بيفتح|بتفتح|فاتح|فاتحة|فاتحين|مغلق|مغلقة|يغلق|تغلق|مسكر|مسكرة|مسكرين|يسكر|بيسكر|مقفل|مقفلة|دوام|يداوم|ساعات|مواعيد|أوقات|اوقات|يعمل|تعمل|شغال|شغالة/u;
 const CLOSED_EN = /\b(closed|closures?|shut)\b/i;
@@ -49,13 +53,15 @@ const DISTANCE_EN = /\b(property line|lot line|setbacks?|how (?:close|far)|dista
 const DISTANCE_AR = /حدود|خط الملكية|خط الأرض|الحد الخلفي|كم يبعد|كم يجب أن يبعد|المسافة|مسافة|قريب|بعيد/u;
 
 const PERMIT_EN = /\bpermits?\b|\bdo i need (?:a |an |to (?:get|apply|file) )?(?:permit|approval|license)|\bneed approval\b/i;
-const PERMIT_AR = /تصريح|ترخيص|رخصة|إذن|اذن|موافقة/u;
+// Iraqi Arabic says "إجازة بناء" for a building permit; "إجازة" alone also means a holiday, so it needs "بناء" or a verb of need.
+const PERMIT_AR = /تصريح|ترخيص|رخصة|إذن|اذن|موافقة|إجازة بناء|اجازة بناء|(?:أحتاج|احتاج|نحتاج|يحتاج|تحتاج|لازم|يلزم|يلزمني|يلزمنا)\s+(?:إلى\s+|الى\s+)?(?:إجازة|اجازة)/u;
 
 // "district" alone would also match "district court", and a zoning board meeting is not a parcel question.
 const ZONING_EN = /\b(zoning|zoned|zone)\b|\bdistrict\b(?!\s+court)/i;
 const ZONING_NOT_PARCEL_EN = /\bzoning (?:board|commission|appeals?|ordinance (?:change|amendment)|meeting)|board of (?:zoning )?appeals|planning commission/i;
 const ZONING_ASK_EN = /\bwhat (?:zone|zoning)|\bwhich (?:zone|zoning)|\bzoned\b|\bzoning (?:district|of|for)\b|\b(?:my|our|the) (?:house|home|property|lot|parcel|land)\b/i;
-const ZONING_AR = /تقسيم المناطق|التصنيف|المنطقة التنظيمية|زونينغ|زوننج|التنظيم/u;
+// Arabic speakers often borrow the English word ("الزوننغ"), or ask whether a lot is residential or commercial.
+const ZONING_AR = /تقسيم المناطق|التصنيف|المنطقة التنظيمية|زونينغ|زوننج|زوننغ|زونينج|زونق|التنظيم|سكني(?:ة)?\s+(?:أو|او|لو|ولا|وإلا)\s+تجاري(?:ة)?|تجاري(?:ة)?\s+(?:أو|او|لو|ولا|وإلا)\s+سكني(?:ة)?/u;
 
 const NOTICES_EN = /\b(closures?|anything closed|what(?:'s| is| are) closed|alerts?|notices?|announcements?)\b/i;
 const NOTICES_AR = /إغلاقات|اغلاقات|إشعارات|اشعارات|تنبيهات|إعلانات|اعلانات/u;
@@ -70,9 +76,9 @@ export function stripArabicMarks(text: string): string {
 const VOCAB = [
   'community', 'library', 'conservatory', 'athletic', 'district', 'treasurer', 'department', 'recycling', 'recycle',
   'garbage', 'rubbish', 'collection', 'christmas', 'thanksgiving', 'tomorrow', 'wednesday', 'thursday', 'saturday',
-  'property', 'driveway', 'holiday', 'memorial', 'independence', 'permit', 'center',
+  'property', 'driveway', 'holiday', 'memorial', 'independence', 'permit', 'center', 'zoning',
 ];
-const KEEP = new Set(['garage', 'garages', 'properly', 'closer', 'closet', 'opened', 'opener', 'centre', 'centres', 'permits', 'holidays', 'recycled', 'recycles', 'collections', 'districts', 'libraries', 'centers', 'departments']);
+const KEEP = new Set(['garage', 'garages', 'properly', 'closer', 'closet', 'opened', 'opener', 'centre', 'centres', 'permits', 'holidays', 'recycled', 'recycles', 'collections', 'districts', 'libraries', 'centers', 'departments', 'toning', 'honing', 'boning', 'coning', 'zonings', 'zoned']);
 
 function damerauAtMost(a: string, b: string, max: number): boolean {
   if (Math.abs(a.length - b.length) > max) return false;
@@ -124,8 +130,8 @@ export function parseQuestion(rawText: string, todayYmd: string, streets: Street
   const intents: Intent[] = [];
   const statusWords = has(STATUS_EN, text) || has(STATUS_AR, text);
 
-  // Trash pickup: an English trash word plus a schedule word (or "trash day"), or any Arabic trash word.
-  const trash = (has(TRASH_EN, text) && has(SCHEDULE_EN, text)) || has(TRASH_DAY_EN, text) || has(TRASH_AR, text);
+  // Trash pickup: a trash word plus a schedule word, in either language, or a set phrase like "trash day".
+  const trash = (has(TRASH_EN, text) && has(SCHEDULE_EN, text)) || has(TRASH_DAY_EN, text) || (has(TRASH_AR, text) && has(SCHEDULE_AR, text));
 
   const deck = has(DECK_EN, text) || has(DECK_AR, text);
   const distance = has(DISTANCE_EN, text) || has(DISTANCE_AR, text);

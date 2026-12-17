@@ -150,10 +150,13 @@ export function findDates(rawText: string, today: string, opts: FindDatesOptions
     if (isYmd(d)) add({ date: d, text: m[0], index: m.index!, kind: 'absolute' }, m.index!, m.index! + m[0].length);
   }
 
-  // US numeric dates: 12/17 or 12/17/2026.
+  // Numeric dates: 12/17 or 12/17/2026 in the US order. "31/12" can only be day first, and Arabic writers
+  // put the day first, so an Arabic question reads 3/12 as the 3rd of December.
+  const arabicText = /[\u0600-\u06FF]/.test(text);
   for (const m of text.matchAll(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?![\d/])/g)) {
-    const month = +m[1];
-    const day = +m[2];
+    let month = +m[1];
+    let day = +m[2];
+    if ((month > 12 && day <= 12) || (arabicText && day <= 12)) [month, day] = [day, month];
     if (month < 1 || month > 12 || day < 1 || day > 31) continue;
     const d = m[3] ? ymd(normalizeYear(+m[3]), month, day) : placeYear(month, day, today, mode);
     if (d && isYmd(d)) add({ date: d, text: m[0], index: m.index!, kind: 'absolute' }, m.index!, m.index! + m[0].length);
@@ -209,6 +212,17 @@ export function findDates(rawText: string, today: string, opts: FindDatesOptions
     }
   }
 
+  // "on the 28th" with no month: the next 28th, this month or the next. "the 2nd floor" is not a date.
+  for (const m of text.matchAll(/\b(?:on\s+(?:the\s+)?|the\s+)(\d{1,2})(?:st|nd|rd|th)\b(?!\s+(?:floor|street|st|ave|avenue|time|grade|shift|place|week|day|ward|district|amendment|row|lot|mile))/gi)) {
+    const day = +m[1];
+    if (day < 1 || day > 31) continue;
+    const { y, m: mo, d: td } = partsOf(today);
+    const date = day >= td ? ymd(y, mo, day) : mo === 12 ? ymd(y + 1, 1, day) : ymd(y, mo + 1, day);
+    if (!isYmd(date)) continue;
+    const start = m.index! + m[0].indexOf(m[1]);
+    add({ date, text: m[0].trim(), index: start, kind: 'absolute' }, m.index!, m.index! + m[0].length);
+  }
+
   // Relative words.
   const relEn: [RegExp, number][] = [
     [/\bday after tomorrow\b/gi, 2],
@@ -247,6 +261,18 @@ export function findDates(rawText: string, today: string, opts: FindDatesOptions
     const end = start + m[2].length;
     if (nearExplicit(start, end)) continue;
     add({ date: resolveWeekday(wd, m[1]), text: m[0].trim(), index: start, kind: 'weekday' }, start, end);
+  }
+  // Bare abbreviations ("dpw hours sat", "open on fri?") count only where they cannot be an English word:
+  // after "on", "this" or "next", or as the last word of the question, and never after "I" or "the".
+  for (const m of text.matchAll(/(?:\b(this|next|coming|on)\s+)?\b(sun|mon|tues?|wed|thur?s?|fri|sat)\b(?![.\-\/'])/gi)) {
+    const start = m.index! + m[0].length - m[2].length;
+    const end = start + m[2].length;
+    const atEnd = /^\s*[?!.]*\s*$/.test(text.slice(end));
+    if (!m[1] && !atEnd) continue;
+    // Not after "I" or "the" ("I sat", "the sun"), and not as the end of a range ("mon-fri").
+    if (/\b(?:i|we|he|she|they|you|it|the|a)\s+$|[-–]\s*$/i.test(text.slice(0, start))) continue;
+    if (nearExplicit(start, end)) continue;
+    add({ date: resolveWeekday(WEEKDAYS_EN[m[2].toLowerCase()], m[1]), text: m[0].trim(), index: start, kind: 'weekday' }, start, end);
   }
   for (const m of text.matchAll(new RegExp(`(?:يوم\\s+)?(${WEEKDAY_AR_ALT})(?:\\s+(القادم|المقبل))?(?![\\p{L}])`, 'gu'))) {
     const wd = WEEKDAYS_AR.find(([re]) => re.test(m[1]))![1];

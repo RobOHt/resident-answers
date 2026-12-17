@@ -38,8 +38,8 @@ const ROWS: Row[] = [
       ar: 'يوم الجمع لكل عنوان موجود في خريطة جمع القمامة لدى البلدية، وقائمة تأخيرات 2026/27 تقول: «عيد الميلاد، الجمعة 25 ديسمبر 2026، تأخير يوم واحد لأيام الجمعة فقط».',
     },
     here: {
-      en: 'Finds the parcel, reads its collection district, and applies this year’s delay list, so a Wednesday route stays on Wednesday, Dec 23.',
-      ar: 'يجد العقار، ويقرأ منطقة الجمع، ويطبق قائمة تأخيرات هذا العام، فيبقى جمع الأربعاء يوم الأربعاء 23 ديسمبر.',
+      en: 'Finds the parcel, reads its collection district from the city’s map, and applies this year’s delay list, where only Friday routes move, to Saturday, Dec 26. If the map is down, it says so instead of guessing.',
+      ar: 'يجد العقار، ويقرأ منطقة الجمع من خريطة البلدية، ويطبق قائمة تأخيرات هذا العام، حيث ينتقل جمع يوم الجمعة وحده إلى السبت 26 ديسمبر. وإذا كانت الخريطة متوقفة يقول ذلك بدل التخمين.',
     },
   },
   {

@@ -86,3 +86,25 @@ describe('more date forms', () => {
     expect(first('مركز كبار السن فاتح باچر؟')).toBe('2026-12-17');
   });
 });
+
+describe('forms found by the second blind set', () => {
+  it('reads a bare ordinal day as the next such day', () => {
+    expect(first('Is the court open on the 28th?')).toBe('2026-12-28');
+    expect(first('open on the 3rd?')).toBe('2027-01-03');
+    expect(findDates('meet me on the 2nd floor', TODAY)).toHaveLength(0);
+  });
+
+  it('reads day-first numeric dates where they can only be day first, and in Arabic', () => {
+    expect(first('هل توجد إغلاقات يوم ٣١/١٢؟')).toBe('2026-12-31');
+    expect(first('هل المكتبة مفتوحة يوم 3/1؟')).toBe('2027-01-03');
+    expect(first('Is City Hall open 12/31?')).toBe('2026-12-31');
+    expect(first('Is City Hall open 31/12?')).toBe('2026-12-31');
+  });
+
+  it('reads bare weekday abbreviations only where they cannot be words', () => {
+    expect(first('dpw hours sat')).toBe('2026-12-19');
+    expect(first('is the library open on fri?')).toBe('2026-12-18');
+    expect(findDates('I sat in the lobby for an hour', TODAY)).toHaveLength(0);
+    expect(findDates('hours mon-fri', TODAY)).toHaveLength(0);
+  });
+});

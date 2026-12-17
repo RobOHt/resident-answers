@@ -27,7 +27,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
     nameAr: 'مبنى البلدية',
     genderAr: 'm',
     aliases: ['city hall', 'city offices?', 'municipal offices?', "(?:city )?clerk(?:'?s)? office", "treasur(?:er|y)(?:'?s)? office", 'building department', 'assessing office', 'passport office'],
-    aliasesAr: ['مبنى البلدية', 'دار البلدية', 'مكاتب البلدية', 'قاعة المدينة', 'سيتي هول', 'البلدية'],
+    aliasesAr: ['مبنى البلدية', 'دار البلدية', 'مكاتب البلدية', 'قاعة المدينة', 'سيتي هول', 'البلدية', 'مكتب الجوازات', 'مكتب جوازات السفر', 'مكتب الكاتب', 'مكتب كاتب المدينة', 'مكتب الخزينة', 'مكتب أمين الخزينة', 'مكتب التقييم'],
   },
   {
     id: 'dpw',

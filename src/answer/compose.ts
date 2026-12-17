@@ -4,7 +4,7 @@
  */
 import { titleCaseStreet } from '../core/address';
 import { describeHours, lexiconEntry, type FacilityStatus } from '../core/facilities';
-import { formatCheckedAt, formatClock, formatLongDate, formatShortDate, HOLIDAY_NAMES, WEEKDAYS, ymdInZone } from '../core/time';
+import { addDays, dayInWeek, formatCheckedAt, formatClock, formatLongDate, formatShortDate, HOLIDAY_NAMES, mondayOf, WEEKDAYS, ymdInZone } from '../core/time';
 import {
   cityNoticesTool,
   deckRulesTool,
@@ -207,12 +207,12 @@ function needsAddressSection(lang: Lang, what: string, whatAr: string): AnswerSe
     'info',
     tr(lang, `Which address? ${what} depends on the property.`, `ما هو العنوان؟ ${whatAr} يعتمد على العقار.`),
   );
-  s.details.push(tr(lang, 'Type the house number and street, for example 43260 Fortner Drive.', 'اكتب رقم المنزل واسم الشارع، مثل 43260 Fortner Drive.'));
+  s.details.push(tr(lang, 'Type the house number and street, for example 40555 Utica Road (City Hall).', 'اكتب رقم المنزل واسم الشارع، مثل 40555 Utica Road (مبنى البلدية).'));
   return s;
 }
 
 function errorSection(intent: Intent, lang: Lang, r: ToolResult<unknown>): AnswerSection {
-  const s = section(intent, 'error', r.error ?? tr(lang, 'Something went wrong.', 'حدث خطأ.'));
+  const s = section(intent, 'error', r.error ? localize(r.error, lang) : tr(lang, 'Something went wrong.', 'حدث خطأ.'));
   s.sources = dedupeSources(r.sources);
   s.warnings = r.warnings;
   return s;
@@ -222,6 +222,45 @@ export function holidayLabel(id: string | undefined, lang: Lang): string | undef
   if (!id) return undefined;
   const h = HOLIDAY_NAMES[id as keyof typeof HOLIDAY_NAMES];
   return h ? h[lang] : undefined;
+}
+
+/** "Monday, Tuesday and Friday", or the Arabic equivalent. */
+function listJoin(items: string[], lang: Lang): string {
+  if (lang === 'ar') return items.join(' و');
+  return items.length <= 2 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+/** A holiday name as the city writes it ("Christmas Day"), in the answer's language. */
+function cityHolidayName(name: string, lang: Lang): string {
+  if (lang === 'en') return name;
+  const key = name.trim().toLowerCase().replace(/[’']/g, "'");
+  const hit = Object.values(HOLIDAY_NAMES).find((h) => h.en.toLowerCase() === key || h.en.toLowerCase().replace(/ day$/, '') === key.replace(/ day$/, ''));
+  return hit ? hit.ar : name;
+}
+
+/**
+ * The tools speak English, because their output also goes to agents over MCP. An Arabic answer shows their
+ * errors and warnings in Arabic; anything not listed here stays in English rather than being guessed at.
+ */
+const ARABIC: [RegExp, string][] = [
+  [/^I could not find a (.+?) street address in "(.*)"\. Please give the house number and street, for example (.+)\.$/, 'لم أجد عنوانًا في ستيرلنغ هايتس في «$2». اكتب رقم المنزل واسم الشارع، مثل $3.'],
+  [/^(.+?) is a (.+?) street, but no parcel has that house number\.$/, 'الشارع في $1 موجود في ستيرلنغ هايتس، لكن لا يوجد عقار يحمل هذا الرقم.'],
+  [/^The city's parcel layer did not answer \((.*)\)\.$/, 'طبقة العقارات لدى البلدية لم تستجب ($1).'],
+  [/^The city notices could not be loaded\.$/, 'تعذر تحميل إشعارات البلدية.'],
+  [/^I don't know a city building called "(.*)"\.$/, 'لا أعرف مبنى تابعًا للبلدية باسم «$1».'],
+  [/^The zoning rules could not be loaded\.$/, 'تعذر تحميل قواعد تقسيم المناطق.'],
+  [/^I don't have the city's permit rule for "(.*)"\. The city's permit page is (\S+)\.$/, 'لا تتوفر لدي قاعدة البلدية للتصريح الخاص بـ «$1». صفحة التصاريح لدى البلدية هي $2'],
+  [/^The city's map server did not answer \((.*)\)\.$/, 'خادم الخرائط لدى البلدية لم يستجب ($1).'],
+  [/^The holiday delay list could not be loaded, so holiday changes are not included\.$/, 'تعذر تحميل قائمة تأخيرات العطل، لذلك لا تشمل الإجابة تغييرات العطل.'],
+  [/^The zoning map did not answer \((.*)\), so the district comes from the parcel record\.$/, 'خريطة تقسيم المناطق لم تستجب ($1)، لذلك أُخذ التصنيف من سجل العقار.'],
+  [/^The zoning map shows (\S+) here while the parcel record says (\S+)\. The map is newer, so this uses \S+\.$/, 'تُظهر خريطة تقسيم المناطق التصنيف $1 هنا بينما يذكر سجل العقار $2. الخريطة أحدث، لذلك تعتمد الإجابة على $1.'],
+  [/^This parcel is inside the (.+?) area, where special terms can replace the district's standard yard rules\. The Planning Division can confirm\.$/, 'يقع هذا العقار ضمن منطقة $1، حيث يمكن لشروط خاصة أن تحل محل قواعد الأفنية المعتادة للتصنيف. يمكن لقسم التخطيط التأكيد.'],
+];
+
+export function localize(text: string, lang: Lang): string {
+  if (lang === 'en') return text;
+  for (const [re, ar] of ARABIC) if (re.test(text)) return text.replace(re, ar);
+  return text;
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -287,24 +326,85 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
       if (holidayMention) input.holiday = { date: holidayMention.date, name: holidayLabel(holidayMention.holiday, 'en') ?? holidayMention.text };
       if (plainDate) input.date = plainDate.date;
       else if (week) input.date = week.monday;
-      const r = await traced(trace, 'trash_pickup', { ...input }, () => trashPickupTool(dp, input), (x) => `${x.data!.address}: ${x.data!.routeDay} route, next ${x.data!.pickup.date}`);
-      if (!r.ok || !r.data) {
+      const r = await traced(trace, 'trash_pickup', { ...input }, () => trashPickupTool(dp, input), (x) => `${x.data!.address}: ${x.data!.routeDay} route, next ${x.data!.pickup?.date}`);
+      if (r.data && r.data.routeWeekday === null) {
+        // The address is known but the city's district map is unreachable: say so, and still give this
+        // year's holiday rule for every route.
+        const d = r.data;
+        const s = section(
+          'trash_pickup',
+          'warn',
+          tr(
+            lang,
+            `I found ${d.address}, but the city's collection map is not answering right now, so I can't tell its pickup day.`,
+            `وجدت ${d.address}، لكن خريطة الجمع لدى البلدية لا تستجيب الآن، لذلك لا أستطيع معرفة يوم الجمع.`,
+          ),
+        );
+        const hd = d.holiday?.delay;
+        if (d.holiday && hd) {
+          const hName = holidayLabel(holidayMention?.holiday, lang) ?? d.holiday.name;
+          const hDate = formatLongDate(d.holiday.date, lang);
+          const monday = mondayOf(d.holiday.date);
+          const movedTo = (w: number) => addDays(dayInWeek(monday, w), 1);
+          const days = [...hd.affectedWeekdays].sort((a, b) => a - b);
+          if (days.length >= 5) {
+            s.details.push(
+              tr(
+                lang,
+                `${hName} (${hDate}) delays every pickup that week by one day, from Monday routes on **${formatShortDate(movedTo(1))}** to Friday routes on **${formatShortDate(movedTo(5))}**.`,
+                `${hName} (${hDate}) يؤخر كل أيام الجمع في ذلك الأسبوع يومًا واحدًا، من جمع يوم الاثنين الذي ينتقل إلى **${formatShortDate(movedTo(1), 'ar')}** حتى جمع يوم الجمعة الذي ينتقل إلى **${formatShortDate(movedTo(5), 'ar')}**.`,
+              ),
+            );
+          } else {
+            // Where each delayed route goes that week, so a resident who knows their day can read it off.
+            const moves = days.map((w) =>
+              tr(lang, `${dayName(w, 'en')} routes move to **${formatShortDate(movedTo(w))}**`, `ينتقل جمع يوم ${dayName(w, 'ar')} إلى **${formatShortDate(movedTo(w), 'ar')}**`),
+            );
+            s.details.push(
+              tr(
+                lang,
+                `${hName} (${hDate}) delays only ${listJoin(days.map((w) => dayName(w, 'en')), 'en')} pickups this year, so ${listJoin(moves, 'en')}, and every other day keeps its usual pickup.`,
+                `${hName} (${hDate}) يؤخر الجمع يوم ${listJoin(days.map((w) => dayName(w, 'ar')), 'ar')} فقط هذا العام، ف${moves.join('، و')}، وتبقى بقية الأيام على موعدها المعتاد.`,
+              ),
+            );
+          }
+          s.quotes.push({ text: `${hd.holiday}: ${hd.ruleVerbatim}`, source: tr(lang, 'City refuse collection delays', 'تأخيرات جمع القمامة لدى البلدية') });
+        } else if (d.holiday) {
+          s.details.push(tr(lang, `The city's delay list has no change for ${d.holiday.name}.`, `قائمة التأخيرات لدى البلدية لا تتضمن تغييرًا بسبب ${d.holiday.name}.`));
+        } else {
+          for (const x of d.upcomingDelays) {
+            const affected = listJoin(x.affectedWeekdays.map((w) => dayName(w, lang)), lang);
+            s.details.push(
+              x.affectedWeekdays.length >= 5
+                ? tr(lang, `Coming up: ${x.holiday} (${formatLongDate(x.date)}) moves every pickup one day later that week.`, `قريبًا: ${cityHolidayName(x.holiday, 'ar')} (${formatLongDate(x.date, 'ar')}) يؤخر كل أيام الجمع يومًا واحدًا في ذلك الأسبوع.`)
+                : tr(lang, `Coming up: ${x.holiday} (${formatLongDate(x.date)}) delays only ${affected} pickups by one day.`, `قريبًا: ${cityHolidayName(x.holiday, 'ar')} (${formatLongDate(x.date, 'ar')}) يؤخر الجمع يوم ${affected} فقط يومًا واحدًا.`),
+            );
+          }
+        }
+        s.links.push({ title: tr(lang, "The city's Find My Trash Collection Day map", 'خريطة البلدية لمعرفة يوم الجمع'), url: dp.city.endpoints.trashLookupApp });
+        s.sources = dedupeSources(r.sources);
+        s.warnings = r.warnings;
+        sections.push(s);
+        continue;
+      }
+      if (!r.ok || !r.data || r.data.routeWeekday === null || !r.data.pickup) {
         sections.push(errorSection(intent, lang, r));
         continue;
       }
-      const d = r.data;
+      const d = { ...r.data, routeWeekday: r.data.routeWeekday, pickup: r.data.pickup };
       const route = dayName(d.routeWeekday, lang);
       const s = section(
         'trash_pickup',
         'info',
         tr(lang, `**${route}.** Trash at ${d.address} is picked up on ${route}s.`, `**${route}.** تُجمع القمامة في ${d.address} يوم ${route} من كل أسبوع.`),
       );
-      if (d.holiday) {
+      if (d.holiday && d.holiday.pickup) {
+        const hp = d.holiday.pickup;
         const hName = holidayLabel(holidayMention?.holiday, lang) ?? d.holiday.name;
         const hDate = formatLongDate(d.holiday.date, lang);
         if (d.holiday.delay) {
-          const moved = d.holiday.pickup.delay;
-          const affected = d.holiday.delay.affectedWeekdays.map((w) => dayName(w, lang)).join(lang === 'ar' ? ' و' : ' and ');
+          const moved = hp.delay;
+          const affected = listJoin(d.holiday.delay.affectedWeekdays.map((w) => dayName(w, lang)), lang);
           s.details.push(
             tr(
               lang,
@@ -314,16 +414,16 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
           );
           s.details.push(
             moved
-              ? tr(lang, `Your ${route} pickup that week moves to **${formatShortDate(d.holiday.pickup.date)}**.`, `يُنقل جمعك ليوم ${route} في ذلك الأسبوع إلى **${formatShortDate(d.holiday.pickup.date, 'ar')}**.`)
-              : tr(lang, `Your pickup day is ${route}, so that week it stays on **${formatShortDate(d.holiday.pickup.date)}**.`, `يوم الجمع لديك هو ${route}، لذلك يبقى في ذلك الأسبوع يوم **${formatShortDate(d.holiday.pickup.date, 'ar')}**.`),
+              ? tr(lang, `Your ${route} pickup that week moves to **${formatShortDate(hp.date)}**.`, `يُنقل جمعك ليوم ${route} في ذلك الأسبوع إلى **${formatShortDate(hp.date, 'ar')}**.`)
+              : tr(lang, `Your pickup day is ${route}, so that week it stays on **${formatShortDate(hp.date)}**.`, `يوم الجمع لديك هو ${route}، لذلك يبقى في ذلك الأسبوع يوم **${formatShortDate(hp.date, 'ar')}**.`),
           );
           s.quotes.push({ text: `${d.holiday.delay.holiday}: ${d.holiday.delay.ruleVerbatim}`, source: tr(lang, 'City refuse collection delays', 'تأخيرات جمع القمامة لدى البلدية') });
         } else {
           s.details.push(
             tr(
               lang,
-              `The city's holiday delay list has no change for ${hName} (${hDate}), so pickup that week stays on **${formatShortDate(d.holiday.pickup.date)}**.`,
-              `قائمة التأخيرات لدى البلدية لا تتضمن تغييرًا بسبب ${hName} (${hDate})، لذلك يبقى الجمع في ذلك الأسبوع يوم **${formatShortDate(d.holiday.pickup.date, 'ar')}**.`,
+              `The city's holiday delay list has no change for ${hName} (${hDate}), so pickup that week stays on **${formatShortDate(hp.date)}**.`,
+              `قائمة التأخيرات لدى البلدية لا تتضمن تغييرًا بسبب ${hName} (${hDate})، لذلك يبقى الجمع في ذلك الأسبوع يوم **${formatShortDate(hp.date, 'ar')}**.`,
             ),
           );
         }
@@ -335,7 +435,7 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
             tr(
               lang,
               `Next pickup: **${formatShortDate(p.date)}**, one day late because of ${p.delay.holiday}.`,
-              `الجمع القادم: **${formatShortDate(p.date, 'ar')}**، متأخر يومًا واحدًا بسبب ${p.delay.holiday}.`,
+              `الجمع القادم: **${formatShortDate(p.date, 'ar')}**، متأخر يومًا واحدًا بسبب ${cityHolidayName(p.delay.holiday, 'ar')}.`,
             ),
           );
           s.quotes.push({ text: `${p.delay.holiday}: ${p.delay.ruleVerbatim}`, source: tr(lang, 'City refuse collection delays', 'تأخيرات جمع القمامة لدى البلدية') });
@@ -347,8 +447,8 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
           const affected = x.affectedWeekdays.includes(d.routeWeekday);
           s.details.push(
             affected
-              ? tr(lang, `Coming up: ${x.holiday} moves your ${route} pickup one day later that week.`, `قريبًا: ${x.holiday} يؤخر جمعك ليوم ${route} يومًا واحدًا في ذلك الأسبوع.`)
-              : tr(lang, `Coming up: ${x.holiday} does not change ${route} pickups (${x.ruleVerbatim}).`, `قريبًا: ${x.holiday} لا يغير الجمع يوم ${route} (${x.ruleVerbatim}).`),
+              ? tr(lang, `Coming up: ${x.holiday} moves your ${route} pickup one day later that week.`, `قريبًا: ${cityHolidayName(x.holiday, 'ar')} يؤخر جمعك ليوم ${route} يومًا واحدًا في ذلك الأسبوع.`)
+              : tr(lang, `Coming up: ${x.holiday} does not change ${route} pickups (${x.ruleVerbatim}).`, `قريبًا: ${cityHolidayName(x.holiday, 'ar')} لا يغير الجمع يوم ${route}.`),
           );
         }
       }
@@ -402,9 +502,21 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
             `يشترط التصنيف ${a.district} فناءً خلفيًا بعمق ${a.rearYardFt} قدمًا، وتسمح المادة 28.10 بأن يمتد السطح الخشبي حتى ${a.maxProjectionFt} قدمًا داخل هذا الفناء، فيبقى ${a.minFromRearLotLineFt} قدمًا.`,
           ),
         );
+        // A district exception (such as two sections that disagree) changes the number, so it goes first.
+        const caveats = lang === 'ar' && a.caveatsAr.length === a.caveats.length ? a.caveatsAr : a.caveats;
+        for (const c of caveats) {
+          s.tone = 'warn';
+          s.warnings.push(c);
+        }
         if (a.conditions.length) {
-          s.details.push(tr(lang, 'The ordinance also requires that:', 'ويشترط القانون أيضًا ما يلي:'));
+          s.details.push(tr(lang, 'Section 28.10.C also requires that:', 'وتشترط المادة 28.10.C أيضًا ما يلي (بالإنجليزية كما في القانون):'));
           for (const c of a.conditions) s.details.push(`• ${c}`);
+        }
+        if (a.notes.length && lang === 'en') {
+          s.details.push('Before you build, check:');
+          for (const n of a.notes) s.details.push(`• ${n}`);
+        } else if (a.notes.length) {
+          s.details.push('قبل البناء تحقق من: حقوق الارتفاق (Easements) في الجزء الخلفي من العقار، فقد تكون أعرض من هذه المسافة، وكون العقار على زاوية شارعين، وأي قيود في صك الملكية أو لدى جمعية السكان.');
         }
       } else if (o.kind === 'no-district') {
         s = section(
@@ -434,14 +546,14 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
           ),
         );
       }
-      if (d.permit && d.permit.required !== 'no') {
+      if (d.permit && d.permit.required !== 'no' && !parsed.intents.includes('permit')) {
         s.details.push(
-          tr(lang, `A deck also needs a building permit: ${d.permit.summary}`, `يحتاج السطح الخشبي أيضًا إلى تصريح بناء.`),
+          tr(lang, `A deck also needs a building permit. ${d.permit.summary}`, `يحتاج السطح الخشبي أيضًا إلى تصريح بناء. ${d.permit.summaryAr ?? ''}`.trim()),
         );
         s.links.push(...d.permit.documents);
       }
       s.sources = dedupeSources(r.sources);
-      s.warnings = r.warnings;
+      s.warnings = [...s.warnings, ...r.warnings];
       sections.push(s);
     }
 
@@ -492,9 +604,9 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
         d.required === 'yes'
           ? section('permit', 'yes', tr(lang, `**Yes.** ${en} needs a permit in ${dp.city.shortName}.`, `**نعم.** يحتاج ${ar} إلى تصريح في ${dp.city.shortName}.`))
           : d.required === 'no'
-            ? section('permit', 'no', tr(lang, `**No permit.** ${d.summary}`, `**لا يحتاج إلى تصريح.**`))
-            : section('permit', 'info', tr(lang, `**It depends.** ${d.summary}`, `**يعتمد ذلك على المشروع.**`));
-      if (d.required === 'yes' && d.summary) s.details.push(lang === 'ar' ? '' : d.summary);
+            ? section('permit', 'no', tr(lang, `**No permit needed.**`, `**لا يحتاج إلى تصريح.**`))
+            : section('permit', 'info', tr(lang, `**It depends.**`, `**يعتمد ذلك.**`));
+      s.details.push(lang === 'ar' ? d.summaryAr ?? '' : d.summary);
       if (d.conditions && lang === 'en') s.details.push(d.conditions);
       s.details = s.details.filter(Boolean);
       s.links.push(...d.documents);
@@ -509,8 +621,8 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
       'info',
       tr(
         lang,
-        'This demo answers four kinds of questions: whether a city building is open on a date, your trash day and holiday changes, how close a deck can be to your property line, and whether a project needs a permit.',
-        'يجيب هذا النموذج عن أربعة أنواع من الأسئلة: هل مبنى تابع للبلدية مفتوح في تاريخ معين، ويوم جمع القمامة وتغييرات العطل، وأقرب مسافة يمكن أن يصل إليها السطح الخشبي من حدود العقار، وهل يحتاج مشروع ما إلى تصريح.',
+        'This demo answers a few kinds of questions: whether a city building is open on a date and what the city has announced, your trash day and holiday changes, how your property is zoned, how close a deck can be to your property line, and whether a project needs a permit.',
+        'يجيب هذا النموذج عن أنواع محددة من الأسئلة: هل مبنى تابع للبلدية مفتوح في تاريخ معين وما أعلنته البلدية، ويوم جمع القمامة وتغييرات العطل، وتصنيف عقارك، وأقرب مسافة يمكن أن يصل إليها السطح الخشبي من حدود العقار، وهل يحتاج مشروع ما إلى تصريح.',
       ),
     );
     s.details.push(tr(lang, 'Try one of the example questions.', 'جرّب أحد الأسئلة المقترحة.'));
@@ -522,6 +634,7 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
   for (const s of sections) {
     s.headline = tidy(s.headline);
     s.details = s.details.map(tidy);
+    s.warnings = [...new Set(s.warnings.map((w) => localize(w, lang)))];
   }
 
   return { question, lang, askedAt: now.toISOString(), today: ymdInZone(now, tz), parsed, sections, needsAddress, trace };
