@@ -1,0 +1,34 @@
+{
+  "city": "sterling-heights",
+  "updatedAt": "2026-12-17T00:28:30.549Z",
+  "sources": {
+    "notices": {
+      "name": "City notices",
+      "ok": true,
+      "lastAttempt": "2026-12-17T00:28:30.549Z",
+      "lastSuccess": "2026-12-17T00:28:30.549Z",
+      "changed": true
+    },
+    "refuse": {
+      "name": "Refuse holiday delays",
+      "ok": true,
+      "lastAttempt": "2026-12-17T00:28:30.549Z",
+      "lastSuccess": "2026-12-17T00:28:30.549Z",
+      "changed": true
+    },
+    "trash": {
+      "name": "Refuse collection districts",
+      "ok": false,
+      "lastAttempt": "2026-12-17T00:28:30.549Z",
+      "lastSuccess": null,
+      "error": "HTTP 500 (kept the last good copy)"
+    },
+    "streets": {
+      "name": "Street names",
+      "ok": true,
+      "lastAttempt": "2026-12-17T00:28:30.549Z",
+      "lastSuccess": "2026-12-17T00:28:30.549Z",
+      "changed": true
+    }
+  }
+}
