@@ -28,28 +28,75 @@ export interface ParsedQuestion {
 
 const has = (re: RegExp, s: string) => re.test(s);
 
-const TRASH_EN = /\b(trash|garbage|refuse|rubbish|recycl\w*|yard waste|bulk (?:pick ?up|items?)|trash day|pick[- ]?up day|bins?|carts?)\b/i;
-const TRASH_WEAK_EN = /\b(pick[- ]?up|collection|collected|picked up)\b/i;
+// Trash words alone are not a pickup question ("my trash cart is broken", "recycle a TV at the drop-off event"),
+// so English needs a word about the schedule too, or one of the set phrases like "trash day".
+const TRASH_EN = /\b(trash|garbage|refuse|rubbish|recycl\w*|yard waste|compost|bulk (?:pick ?up|items?)|bins?|carts?)\b/i;
+const TRASH_DAY_EN = /\b(?:trash|garbage|refuse|recycling|pick[- ]?up|collection|yard waste)\s+day\b/i;
+const SCHEDULE_EN = /\b(when|what day|which day|days?|schedule|picked up|pick[- ]?up(?!\s+(?:a|an|my|the|some)\b)|collected|collection|delay(?:ed|s)?|shift(?:ed|s)?|mov(?:e|ed|es)|chang(?:e|ed|es)|come|comes|coming|this week|next week|tomorrow|today|holiday)\b/i;
 // "جمع" alone is avoided on purpose: it is part of "الجمعة" (Friday).
 const TRASH_AR = /القمامة|القمامه|النفايات|الزبالة|زبالة|الزباله|إعادة التدوير|اعادة التدوير|التدوير|مخلفات الحديقة|الحاويات|الحاوية|البراميل|جمع القمامة|جمع النفايات/u;
 
 const STATUS_EN = /\b(open|opened|opening|closed|close|closing|closure|hours|in[- ]service|operating|staffed|drop (?:off|by)|go to|visit)\b/i;
-const STATUS_AR = /مفتوح|مفتوحة|يفتح|تفتح|مغلق|مغلقة|يغلق|تغلق|مسكر|مسكرة|دوام|يداوم|ساعات|مواعيد|أوقات|اوقات|يعمل|تعمل/u;
+// Modern Standard Arabic plus common Levantine and Iraqi forms ("فاتح", "مسكر", "بيفتح").
+const STATUS_AR = /مفتوح|مفتوحة|مفتوحين|يفتح|تفتح|بيفتح|بتفتح|فاتح|فاتحة|فاتحين|مغلق|مغلقة|يغلق|تغلق|مسكر|مسكرة|مسكرين|يسكر|بيسكر|مقفل|مقفلة|دوام|يداوم|ساعات|مواعيد|أوقات|اوقات|يعمل|تعمل|شغال|شغالة/u;
+const CLOSED_EN = /\b(closed|closures?|shut)\b/i;
+const CLOSED_AR = /مغلق|مغلقة|مسكر|مسكرة|مسكرين|مقفل|مقفلة|إغلاق|اغلاق/u;
 
 const DECK_EN = /\bdecks?\b/i;
 const DECK_AR = /سطح خشبي|السطح الخشبي|الديك|ديك|شرفة خشبية|منصة خشبية|تراس خشبي|التراس/u;
-const DISTANCE_EN = /\b(property line|lot line|setbacks?|how (?:close|far)|distance|feet|ft\b|rear yard|back ?yard|back of (?:my|the) (?:lot|yard|property)|from (?:the|my) (?:fence|neighbou?r))/i;
-const DISTANCE_AR = /حدود|خط الملكية|خط الأرض|الحد الخلفي|كم يبعد|كم يجب أن يبعد|المسافة|مسافة|قريب|بعيد|قدم|أقدام/u;
+// Distance to a boundary. "2 ft off the ground" is a height, so bare feet do not count.
+const DISTANCE_EN = /\b(property line|lot line|setbacks?|how (?:close|far)|distance|(?:feet|ft) from|rear yard|back ?yard|back of (?:my|the) (?:lot|yard|property)|from (?:the|my) (?:fence|neighbou?r|line))/i;
+const DISTANCE_AR = /حدود|خط الملكية|خط الأرض|الحد الخلفي|كم يبعد|كم يجب أن يبعد|المسافة|مسافة|قريب|بعيد/u;
 
 const PERMIT_EN = /\bpermits?\b|\bdo i need (?:a |an |to (?:get|apply|file) )?(?:permit|approval|license)|\bneed approval\b/i;
 const PERMIT_AR = /تصريح|ترخيص|رخصة|إذن|اذن|موافقة/u;
 
-// "district" alone would also match "district court".
+// "district" alone would also match "district court", and a zoning board meeting is not a parcel question.
 const ZONING_EN = /\b(zoning|zoned|zone)\b|\bdistrict\b(?!\s+court)/i;
+const ZONING_NOT_PARCEL_EN = /\bzoning (?:board|commission|appeals?|ordinance (?:change|amendment)|meeting)|board of (?:zoning )?appeals|planning commission/i;
+const ZONING_ASK_EN = /\bwhat (?:zone|zoning)|\bwhich (?:zone|zoning)|\bzoned\b|\bzoning (?:district|of|for)\b|\b(?:my|our|the) (?:house|home|property|lot|parcel|land)\b/i;
 const ZONING_AR = /تقسيم المناطق|التصنيف|المنطقة التنظيمية|زونينغ|زوننج|التنظيم/u;
 
-const NOTICES_EN = /\b(closures?|anything closed|what(?:'s| is) closed|alerts?|notices?|announcements?)\b/i;
+const NOTICES_EN = /\b(closures?|anything closed|what(?:'s| is| are) closed|alerts?|notices?|announcements?)\b/i;
 const NOTICES_AR = /إغلاقات|اغلاقات|إشعارات|اشعارات|تنبيهات|إعلانات|اعلانات/u;
+
+/** Removes Arabic short vowels and the shadda, so "مسكّر" matches "مسكر". */
+export function stripArabicMarks(text: string): string {
+  return text.replace(/[ً-ٰٟـ]/g, '');
+}
+
+// Words worth correcting when one letter is off ("comunity", "recyling", "tomorow"). Only words of six letters
+// or more are corrected, and real words that sit one letter away from a vocabulary word are left alone.
+const VOCAB = [
+  'community', 'library', 'conservatory', 'athletic', 'district', 'treasurer', 'department', 'recycling', 'recycle',
+  'garbage', 'rubbish', 'collection', 'christmas', 'thanksgiving', 'tomorrow', 'wednesday', 'thursday', 'saturday',
+  'property', 'driveway', 'holiday', 'memorial', 'independence', 'permit', 'center',
+];
+const KEEP = new Set(['garage', 'garages', 'properly', 'closer', 'closet', 'opened', 'opener', 'centre', 'centres', 'permits', 'holidays', 'recycled', 'recycles', 'collections', 'districts', 'libraries', 'centers', 'departments']);
+
+function damerauAtMost(a: string, b: string, max: number): boolean {
+  if (Math.abs(a.length - b.length) > max) return false;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length] <= max;
+}
+
+export function correctTypos(text: string): string {
+  return text.replace(/[A-Za-z]{6,}/g, (w) => {
+    const lw = w.toLowerCase();
+    if (VOCAB.includes(lw) || KEEP.has(lw)) return w;
+    const max = lw.length >= 9 ? 2 : 1;
+    const hit = VOCAB.find((v) => damerauAtMost(lw, v, max));
+    return hit ?? w;
+  });
+}
 
 const PROJECTS: [PermitProject, RegExp][] = [
   ['deck', /\bdecks?\b|سطح خشبي|الديك|ديك|شرفة خشبية|منصة خشبية/iu],
@@ -65,7 +112,7 @@ export function detectLang(text: string): Lang {
 }
 
 export function parseQuestion(rawText: string, todayYmd: string, streets: StreetIndex): ParsedQuestion {
-  const text = normalizeDigits(rawText).trim();
+  const text = correctTypos(stripArabicMarks(normalizeDigits(rawText)).trim());
   const lang = detectLang(text);
   const dates = findDates(text, todayYmd);
   const weeks = findWeeks(text, todayYmd);
@@ -75,28 +122,27 @@ export function parseQuestion(rawText: string, todayYmd: string, streets: Street
   const project = PROJECTS.find(([, re]) => re.test(text))?.[0] ?? null;
 
   const intents: Intent[] = [];
-  const trash = has(TRASH_EN, text) || has(TRASH_AR, text) || (has(TRASH_WEAK_EN, text) && !has(PERMIT_EN, text) && !facilities.length);
-  if (trash) intents.push('trash_pickup');
+  const statusWords = has(STATUS_EN, text) || has(STATUS_AR, text);
+
+  // Trash pickup: an English trash word plus a schedule word (or "trash day"), or any Arabic trash word.
+  const trash = (has(TRASH_EN, text) && has(SCHEDULE_EN, text)) || has(TRASH_DAY_EN, text) || has(TRASH_AR, text);
 
   const deck = has(DECK_EN, text) || has(DECK_AR, text);
   const distance = has(DISTANCE_EN, text) || has(DISTANCE_AR, text);
   const permit = has(PERMIT_EN, text) || has(PERMIT_AR, text);
+
+  // A named building with a status word or a date is a facility question.
+  if (facilities.length && (statusWords || dates.length)) intents.push('facility_status');
+  // "Is anything closed", or "which city buildings are closed": the posted notices answer it.
+  const closureWords = has(NOTICES_EN, text) || has(NOTICES_AR, text) || has(CLOSED_EN, text) || has(CLOSED_AR, text);
+  if (!facilities.length && closureWords && (allBuildings || has(NOTICES_EN, text) || has(NOTICES_AR, text) || !trash)) intents.push('notices');
+
+  if (trash) intents.push('trash_pickup');
   if (permit && project) intents.push('permit');
   if (deck && (distance || (address && !permit))) intents.push('deck_setback');
 
-  const statusWords = has(STATUS_EN, text) || has(STATUS_AR, text);
-  if ((facilities.length || allBuildings) && (statusWords || dates.length) && !intents.includes('trash_pickup')) {
-    intents.push('facility_status');
-  } else if ((facilities.length || allBuildings) && statusWords) {
-    intents.push('facility_status');
-  }
-
-  if ((has(ZONING_EN, text) || has(ZONING_AR, text)) && !intents.includes('deck_setback')) intents.push('zoning');
-
-  if (!intents.length && (has(NOTICES_EN, text) || has(NOTICES_AR, text) || (statusWords && /\bclosed\b|مغلق/u.test(text)))) {
-    intents.push('notices');
-  }
-  if (!intents.length && permit) intents.push('permit');
+  const zoningWords = (has(ZONING_EN, text) && !has(ZONING_NOT_PARCEL_EN, text)) || has(ZONING_AR, text);
+  if (zoningWords && (address || has(ZONING_ASK_EN, text) || has(ZONING_AR, text))) intents.push('zoning');
 
   return { text, lang, intents, facilities, allBuildings, dates, weeks, address, project };
 }

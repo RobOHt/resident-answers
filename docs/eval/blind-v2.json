@@ -1,0 +1,488 @@
+{
+  "tag": "v2",
+  "ranAt": "2026-12-17T00:58:01.437Z",
+  "passed": 80,
+  "total": 80,
+  "rows": [
+    {
+      "question": "will I be able to drop off my permit paperwork at city hall tomorrow afternoon?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Wondering if I could swing by the treasurer's office Monday morning to pay my tax bill in person, will they be open?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Are the city offices closed on Christmas Eve?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Is the Department of Public Works open saturday, I need to pick up a new recycling bin",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "library hours on new years eve?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Hi! I wanted to bring my mom to the Senior Center on Friday for the lunch program. Are they open that day?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Whats the hours of the nature center",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "what time does the conservatory close tonight",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "athletic hub open memorial day?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Is the comunity center open the day after christmas",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "are the municipal offices open on MLK day",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "I need to drop off a form at the clerks office, are they open next thursday?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Are City Hall and the library both closed on Christmas Day?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Is anything closed this coming Monday?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "what city buildings are closed for christmas",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "any closures or notices i should know about?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What's closed on the 4th of July?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "what day is trash pickup at 38591 Fortner Dr",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "does christmas push back trash day on 35120 Van Dyke Ave?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "will garbage get picked up on new years day or is it pushed back a day",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "recyling day for 43210 Schoenherr Rd?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "When do they pick up yard waste on my street? I raked everything to the curb already and its just sitting there, I'm at 8820 Shore Line Dr",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Hello, could you please tell me which day trash and recycling are collected at 4590 16 1/2 Mile Rd? Thank you.",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "is trash pickup delayed for labor day",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "How close to the property line can I build a deck?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "whats the rear setback for a deck at 37850 Ryan Rd",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Is there a minimum distance a deck has to be from the back lot line? Our yard is pretty shallow, we're at 2271 Maple Lane",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Do I need a permit to replace my roof?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "do i need a permit for a shed",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Thinking about putting in an above ground pool this spring at 41200 Dequindre — permit needed?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "my husband wants to rip out the old driveway and pour a new one do we have to pull a permit for that or can we just go ahead and do it ourselves",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Is a permit required for a 6 ft privacy fence in the backyard? 14532 Windsor Ct",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Does a deck that's only 2 ft off the ground still need a building permit?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What is the zoning for 40555 Utica Rd, Sterling Heights MI 48313?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "zoning district for 4119 metropolitan pkwy",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "im looking at buying a house at 3326 Kingsbury Dr, what is it zoned as?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Do I need a permit for a deck, and how close to the property line can it go? We're at 4127 Briarcliff Dr.",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "is city hall open on new year's eve and will my garbage still get picked up that day",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "What's 41870 Hayes Rd zoned, and would I need a permit to put up a fence there?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "anything closed for new years? also does trash pickup shift",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "my house is 11250 Chesterfield Dr - what zoning district is that and how far back from the rear lot line does a deck need to be?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "I want to drop off my shed permit application, is the building department open Friday? also does a shed under 120 sq ft even need a permit?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "is DPW open on dec 28? and will they still pick up recycling that week",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "How do I pay my water bill online?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "when's the next city council meeting",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "There's a massive pothole on 15 Mile just east of Dequindre, who do I report it to?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "who do I call about my trash cart being broken? the lid snapped off",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Can I recycle an old TV at the electronics drop-off event in the spring?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "my neighbor put his fence a foot onto my property, who do i complain to",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "When is the library's used book sale?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "how do I get a dog license",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "When are summer property taxes due?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "When does the zoning board of appeals meet next?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "when will the city plow my street?? its been 2 days since the snow stopped",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "Does the community center rent out rooms for birthday parties?",
+      "lang": "en",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "البلدية فاتحة بكرا؟ بدي سلّم ورقة",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل المكتبة العامة مفتوحة بعد غد؟ أريد إرجاع بعض الكتب",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "مركز كبار السن فاتح باچر؟ أريد أودّي أبوية",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل المركز المجتمعي مغلق يوم عيد الميلاد؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل الـ Athletic Hub مغلق في يوم رأس السنة؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "شنو أوقات دوام دائرة الأشغال العامة يوم ٢٢ كانون الأول؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "في شي مسكّر اليوم؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل هناك أي إعلانات عن إغلاق مرافق المدينة ليلة رأس السنة؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "أي يوم بيلمّوا الزبالة عند ٣٧٤٠٠ Dodge Park Rd؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "بعيد الشكر يلمّون الزبالة لو لا؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "ما هو يوم جمع مواد إعادة التدوير لعنواني 12100 Canal Rd؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "متى يتم جمع أوراق الأشجار ومخلفات الحديقة في منطقتي؟ عنواني 2155 Bagdad Dr",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "ما هي أقل مسافة مسموحة بين الـ deck وحدود الأرض الخلفية؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "أريد أبدّل سقف البيت، لازم رخصة من البلدية؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "بدي ركّب سياج حوالين الحديقة الخلفية ب ٣٥٢١٠ Merrill، لازم آخد تصريح؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل أحتاج إلى تصريح لتركيب مسبح فوق الأرض في الحديقة الخلفية؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "شنو الزونينغ مال بيتي؟ العنوان 4410 Northpointe Dr",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "ما هو التصنيف التنظيمي (سكني أو تجاري) للعقار الواقع في ٣٦٧٢٠ Mulberry Dr؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "بدي اعمل ديك خشب ورا البيت، لازم رخصة؟ وقديش لازم يكون بعيد عن حدود الأرض من ورا؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "البلدية فاتحة يوم الكريسماس؟ وبيلمّوا الزبالة بهاليوم ولا بيأجلوها ليوم تاني؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "مين رئيس بلدية ستيرلنغ هايتس هلّق؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "أين يقع مركز الاقتراع الخاص بي في الانتخابات القادمة؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "أريد أطلّع رخصة لچلبي، شلون أسويها؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "هل تقدم المكتبة دروسًا في اللغة الإنجليزية للكبار؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    },
+    {
+      "question": "متى سيقام مهرجان Sterling Fest هذا العام؟",
+      "lang": "ar",
+      "ok": true,
+      "problems": ""
+    }
+  ]
+}

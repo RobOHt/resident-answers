@@ -186,6 +186,17 @@ export function findDates(rawText: string, today: string, opts: FindDatesOptions
     if (d && isYmd(d)) add({ date: d, text: m[0], index: m.index!, kind: 'absolute' }, m.index!, m.index! + m[0].length);
   }
 
+  // "the day after Christmas", "the day before Thanksgiving".
+  for (const [re, id] of HOLIDAYS_EN) {
+    // The holiday patterns carry their own word boundaries; strip them so the phrase can be wrapped.
+    const inner = re.source.split('\\b').join('');
+    const pattern = new RegExp(`\\b(?:the )?day (after|before) (?:${inner})\\b`, 'gi');
+    for (const m of text.matchAll(pattern)) {
+      const base = upcomingHoliday(id, today);
+      add({ date: addDays(base, m[1].toLowerCase() === 'after' ? 1 : -1), text: m[0], index: m.index!, kind: 'holiday', holiday: id }, m.index!, m.index! + m[0].length);
+    }
+  }
+
   // Holidays.
   for (const [re, id] of HOLIDAYS_EN) {
     for (const m of text.matchAll(new RegExp(re.source, 'gi'))) {
@@ -210,7 +221,7 @@ export function findDates(rawText: string, today: string, opts: FindDatesOptions
   }
   const relAr: [RegExp, number][] = [
     [/بعد (?:غد|غدٍ|غدا|بكرة|بكره)/gu, 2],
-    [/(?<![\p{L}])(?:غدا|غداً|غدًا|بكرة|بكره|بكرا)(?![\p{L}])/gu, 1],
+    [/(?<![\p{L}])(?:غدا|غداً|غدًا|بكرة|بكره|بكرا|باچر|باجر|باكر)(?![\p{L}])/gu, 1],
     [/(?<![\p{L}])(?:اليوم|الليلة)(?![\p{L}])/gu, 0],
     [/(?<![\p{L}])(?:أمس|امس|البارحة)(?![\p{L}])/gu, -1],
   ];

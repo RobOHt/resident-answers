@@ -1,33 +1,33 @@
 {
   "city": "sterling-heights",
-  "updatedAt": "2026-12-17T00:51:33.449Z",
+  "updatedAt": "2026-12-17T00:57:02.893Z",
   "sources": {
     "notices": {
       "name": "City notices",
       "ok": true,
-      "lastAttempt": "2026-12-17T00:51:33.449Z",
-      "lastSuccess": "2026-12-17T00:51:33.449Z",
-      "changed": true
+      "lastAttempt": "2026-12-17T00:57:02.893Z",
+      "lastSuccess": "2026-12-17T00:57:02.893Z",
+      "changed": false
     },
     "refuse": {
       "name": "Refuse holiday delays",
       "ok": true,
-      "lastAttempt": "2026-12-17T00:42:02.368Z",
-      "lastSuccess": "2026-12-17T00:42:02.368Z",
+      "lastAttempt": "2026-12-17T00:57:02.893Z",
+      "lastSuccess": "2026-12-17T00:57:02.893Z",
       "changed": false
     },
     "trash": {
       "name": "Refuse collection districts",
       "ok": false,
-      "lastAttempt": "2026-12-17T00:42:02.368Z",
+      "lastAttempt": "2026-12-17T00:57:02.893Z",
       "lastSuccess": null,
       "error": "HTTP 500 (kept the last good copy)"
     },
     "streets": {
       "name": "Street names",
       "ok": true,
-      "lastAttempt": "2026-12-17T00:42:02.368Z",
-      "lastSuccess": "2026-12-17T00:42:02.368Z",
+      "lastAttempt": "2026-12-17T00:57:02.893Z",
+      "lastSuccess": "2026-12-17T00:57:02.893Z",
       "changed": false
     }
   }

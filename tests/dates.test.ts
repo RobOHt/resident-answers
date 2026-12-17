@@ -78,3 +78,11 @@ describe('calendar helpers', () => {
     expect(nextWeekday('2026-12-16', 5)).toBe('2026-12-18');
   });
 });
+
+describe('more date forms', () => {
+  it('reads "the day after Christmas" and Iraqi "باچر"', () => {
+    expect(first('Is the community center open the day after christmas')).toBe('2026-12-26');
+    expect(first('open the day before Thanksgiving?')).toBe('2027-11-24');
+    expect(first('مركز كبار السن فاتح باچر؟')).toBe('2026-12-17');
+  });
+});
