@@ -46,6 +46,7 @@ const AR_WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأ
 const AR_WEEKDAYS_PLURAL = ['أيام الأحد', 'أيام الاثنين', 'أيام الثلاثاء', 'أيام الأربعاء', 'أيام الخميس', 'أيام الجمعة', 'أيام السبت'];
 
 const tr = (lang: Lang, en: string, ar: string) => (lang === 'ar' ? ar : en);
+const cap = (t: string) => (t ? t[0].toUpperCase() + t.slice(1) : t);
 
 function dayName(i: number, lang: Lang): string {
   return lang === 'ar' ? AR_WEEKDAYS[i] : WEEKDAYS[i];
@@ -84,7 +85,8 @@ function section(intent: AnswerSection['intent'], tone: AnswerSection['tone'], h
 function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): AnswerSection {
   const lex = lexiconEntry(s.facility.id);
   const fem = lang === 'ar' && lex?.genderAr === 'f';
-  const name = lang === 'ar' ? s.facility.nameAr : s.facility.name;
+  const name = lang === 'ar' ? s.facility.nameAr : lex?.inSentence ?? s.facility.name;
+  const Name = cap(name);
   const date = formatLongDate(s.date, lang);
   const checked = s.noticesCheckedAt ? formatCheckedAt(s.noticesCheckedAt, timeZone, lang) : null;
   let out: AnswerSection;
@@ -93,7 +95,7 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
       const reason = s.holiday
         ? tr(lang, ` for ${s.holiday.name}`, ` بمناسبة ${s.holiday.name}`)
         : '';
-      out = section('facility_status', 'no', tr(lang, `**No.** ${name} is closed on ${date}${reason}.`, `**لا.** ${name} ${fem ? 'مغلقة' : 'مغلق'} يوم ${date}${reason}.`));
+      out = section('facility_status', 'no', tr(lang, `**No.** ${Name} is closed on ${date}${reason}.`, `**لا.** ${name} ${fem ? 'مغلقة' : 'مغلق'} يوم ${date}${reason}.`));
       if (s.nextOpen) {
         out.details.push(
           tr(
@@ -112,7 +114,7 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
           'partial',
           tr(
             lang,
-            `**Only in the evening.** ${name} is closed during the day on ${date} and opens at ${formatClock(s.opensAt)}.`,
+            `**Only in the evening.** ${Name} is closed during the day on ${date} and opens at ${formatClock(s.opensAt)}.`,
             `**مساءً فقط.** ${name} ${fem ? 'مغلقة' : 'مغلق'} خلال النهار يوم ${date} و${fem ? 'تفتح' : 'يفتح'} الساعة ${formatClock(s.opensAt, 'ar')}.`,
           ),
         );
@@ -122,7 +124,7 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
           'partial',
           tr(
             lang,
-            `**Closing early.** ${name} closes at ${formatClock(s.closesAt!)} on ${date}.`,
+            `**Closing early.** ${Name} closes at ${formatClock(s.closesAt!)} on ${date}.`,
             `**إغلاق مبكر.** ${name} ${fem ? 'تغلق' : 'يغلق'} الساعة ${formatClock(s.closesAt!, 'ar')} يوم ${date}.`,
           ),
         );
@@ -135,7 +137,7 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
         'yes',
         tr(
           lang,
-          `**Yes.** ${name} is open on ${date}, ${describeHours(s.regularHours, 'en')}.`,
+          `**Yes.** ${Name} is open on ${date}, ${describeHours(s.regularHours, 'en')}.`,
           `**نعم.** ${name} ${fem ? 'مفتوحة' : 'مفتوح'} يوم ${date} ${describeHours(s.regularHours, 'ar')}.`,
         ),
       );
@@ -152,7 +154,7 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
       out = section(
         'facility_status',
         'no',
-        tr(lang, `**No.** ${name} is not open on ${WEEKDAYS[new Date(`${s.date}T12:00:00Z`).getUTCDay()]}s.`, `**لا.** ${name} لا ${fem ? 'تفتح' : 'يفتح'} ${AR_WEEKDAYS_PLURAL[new Date(`${s.date}T12:00:00Z`).getUTCDay()]}.`),
+        tr(lang, `**No.** ${Name} is not open on ${WEEKDAYS[new Date(`${s.date}T12:00:00Z`).getUTCDay()]}s.`, `**لا.** ${name} لا ${fem ? 'تفتح' : 'يفتح'} ${AR_WEEKDAYS_PLURAL[new Date(`${s.date}T12:00:00Z`).getUTCDay()]}.`),
       );
       if (s.nextOpen) {
         out.details.push(
@@ -499,6 +501,13 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
     );
     s.details.push(tr(lang, 'Try one of the example questions.', 'جرّب أحد الأسئلة المقترحة.'));
     sections.push(s);
+  }
+
+  // A sentence that ends on "a.m." or "p.m." already has its period.
+  const tidy = (t: string) => t.replace(/([ap])\.m\.\./g, '$1.m.');
+  for (const s of sections) {
+    s.headline = tidy(s.headline);
+    s.details = s.details.map(tidy);
   }
 
   return { question, lang, askedAt: now.toISOString(), today: ymdInZone(now, tz), parsed, sections, needsAddress, trace };

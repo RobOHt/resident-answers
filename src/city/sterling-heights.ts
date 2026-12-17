@@ -20,6 +20,8 @@ export interface CityConfig {
     hoursPage: string;
     /** Parcels with address and zoning district, hosted on ArcGIS Online (CORS *). */
     parcels: string;
+    /** The zoning map (district polygons), updated more recently than the parcel layer's zoning field. */
+    zoningMap: string;
     /** Refuse collection districts on the city's own ArcGIS Server. */
     trashCollection: string;
     trashLookupApp: string;
@@ -49,6 +51,7 @@ export const STERLING_HEIGHTS: CityConfig = {
     permitsPage: 'https://www.sterlingheights.gov/1902/Permit-Applications',
     hoursPage: 'https://www.sterlingheights.gov/Facilities',
     parcels: 'https://services8.arcgis.com/1fbuib72CmL0soAq/arcgis/rest/services/Tax_Parcel/FeatureServer/0',
+    zoningMap: 'https://services8.arcgis.com/1fbuib72CmL0soAq/arcgis/rest/services/Zoning_New/FeatureServer/0',
     trashCollection: 'https://maps.sterling-heights.net/arcgis/rest/services/Hosted/Trash_Collection/FeatureServer/0',
     trashLookupApp:
       'https://maps.sterling-heights.net/portal/apps/instant/lookup/index.html?appid=3cbac6bd0a2a426794ae1cb8231f4950',

@@ -9,6 +9,8 @@ export interface FacilityLexiconEntry {
   id: string;
   name: string;
   nameAr: string;
+  /** The English name as it reads inside a sentence, with "the" where English needs it. */
+  inSentence: string;
   /** Grammatical gender of the Arabic name, for agreement ("مغلق" or "مغلقة"). */
   genderAr: 'm' | 'f';
   /** Regular expression fragments, matched case-insensitively on word boundaries. */
@@ -21,6 +23,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'city-hall',
     name: 'City Hall',
+    inSentence: 'City Hall',
     nameAr: 'مبنى البلدية',
     genderAr: 'm',
     aliases: ['city hall', 'city offices?', 'municipal offices?', 'clerk(?:\'s)? office', "treasurer(?:'s)? office", 'building department'],
@@ -29,6 +32,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'dpw',
     name: 'Department of Public Works',
+    inSentence: 'the Department of Public Works (DPW)',
     nameAr: 'دائرة الأشغال العامة',
     genderAr: 'f',
     aliases: ['dpw', 'public works', 'department of public works'],
@@ -37,6 +41,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'library',
     name: 'Public Library',
+    inSentence: 'the Public Library',
     nameAr: 'المكتبة العامة',
     genderAr: 'f',
     aliases: ['(?:public )?library'],
@@ -45,6 +50,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'community-center',
     name: 'Community Center',
+    inSentence: 'the Community Center',
     nameAr: 'المركز المجتمعي',
     genderAr: 'm',
     aliases: ['community center', 'community centre', 'rec(?:reation)? center'],
@@ -53,6 +59,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'senior-center',
     name: 'Senior Center',
+    inSentence: 'the Senior Center',
     nameAr: 'مركز كبار السن',
     genderAr: 'm',
     aliases: ['senior(?:s|\'s)? center', 'senior(?:s|\'s)? centre'],
@@ -61,6 +68,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'nature-center',
     name: 'Nature Center',
+    inSentence: 'the Nature Center',
     nameAr: 'مركز الطبيعة',
     genderAr: 'm',
     aliases: ['nature center', 'nature centre'],
@@ -69,6 +77,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'conservatory',
     name: 'Conservatory',
+    inSentence: 'the Conservatory',
     nameAr: 'البيت الزجاجي (Conservatory)',
     genderAr: 'm',
     aliases: ['conservatory'],
@@ -77,6 +86,7 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
   {
     id: 'athletic-hub',
     name: 'Athletic Hub',
+    inSentence: 'the Athletic Hub',
     nameAr: 'المركز الرياضي (Athletic Hub)',
     genderAr: 'm',
     aliases: ['athletic hub'],

@@ -24,6 +24,7 @@ import type {
   TrashDistrictsFile,
 } from './types';
 import { deckRule, districtRules, type DeckOutcome } from './zoning';
+import { titleOverlay, zoningAt, type ZoningAtPoint } from './zoningmap';
 
 export interface DataProvider {
   city: CityConfig;
@@ -278,10 +279,48 @@ export async function trashPickupTool(
 // ---------------------------------------------------------------------------------------------------------
 // zoning_lookup and deck_rules
 
+export interface DistrictResolution {
+  district: string | null;
+  /** Where the district came from: the zoning map at the parcel's centre, or the parcel record. */
+  from: 'zoning-map' | 'parcel-record' | 'none';
+  parcelRecord: string | null;
+  zoningMap: ZoningAtPoint | null;
+  overlays: string[];
+}
+
+/**
+ * The zoning map wins over the parcel record, because the map was edited more recently. A disagreement or an
+ * overlay (consent judgement, contract zone, form-based district) becomes a warning the resident sees.
+ */
+export async function resolveDistrict(dp: DataProvider, parcel: ParcelMatch): Promise<{ res: DistrictResolution; warnings: string[]; sources: Source[] }> {
+  const warnings: string[] = [];
+  const sources: Source[] = [];
+  let map: ZoningAtPoint | null = null;
+  if (parcel.lon !== null && parcel.lat !== null) {
+    try {
+      map = await zoningAt(dp.fetch, dp.city.endpoints.zoningMap, parcel.lon, parcel.lat);
+      sources.push({ kind: 'gis', title: `${dp.city.shortName} zoning map layer`, url: dp.city.endpoints.zoningMap, checkedAt: dp.now().toISOString() });
+    } catch (e) {
+      warnings.push(`The zoning map did not answer (${(e as Error).message}), so the district comes from the parcel record.`);
+    }
+  }
+  const district = map?.base ?? parcel.zoning ?? null;
+  const from = map?.base ? 'zoning-map' : parcel.zoning ? 'parcel-record' : 'none';
+  if (map?.base && parcel.zoning && map.base !== parcel.zoning) {
+    warnings.push(`The zoning map shows ${map.base} here while the parcel record says ${parcel.zoning}. The map is newer, so this uses ${map.base}.`);
+  }
+  const overlays = map?.overlays ?? [];
+  for (const o of overlays) {
+    warnings.push(`This parcel is inside the ${titleOverlay(o)} area, where special terms can replace the district's standard yard rules. The Planning Division can confirm.`);
+  }
+  return { res: { district, from, parcelRecord: parcel.zoning, zoningMap: map, overlays }, warnings, sources };
+}
+
 export interface ZoningToolData {
   address: string;
   parcelId: string;
   district: string | null;
+  resolution: DistrictResolution;
   rules: ReturnType<typeof districtRules> | null;
 }
 
@@ -289,15 +328,16 @@ export async function zoningTool(dp: DataProvider, input: { address: string }): 
   const addr = await findAddressTool(dp, { address: input.address });
   if (!addr.ok || !addr.data?.parcels.length) return { ok: false, error: addr.error, sources: addr.sources, warnings: addr.warnings };
   const parcel = addr.data.parcels[0];
-  const ordinance = await dp.ordinance();
-  const rules = ordinance ? districtRules(ordinance, parcel.zoning) ?? null : null;
-  const sources = [...addr.sources];
+  const [ordinance, resolved] = await Promise.all([dp.ordinance(), resolveDistrict(dp, parcel)]);
+  const district = resolved.res.district;
+  const rules = ordinance ? districtRules(ordinance, district) ?? null : null;
+  const sources = [...addr.sources, ...resolved.sources];
   if (rules) sources.push(rules.source);
   return {
     ok: true,
-    data: { address: parcel.address, parcelId: parcel.parcelId, district: parcel.zoning, rules },
+    data: { address: parcel.address, parcelId: parcel.parcelId, district, resolution: resolved.res, rules },
     sources,
-    warnings: addr.warnings,
+    warnings: [...addr.warnings, ...resolved.warnings],
   };
 }
 
@@ -305,6 +345,7 @@ export interface DeckToolData {
   address: string;
   parcelId: string;
   district: string | null;
+  resolution: DistrictResolution;
   outcome: DeckOutcome;
   permit: PermitRule | null;
 }
@@ -313,18 +354,19 @@ export async function deckRulesTool(dp: DataProvider, input: { address: string }
   const addr = await findAddressTool(dp, { address: input.address });
   if (!addr.ok || !addr.data?.parcels.length) return { ok: false, error: addr.error, sources: addr.sources, warnings: addr.warnings };
   const parcel = addr.data.parcels[0];
-  const [ordinance, permits] = await Promise.all([dp.ordinance(), dp.permits()]);
+  const [ordinance, permits, resolved] = await Promise.all([dp.ordinance(), dp.permits(), resolveDistrict(dp, parcel)]);
   if (!ordinance) return { ok: false, error: 'The zoning rules could not be loaded.', sources: addr.sources, warnings: addr.warnings };
-  const outcome = deckRule(ordinance, parcel.zoning);
+  const district = resolved.res.district;
+  const outcome = deckRule(ordinance, district);
   const permit = permits?.rules.find((r) => r.project === 'deck') ?? null;
-  const sources = [...addr.sources];
+  const sources = [...addr.sources, ...resolved.sources];
   if (outcome.kind === 'ok') sources.push(...outcome.answer.sources);
   if (permit) sources.push(...permit.sources);
   return {
     ok: true,
-    data: { address: parcel.address, parcelId: parcel.parcelId, district: parcel.zoning, outcome, permit },
+    data: { address: parcel.address, parcelId: parcel.parcelId, district, resolution: resolved.res, outcome, permit },
     sources,
-    warnings: addr.warnings,
+    warnings: [...addr.warnings, ...resolved.warnings],
   };
 }
 

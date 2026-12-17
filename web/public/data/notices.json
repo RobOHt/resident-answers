@@ -1,26 +1,26 @@
 {
   "city": "sterling-heights",
-  "checkedAt": "2026-12-17T00:28:30.549Z",
+  "checkedAt": "2026-12-17T00:42:02.368Z",
   "feeds": [
     {
       "name": "Homepage pop-up notice",
       "url": "https://www.sterlingheights.gov/api/v1/SplashModal/Get?targetId=1&targetType=1&requestMode=0",
       "ok": true,
-      "checkedAt": "2026-12-17T00:28:30.549Z",
+      "checkedAt": "2026-12-17T00:42:02.368Z",
       "items": 1
     },
     {
       "name": "Alert Center",
       "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=63&CID=All-0",
       "ok": true,
-      "checkedAt": "2026-12-17T00:28:30.549Z",
+      "checkedAt": "2026-12-17T00:42:02.368Z",
       "items": 0
     },
     {
       "name": "News Flash",
       "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
       "ok": true,
-      "checkedAt": "2026-12-17T00:28:30.549Z",
+      "checkedAt": "2026-12-17T00:42:02.368Z",
       "items": 0
     }
   ],
@@ -89,51 +89,72 @@
         },
         {
           "facility": "community-center",
-          "date": "2026-12-18",
-          "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m."
         },
         {
           "facility": "senior-center",
-          "date": "2026-12-18",
-          "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m."
         },
         {
           "facility": "athletic-hub",
-          "date": "2026-12-18",
-          "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m."
         },
         {
           "facility": "city-hall",
           "date": "2026-12-18",
           "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
         },
         {
           "facility": "dpw",
           "date": "2026-12-18",
           "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
         },
         {
           "facility": "library",
           "date": "2026-12-18",
           "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
         },
         {
           "facility": "nature-center",
           "date": "2026-12-18",
           "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
         },
         {
           "facility": "conservatory",
           "date": "2026-12-18",
           "kind": "normal",
-          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
         }
       ]
     }
