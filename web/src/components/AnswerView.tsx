@@ -83,7 +83,7 @@ function Trace({ answer, lang }: { answer: Answer; lang: Lang }) {
   return (
     <details className="trace">
       <summary>
-        {s('trace', lang)} · {answer.trace.length} {s('toolCalls', lang)} · {total} ms
+        {s('trace', lang)} · {answer.trace.length} {answer.trace.length === 1 ? s('toolCall', lang) : s('toolCalls', lang)} · {total} ms
       </summary>
       <ol>
         {answer.trace.map((t, i) => (

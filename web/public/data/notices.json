@@ -1,27 +1,34 @@
 {
   "city": "sterling-heights",
-  "checkedAt": "2026-12-17T00:42:02.368Z",
+  "checkedAt": "2026-12-17T00:51:33.449Z",
   "feeds": [
     {
       "name": "Homepage pop-up notice",
       "url": "https://www.sterlingheights.gov/api/v1/SplashModal/Get?targetId=1&targetType=1&requestMode=0",
       "ok": true,
-      "checkedAt": "2026-12-17T00:42:02.368Z",
+      "checkedAt": "2026-12-17T00:51:33.449Z",
       "items": 1
     },
     {
       "name": "Alert Center",
       "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=63&CID=All-0",
       "ok": true,
-      "checkedAt": "2026-12-17T00:42:02.368Z",
+      "checkedAt": "2026-12-17T00:51:33.449Z",
       "items": 0
     },
     {
       "name": "News Flash",
       "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
       "ok": true,
-      "checkedAt": "2026-12-17T00:42:02.368Z",
+      "checkedAt": "2026-12-17T00:51:33.449Z",
       "items": 0
+    },
+    {
+      "name": "City calendar closures",
+      "url": "https://www.sterlingheights.gov/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
+      "ok": true,
+      "checkedAt": "2026-12-17T00:51:33.449Z",
+      "items": 14
     }
   ],
   "notices": [
@@ -155,6 +162,1145 @@
           "date": "2026-12-18",
           "kind": "normal",
           "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11209",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed on Thursday, Dec. 16 for an in-service day.\nCity facilities include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nCommunity Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities.\nRefuse collection will not be delayed.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11209",
+      "published": "2027-12-16",
+      "dates": [
+        "2027-12-16"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "library",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-12-16",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 16 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-12-16",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-12-16",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-12-16",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11208",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday. Normal operations will resume on Monday, Nov. 29.\nCity facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nRefuse collection will be delayed one day. Thursday collection will be picked up Friday, and Friday collection will be pick up on Saturday.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11208",
+      "published": "2027-11-26",
+      "dates": [
+        "2027-11-25",
+        "2027-11-26",
+        "2027-11-29"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "library",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-11-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "city-hall",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "library",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-11-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11206",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day. City facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nRefuse collection will not be delayed.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11206",
+      "published": "2027-11-11",
+      "dates": [
+        "2027-11-11"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "library",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-11-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11201",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed on Monday, Oct. 11 for an in-service day.\nCity facilities include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nCommunity Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities.\nRefuse collection will not be delayed.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11201",
+      "published": "2027-10-11",
+      "dates": [
+        "2027-10-11"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "library",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-10-11",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Oct. 11 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-10-11",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-10-11",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-10-11",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11205",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City offices will be closed Monday, Sept. 6, in observance of Labor Day.\nCity facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nRefuse collection will be delayed one day all week.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11205",
+      "published": "2027-09-06",
+      "dates": [
+        "2027-09-06"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "library",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-09-06",
+          "kind": "closed",
+          "sentence": "City offices will be closed Monday, Sept. 6, in observance of Labor Day."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11204",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed Monday, July 5, in observance of Independence Day.\nCity facilities include City Hall, Library, 41A District Court, DPW, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nRefuse collection will be delayed one day all week.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11204",
+      "published": "2027-07-05",
+      "dates": [
+        "2027-07-05"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "library",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-07-05",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, July 5, in observance of Independence Day."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11203",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed Monday, May 31, in observance of Memorial Day.\nCity facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nRefuse collection will be delayed one day all week.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11203",
+      "published": "2027-05-31",
+      "dates": [
+        "2027-05-31"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "library",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-05-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, May 31, in observance of Memorial Day."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11202",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed on Friday, March 26, in observance of Good Friday. City facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nRefuse collection will not be delayed.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11202",
+      "published": "2027-03-26",
+      "dates": [
+        "2027-03-26"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "library",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-03-26",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Friday, March 26, in observance of Good Friday."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11200",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed on Monday, Feb. 15 for an in-service day.\nCity facilities include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nCommunity Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities.\nRefuse collection will not be delayed.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11200",
+      "published": "2027-02-15",
+      "dates": [
+        "2027-02-15"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "library",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-02-15",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Monday, Feb. 15 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-02-15",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-02-15",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-02-15",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities."
+        }
+      ]
+    },
+    {
+      "id": "calendar-11169",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr. Day.\nCity facilities include City Hall, DPW, 41-A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nRefuse collection will not be delayed.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=11169",
+      "published": "2027-01-18",
+      "dates": [
+        "2027-01-18"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "library",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-01-18",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr."
+        }
+      ]
+    },
+    {
+      "id": "calendar-10376",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City Buildings Closed on 2027-01-01.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=10376",
+      "published": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "library",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "conservatory",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City Buildings Closed (city calendar, 2027-01-01)"
+        }
+      ]
+    },
+    {
+      "id": "calendar-10375",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed Dec. 31 and Jan. 1.\nCity facilities include City Hall, Library, DPW, 41-A District Court, Community Center, Nature Center, and Senior Center.\nPlease note, refuse collection will be delayed one day on Friday only.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=10375",
+      "published": "2026-12-31",
+      "dates": [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2026-12-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "library",
+          "date": "2026-12-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "dpw",
+          "date": "2026-12-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "district-court",
+          "date": "2026-12-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2026-12-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-31",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "city-hall",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "library",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "dpw",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "district-court",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "community-center",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2027-01-01",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 31 and Jan. 1."
+        }
+      ]
+    },
+    {
+      "id": "calendar-10046",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays.\nCity facilities include City Hall, Library, DPW, 41-A District Court, Community Center, Nature Center, Butterfly Conservatory and Senior Center.\nPlease note, refuse collection will be delayed one day on Friday only.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=10046",
+      "published": "2026-12-25",
+      "dates": [
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "library",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "dpw",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "district-court",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-24",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "city-hall",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "library",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "dpw",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "district-court",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-25",
+          "kind": "closed",
+          "sentence": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays."
+        }
+      ]
+    },
+    {
+      "id": "calendar-10227",
+      "source": "calendar",
+      "title": "City Buildings Closed",
+      "text": "City buildings will be closed on Thursday, Dec. 17 for an in-service day.\nCity buildings include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center and Butterfly Conservatory.\nCommunity Center and Senior Center will open at 5 p.m. for evening activities.\nRefuse collection will not be delayed.",
+      "url": "https://www.sterlingheights.gov/calendar.aspx?EID=10227",
+      "published": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "library",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "district-court",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for an in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center and Senior Center will open at 5 p.m. for evening activities."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "Community Center and Senior Center will open at 5 p.m. for evening activities."
         }
       ]
     }

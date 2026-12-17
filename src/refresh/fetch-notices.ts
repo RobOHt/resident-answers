@@ -50,7 +50,89 @@ function rssNotice(item: RssItem, source: 'alert' | 'news', ref: string, url: st
   };
 }
 
-export async function fetchNotices(city: CityConfig, now = new Date()): Promise<NoticesFile> {
+export interface IcsEvent {
+  summary: string;
+  date: string;
+  url: string | null;
+}
+
+/** Minimal iCalendar reader: unfolds lines and returns each event's summary, start date and event URL. */
+export function parseIcs(text: string): IcsEvent[] {
+  const unfolded = text.replace(/\r?\n[ \t]/g, '');
+  const out: IcsEvent[] = [];
+  for (const block of unfolded.split('BEGIN:VEVENT').slice(1)) {
+    const field = (name: string) => block.match(new RegExp(`^${name}[^:\\r\\n]*:(.*)$`, 'm'))?.[1]?.trim() ?? '';
+    const start = field('DTSTART').match(/(\d{4})(\d{2})(\d{2})/);
+    if (!start) continue;
+    const url = (field('DESCRIPTION').match(/https?:\/\/\S+/) ?? field('URL').match(/https?:\/\/\S+/))?.[0] ?? null;
+    out.push({ summary: field('SUMMARY').replace(/\\,/g, ',').replace(/\\;/g, ';'), date: `${start[1]}-${start[2]}-${start[3]}`, url });
+  }
+  return out;
+}
+
+/** The closure text of a CivicPlus calendar event page sits in its description block. */
+export function eventDescription(html: string): string {
+  const m = html.match(/<div itemprop="description"[^>]*>([\s\S]*?)<\/div>/i);
+  return m ? htmlToText(m[1]) : '';
+}
+
+interface EventCache {
+  [url: string]: { fetchedAt: string; text: string };
+}
+
+/**
+ * Upcoming "City Buildings Closed" events from the city calendar. Event pages are re-read at most twice a day,
+ * except in the three days before the event, so the refresh stays light on the city's site.
+ */
+async function calendarClosures(city: CityConfig, now: Date, today: string, cache: EventCache): Promise<{ notices: Notice[]; items: number }> {
+  const { status, text } = await httpGet(city.endpoints.calendarIcal);
+  if (status !== 200) throw new Error(`HTTP ${status}`);
+  const events = parseIcs(text).filter((e) => /\bclos(?:ed|ure|ing)\b/i.test(e.summary) && diffDays(today, e.date) >= -1 && diffDays(today, e.date) <= 400);
+  const notices: Notice[] = [];
+  const seen = new Set<string>();
+  for (const ev of events) {
+    let body = '';
+    if (ev.url) {
+      const cached = cache[ev.url];
+      const age = cached ? (now.getTime() - Date.parse(cached.fetchedAt)) / 3_600_000 : Infinity;
+      if (cached && age < 12 && diffDays(today, ev.date) > 3) body = cached.text;
+      else {
+        try {
+          const page = await httpGet(ev.url);
+          if (page.status === 200) {
+            body = eventDescription(page.text);
+            cache[ev.url] = { fetchedAt: now.toISOString(), text: body };
+          }
+        } catch {
+          body = cached?.text ?? '';
+        }
+      }
+    }
+    const ref = ev.date;
+    const extracted = body ? extractNotice(ev.summary, body, ref) : { dates: [], effects: [] };
+    // An event with no description, or one whose text names no date, still closes city buildings on its date.
+    const effects = extracted.effects.length
+      ? extracted.effects
+      : extractNotice(ev.summary, `City buildings will be closed on ${ev.date}.`, ref).effects.map((e) => ({ ...e, sentence: `${ev.summary} (city calendar, ${ev.date})` }));
+    // The city posts one event per day of a two day closure, both with the same text.
+    const key = `${body}|${extracted.dates.join(',')}`;
+    if (body && seen.has(key)) continue;
+    seen.add(key);
+    notices.push({
+      id: `calendar-${(ev.url ?? ev.date).replace(/\D+/g, '')}`,
+      source: 'calendar',
+      title: ev.summary,
+      text: body || `${ev.summary} on ${ev.date}.`,
+      url: ev.url ?? `${city.website}/Calendar.aspx`,
+      published: ev.date,
+      dates: [...new Set([ev.date, ...extracted.dates])].sort(),
+      effects,
+    });
+  }
+  return { notices, items: notices.length };
+}
+
+export async function fetchNotices(city: CityConfig, now = new Date(), cache: EventCache = {}): Promise<NoticesFile> {
   const checkedAt = now.toISOString();
   const today = ymdInZone(now, city.timeZone);
   const feeds: FeedStatus[] = [];
@@ -89,6 +171,14 @@ export async function fetchNotices(city: CityConfig, now = new Date()): Promise<
     feeds.push({ name: 'News Flash', url: city.endpoints.newsFlashRss, ok: true, checkedAt, items: kept });
   } catch (e) {
     feeds.push({ name: 'News Flash', url: city.endpoints.newsFlashRss, ok: false, checkedAt, error: (e as Error).message });
+  }
+
+  try {
+    const r = await calendarClosures(city, now, today, cache);
+    notices.push(...r.notices);
+    feeds.push({ name: 'City calendar closures', url: city.endpoints.calendarIcal, ok: true, checkedAt, items: r.items });
+  } catch (e) {
+    feeds.push({ name: 'City calendar closures', url: city.endpoints.calendarIcal, ok: false, checkedAt, error: (e as Error).message });
   }
 
   return { city: city.id, checkedAt, feeds, notices };

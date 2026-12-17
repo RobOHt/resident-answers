@@ -15,6 +15,8 @@ export interface CityConfig {
     alertCenterRss: string;
     newsFlashRss: string;
     calendarRss: string;
+    /** iCalendar feed of the Main Calendar, where "City Buildings Closed" events are posted months ahead. */
+    calendarIcal: string;
     refusePage: string;
     permitsPage: string;
     hoursPage: string;
@@ -47,6 +49,7 @@ export const STERLING_HEIGHTS: CityConfig = {
     alertCenterRss: 'https://www.sterlingheights.gov/RSSFeed.aspx?ModID=63&CID=All-0',
     newsFlashRss: 'https://www.sterlingheights.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml',
     calendarRss: 'https://www.sterlingheights.gov/RSSFeed.aspx?ModID=58&CID=All-calendar.xml',
+    calendarIcal: 'https://www.sterlingheights.gov/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar',
     refusePage: 'https://www.sterlingheights.gov/226/Refuse-Collection',
     permitsPage: 'https://www.sterlingheights.gov/1902/Permit-Applications',
     hoursPage: 'https://www.sterlingheights.gov/Facilities',

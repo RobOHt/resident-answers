@@ -1,0 +1,2329 @@
+{
+  "retrieved": "2026-12-16",
+  "retrieved_note": "All pages were fetched on 2026-12-16 between 19:12 and about 19:45 EST with curl using a Chrome user agent, and the library events site was read in the T3 browser.",
+  "facilities": [
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "aliases": [
+        "City Hall",
+        "Sterling Heights City Hall",
+        "city offices",
+        "Treasury",
+        "Treasurer",
+        "City Clerk",
+        "Clerk's Office",
+        "Passports",
+        "Building Department",
+        "Assessing",
+        "Water & Sewer Billing",
+        "Community Relations",
+        "City Development",
+        "Financial Services"
+      ],
+      "address": "40555 Utica Road, Sterling Heights, MI 48313",
+      "phone": "586-446-2489",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "08:30",
+          "close": "17:00",
+          "note": ""
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+        "quote": "City Hall | Monday - Friday, 8:30 a.m. - 5 p.m."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/Facilities/Facility/Details/City-Hall-25",
+          "quote": "City Hall 40555 Utica Road Sterling Heights, MI 48311-8009 ... Hours Monday - Friday 8:30 a.m. - 5:00 p.m."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/",
+          "quote": "40555 Utica Road / Sterling Heights, MI 48313 / Phone: 586-446-2489 / Hours of Operation (site footer)"
+        }
+      ],
+      "counters": [
+        {
+          "name": "City Clerk's Office (general, passports, business licenses, elections, FOIA)",
+          "phone": "586-446-2420",
+          "email": "cityclerk@sterlingheights.gov",
+          "hours_published": false,
+          "note": "Passports are by appointment through the booking link https://calendly.com/passports-sh/passport-calendar-2023 on the Passports page, and the passport email is passports@sterlingheights.gov.",
+          "source": {
+            "url": "https://www.sterlingheights.gov/452/City-Clerk",
+            "quote": "City Clerk's Office | 586-446-2420 | General Inquiries | cityclerk@sterlingheights.gov"
+          }
+        },
+        {
+          "name": "Treasury",
+          "phone": "586-446-2780",
+          "hours_published": false,
+          "note": "Water and Sewer Billing is at 586-446-2320, and payment drop boxes stand on the City Center campus.",
+          "source": {
+            "url": "https://www.sterlingheights.gov/399/Treasury",
+            "quote": "Office of Treasury | 586-446-2780 | Staff Directory | Water & Sewer Billing | 586-446-2320"
+          }
+        },
+        {
+          "name": "Financial Services",
+          "phone": "586-446-2330",
+          "hours_published": false,
+          "source": {
+            "url": "https://www.sterlingheights.gov/399/Treasury",
+            "quote": "Financial Services | 586-446-2330 | Staff Directory"
+          }
+        },
+        {
+          "name": "Building Department",
+          "phone": "586-446-2360",
+          "email": "bldg@sterlingheights.gov",
+          "hours_published": false,
+          "source": {
+            "url": "https://www.sterlingheights.gov/150/Building",
+            "quote": "Building Department | 586-446-2360 | bldg@sterlingheights.gov | Staff Directory"
+          }
+        },
+        {
+          "name": "Assessing",
+          "phone": "586-446-2340",
+          "email": "assessingpublic@sterlingheights.gov",
+          "hours_published": false,
+          "source": {
+            "url": "https://www.sterlingheights.gov/240/Assessing",
+            "quote": "Office of Assessing | 586-446-2340 | assessingpublic@sterlingheights.gov | Staff Directory"
+          }
+        },
+        {
+          "name": "Community Relations (yard waste stickers)",
+          "phone": "",
+          "hours_published": false,
+          "source": {
+            "url": "https://www.sterlingheights.gov/2534/Leaf-Removal-Disposal",
+            "quote": "Free yard waste stickers are available for pickup for residents at DPW (7200 18 Mile Rd.) or at the Community Relations department inside City Hall (40555 Utica Rd.)"
+          }
+        }
+      ],
+      "drop_boxes": {
+        "url": "https://www.sterlingheights.gov/360/Property-Tax-Information",
+        "quote": "Payment drop boxes are available for use on the city center campus. Drop boxes are secured and can be used to make any payment to the city. They are located along the circular drive near the Police Department entrance and along the circular drive near the Utica entrance to City Hall."
+      },
+      "conflicts": [
+        "The ZIP code differs by source, because the site footer says 48313, calendar events say 48311 and the Facilities module says 48311-8009, which is the P.O. Box ZIP in the mailing address 40555 Utica Rd., P.O. Box 8009, Sterling Heights, MI 48311-8009."
+      ]
+    },
+    {
+      "id": "dpw",
+      "name": "Department of Public Works (DPW)",
+      "aliases": [
+        "DPW",
+        "Public Works",
+        "Department of Public Works",
+        "18 Mile Road DPW yard"
+      ],
+      "address": "7200 18 Mile Rd., Sterling Heights, MI 48314",
+      "phone": "586-446-2440",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "07:00",
+          "close": "15:30",
+          "note": "After hours emergencies go to 586-469-5151, pressing 1 for the Macomb County 24/7 dispatcher."
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/189/Public-Works",
+        "quote": "Location: 7200 18 Mile Rd., Sterling Heights, MI 48314 Hours: Monday - Friday, 7 a.m. - 3:30 p.m. Department of Public Works | 586-446-2440 | After-hours Emergency | 586-469-5151 |"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Department of Public Works | Monday - Friday, 7 a.m. - 3:30 p.m."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/Facilities/Facility/Details/30",
+          "quote": "Public Works 7200 18 Mile Road Sterling Heights, MI 48310 ... M - F 7:00 AM — 3:30 PM Sat Closed Sun Closed"
+        }
+      ],
+      "conflicts": [
+        "The DPW page gives ZIP 48314 while the Facilities module gives 48310."
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Sterling Heights Public Library",
+      "aliases": [
+        "Library",
+        "Public Library",
+        "SHPL",
+        "shpl.net"
+      ],
+      "address": "40255 Dodge Park Road, Sterling Heights, MI 48313",
+      "phone": "586-446-2665",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu"
+          ],
+          "open": "08:30",
+          "close": "20:00",
+          "note": ""
+        },
+        {
+          "days": [
+            "Fri"
+          ],
+          "open": "13:00",
+          "close": "17:00",
+          "note": ""
+        },
+        {
+          "days": [
+            "Sat"
+          ],
+          "open": "09:30",
+          "close": "17:00",
+          "note": ""
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "13:00",
+          "close": "17:00",
+          "note": "Labor Day through Memorial Day only",
+          "season": "Labor Day to Memorial Day"
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed Sundays between Memorial Day and Labor Day (page also says 'Closed (June - Aug.)')",
+          "season": "Memorial Day to Labor Day"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Library Hours Monday through Thursday 8:30 a.m. - 8 p.m. Friday 1 - 5 p.m. Saturday 9:30 a.m. - 5 p.m. Sunday 1 - 5 p.m. (Labor Day through Memorial Day) Closed (June - Aug.)"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Public Library | M - Th., 8:30 a.m. - 8 p.m., F - 1-5 p.m., Sa - 9:30 a.m. - 5 p.m., Sun., 1-5 p.m."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/642/Contact",
+          "quote": "General Information | 586-446-2665 | Library Administration | 586-446-2640 | ... You may also email the library at: shpl@libcoop.net"
+        },
+        {
+          "url": "https://www.sterlingheights.gov/Facilities/Facility/Details/27",
+          "quote": "Library 40255 Dodge Park Road Sterling Heights, MI 48313-4140 ... Sunday 1 - 5 p.m. (September - May)"
+        }
+      ],
+      "conflicts": [
+        "The Facilities module's structured table shows 'Sun Closed' while its own text and the library page show Sunday 1 to 5 p.m. from Labor Day to Memorial Day."
+      ]
+    },
+    {
+      "id": "library-bookstore",
+      "name": "Library Bookstore (Used, but Sterling Bookstore)",
+      "aliases": [
+        "Used, but Sterling Bookstore",
+        "library bookstore"
+      ],
+      "address": "40255 Dodge Park Road, Sterling Heights, MI 48313 (inside the library)",
+      "phone": "",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Thu"
+          ],
+          "open": "10:00",
+          "close": "19:00",
+          "note": ""
+        },
+        {
+          "days": [
+            "Wed",
+            "Sat"
+          ],
+          "open": "10:00",
+          "close": "16:00",
+          "note": ""
+        },
+        {
+          "days": [
+            "Fri",
+            "Sun"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Bookstore Hours Monday 10 a.m. - 7 p.m. Tuesday 10 a.m. - 7 p.m. Wednesday 10 a.m. - 4 p.m. Thursday 10 a.m. - 7 p.m. Friday Closed Saturday 10 a.m. - 4 p.m. Sunday Closed"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Sterling Heights Community Center",
+      "aliases": [
+        "Community Center",
+        "Parks and Recreation office",
+        "Parks & Rec",
+        "myshpr.net"
+      ],
+      "address": "40250 Dodge Park Rd., Sterling Heights, MI 48313",
+      "phone": "586-446-2700",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "09:00",
+          "close": "17:00",
+          "note": "Business Office Hours (Parks and Recreation office)"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "09:00",
+          "close": "22:00",
+          "note": "Building hours",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Sat"
+          ],
+          "open": "09:00",
+          "close": "20:00",
+          "note": "Building hours",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "12:00",
+          "close": "18:00",
+          "note": "Building hours",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Fri",
+            "Sat"
+          ],
+          "open": "09:00",
+          "close": "20:00",
+          "note": "Building hours",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        },
+        {
+          "days": [
+            "Thu"
+          ],
+          "open": "09:00",
+          "close": "17:00",
+          "note": "Building hours",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/1736/Community-Center",
+        "quote": "40250 Dodge Park Rd., Sterling Heights, MI 48313 Community Center | 586-446-2700 | ... Business Office Hours Monday - Friday 9 a.m. - 5 p.m. Building Hours Labor Day to Memorial Day (Fall/Winter Hours) Monday - Friday: 9 a.m. - 10 p.m. Saturday: 9 a.m. - 8 p.m. Sunday: Noon - 6 p.m. Memorial Day to Labor Day (Summer Hours) Monday - Wednesday and Friday - Saturday: 9 a.m. to 8 p.m. Thursday: 9 a.m. to 5 p.m. Sunday: Closed"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Community Center Hours (Labor Day to Memorial Day 2027) Monday - Friday: 9 a.m. - 10 p.m. Saturday: 9 a.m. - 8 p.m. Sunday: Noon - 6 p.m."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/1737/Rentals",
+          "quote": "The Main Office Hours for rentals are: Monday - Friday 9 a.m. - 4:30 p.m. (excluding holidays) Saturday & Sunday CLOSED"
+        },
+        {
+          "url": "https://www.sterlingheights.gov/2137/Parks-Recreation",
+          "quote": "Phone: 586-446-2700 Special Events: 586-446-2692 Weather Hotline: 586-446-2693"
+        }
+      ],
+      "conflicts": [
+        "The Facilities module entry 'Parks and Recreation - In the Sterling Heights Community Center' (/Facilities/Facility/Details/31) says 'Monday - Friday 9:00 a.m. - 5:00 p.m. Closed daily from 1:00 - 2:00 p.m.'; the Community Center page lists no lunch closure."
+      ]
+    },
+    {
+      "id": "senior-center",
+      "name": "Senior Center (Senior Activity Center)",
+      "aliases": [
+        "Senior Center",
+        "Senior Activity Center",
+        "50+ center"
+      ],
+      "address": "40200 Utica Rd., Sterling Heights, MI 48313",
+      "phone": "586-446-2750",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "09:00",
+          "close": "17:00",
+          "note": "Business Office Hours"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu"
+          ],
+          "open": "09:00",
+          "close": "21:00",
+          "note": "Building hours",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Fri",
+            "Sat"
+          ],
+          "open": "09:00",
+          "close": "17:00",
+          "note": "Building hours",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "open": "09:00",
+          "close": "20:00",
+          "note": "Building hours",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        },
+        {
+          "days": [
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "open": "09:00",
+          "close": "17:00",
+          "note": "Building hours",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/2180/Senior-Center",
+        "quote": "Location: 40200 Utica Rd., Sterling Heights, MI 48313 Senior Center | 586-446-2750 | ... Business Office Hours Monday - Friday: 9 a.m. - 5 p.m. Senior Center Hours Labor Day to Memorial Day (Fall/Winter Hours) Monday – Thursday : 9 a.m. to 9 p.m. Friday - Saturday: 9 a.m. to 5 p.m. Sunday: Closed Memorial Day to Labor Day (Summer Hours) Monday – Wednesday: 9 a.m. to 8 p.m. Thursday – Saturday: 9 a.m. to 5 p.m. Sunday: Closed"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Senior Center Hours Monday - Thursday: 9 a.m. - 9 p.m. Friday - Saturday: 9 a.m. - 5 p.m. Sunday: Closed"
+        },
+        {
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/22396/Winter-2027-Fifty-Plus-Post",
+          "quote": "Winter Building Hours Business Office: 9 a.m. – 5 p.m. M – F Building Hours: 9 a.m. – 9 p.m. M – Th 9 a.m. – 5 p.m. F & S"
+        }
+      ],
+      "conflicts": [
+        "The Facilities module entry 'Senior Activity Center' (/Facilities/Facility/Details/32) says 'Monday - Friday 9 a.m. - 4:30 p.m.'"
+      ]
+    },
+    {
+      "id": "nature-center",
+      "name": "Nature Center",
+      "aliases": [
+        "Nature Center",
+        "Sterling Heights Nature Center"
+      ],
+      "address": "42700 Utica Rd., Sterling Heights, MI 48314",
+      "phone": "586-446-2710",
+      "hours": [
+        {
+          "days": [
+            "Sun",
+            "Mon"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed",
+          "season": "Labor Day to Memorial Day 2027"
+        },
+        {
+          "days": [
+            "Tue",
+            "Thu",
+            "Fri"
+          ],
+          "open": "12:00",
+          "close": "17:00",
+          "note": "Showroom visitor hours",
+          "season": "Labor Day to Memorial Day 2027"
+        },
+        {
+          "days": [
+            "Wed"
+          ],
+          "open": "13:00",
+          "close": "20:00",
+          "note": "Showroom visitor hours",
+          "season": "Labor Day to Memorial Day 2027"
+        },
+        {
+          "days": [
+            "Sat"
+          ],
+          "open": "10:00",
+          "close": "17:00",
+          "note": "Showroom visitor hours",
+          "season": "Labor Day to Memorial Day 2027"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/302/Nature-Center",
+        "quote": "Location: 42700 Utica Rd., Sterling Heights, MI 48314 Nature Center | 586-446-2710 | Email | Showroom Visitor Hours (Labor Day to Memorial Day 2027) Sunday and Monday: Closed Tuesday, Thursday and Friday: Noon – 5 p.m. Wednesday: 1 – 8 p.m. Saturday: 10 a.m. – 5 p.m."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Nature Center Sunday and Monday: Closed Tuesday, Thursday and Friday: Noon – 5 p.m. Wednesday: 1 – 8 p.m. Saturday: 10 a.m. – 5 p.m."
+        }
+      ],
+      "conflicts": [
+        "The Nature Center page gives ZIP 48314 while the Facilities module and calendar events give 48313.",
+        "Summer (Memorial Day to Labor Day) hours are not published."
+      ]
+    },
+    {
+      "id": "conservatory",
+      "name": "Sterling Heights Butterfly Conservatory (Community Garden at James C. Nelson Park)",
+      "aliases": [
+        "Conservatory",
+        "Butterfly Conservatory",
+        "Butterfly House",
+        "Nelson Park Conservatory"
+      ],
+      "address": "James C. Nelson Park, 2775 15 Mile Rd., Sterling Heights, MI 48310",
+      "phone": "586-446-2700",
+      "hours": [
+        {
+          "days": [
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "13:00",
+          "close": "18:30",
+          "note": "",
+          "season": "Memorial Day to Labor Day"
+        },
+        {
+          "days": [
+            "Sat",
+            "Sun"
+          ],
+          "open": "10:00",
+          "close": "15:00",
+          "note": "",
+          "season": "Memorial Day to Labor Day"
+        },
+        {
+          "days": [
+            "Fri"
+          ],
+          "open": "13:00",
+          "close": "18:30",
+          "note": "",
+          "season": "Labor Day through October"
+        },
+        {
+          "days": [
+            "Sat",
+            "Sun"
+          ],
+          "open": "10:00",
+          "close": "15:00",
+          "note": "",
+          "season": "Labor Day through October"
+        }
+      ],
+      "season": "The welcome sign gives the season as May to October, hours are published only from Memorial Day through October, and by that season the Conservatory is not open from November to April.",
+      "source": {
+        "url": "https://www.sterlingheights.gov/2328/Community-Garden-at-Nelson-Park",
+        "quote": "Conservatory Memorial Day - Labor Day Tuesday - Friday: 1 - 6:30 p.m. Saturday and Sunday: 10 a.m. - 3 p.m. Labor Day - October Friday: 1 - 6:30 p.m. Saturday and Sunday: 10 a.m. – 3 p.m"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2381/Community-Garden-Welcome-Sign",
+          "quote": "Butterfly Conservatory Hours May – October For current hours, please contact Sterling Heights Parks and Recreation. ... For rental or field trip information, please contact the Nature Center at 586-446-2710 or naturecenter@sterlingheights.gov."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/2328/Community-Garden-at-Nelson-Park",
+          "quote": "Weather-related closures and operational changes will be communicated through the Parks and Recreation Weather Hotline. ... Weather Hotline: 586-446-2693"
+        }
+      ],
+      "phone_note": "The phone is the Parks and Recreation main line (586-446-2700 on the Community Center page), because the welcome sign says to contact Parks and Recreation for current hours, while the weather hotline is 586-446-2693 and the Nature Center at 586-446-2710 handles rentals and field trips."
+    },
+    {
+      "id": "community-garden",
+      "name": "Community Garden at Nelson Park",
+      "aliases": [
+        "Community Garden",
+        "Nelson Park garden"
+      ],
+      "address": "James C. Nelson Park, 2775 15 Mile Rd., Sterling Heights, MI 48310",
+      "phone": "586-446-2700",
+      "hours": [
+        {
+          "days": [
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "open": "07:00",
+          "close": "22:00",
+          "note": "",
+          "season": "May to September"
+        },
+        {
+          "days": [
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "open": "07:00",
+          "close": "20:00",
+          "note": "",
+          "season": "October"
+        },
+        {
+          "days": [
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed",
+          "season": "November to April"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/2381/Community-Garden-Welcome-Sign",
+        "quote": "Community Garden Hours 7 a.m. – 10 p.m. (May – September) 7 a.m. – 8 p.m. (October) Closed (November – April)"
+      },
+      "note": "Access to the garden requires registration and a valid garden bed license (welcome sign)."
+    },
+    {
+      "id": "athletic-hub",
+      "name": "Athletic Hub",
+      "aliases": [
+        "Athletic Hub",
+        "pickleball center",
+        "Rally Room"
+      ],
+      "address": "35630 Van Dyke Ave., Sterling Heights, MI 48312",
+      "phone": "586-446-2730",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "open": "09:00",
+          "close": "21:00",
+          "note": "",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "11:00",
+          "close": "18:00",
+          "note": "",
+          "season": "Labor Day to Memorial Day (Fall/Winter Hours)"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Fri"
+          ],
+          "open": "09:00",
+          "close": "19:00",
+          "note": "",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        },
+        {
+          "days": [
+            "Thu",
+            "Sat"
+          ],
+          "open": "09:00",
+          "close": "17:00",
+          "note": "",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "",
+          "close": "",
+          "note": "Closed",
+          "season": "Memorial Day to Labor Day (Summer Hours)"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/2502/Athletic-Hub",
+        "quote": "Address: 35630 Van Dyke Ave., Sterling Heights, MI, 48312 Phone: 586-446-2730 Building Hours Labor Day to Memorial Day (Fall/Winter Hours) Monday - Saturday: 9 a.m. - 9 p.m. Sunday: 11 a.m. - 6 p.m. Memorial Day to Labor Day (Summer Hours) Monday - Wednesday and Friday: 9 a.m. - 7 p.m. Thursday & Saturday: 9 a.m. - 5 p.m. Sunday: Closed"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Athletic Hub Monday - Saturday: 9 a.m. - 9 p.m. Sunday: 11 a.m. - 6 p.m."
+        }
+      ]
+    },
+    {
+      "id": "police",
+      "name": "Police Department (front desk / office)",
+      "aliases": [
+        "Police Department",
+        "SHPD",
+        "police front desk"
+      ],
+      "address": "40333 Dodge Park Rd., Sterling Heights, MI 48313",
+      "phone": "586-446-2801",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "08:30",
+          "close": "17:00",
+          "note": "Office hours, with non emergency dispatch at 586-446-2800 and emergencies at 911."
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/466/Police-Department",
+        "quote": "Location: 40333 Dodge Park Rd., Sterling Heights, MI 48313 Office Hours: Monday - Friday, 8:30 a.m. - 5 p.m. Police Department Front Desk | 586-446-2801 | Non-Emergency Police Dispatch | 586-446-2800 |"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Police Department Office Hours | Monday - Friday, 8:30 a.m. - 5 p.m."
+        }
+      ],
+      "conflicts": [
+        "The Facilities module (/Facilities/Facility/Details/29) says 'Monday - Friday 9 a.m. - 5 p.m.'"
+      ]
+    },
+    {
+      "id": "fire-hq",
+      "name": "Fire Department headquarters (Fire Station No. 5)",
+      "aliases": [
+        "Fire Department",
+        "Fire Headquarters",
+        "Fire Station No. 5"
+      ],
+      "address": "41625 Ryan Rd., Sterling Heights, MI 48314",
+      "phone": "586-446-2950",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "08:00",
+          "close": "16:30",
+          "note": "Office hours, with non emergency dispatch at 586-469-5502 and emergencies at 911."
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/451/Fire-Department",
+        "quote": "Location: 41625 Ryan Rd., Sterling Heights, MI 48314 Hours: Monday - Friday, 8 a.m. - 4:30 p.m. ... Non-Emergency Dispatch | 586-469-5502 | Non-Emergency Business | 586-446-2950 |"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "Fire Department Office Hours | Monday - Friday, 8 a.m. - 4:30 p.m."
+        }
+      ],
+      "conflicts": [
+        "The Facilities module (/Facilities/Facility/Details/26) says 'Monday - Friday 8:30 a.m. - 4:30 p.m.'"
+      ]
+    },
+    {
+      "id": "district-court",
+      "name": "41-A District Court",
+      "aliases": [
+        "41-A District Court",
+        "41A District Court",
+        "district court",
+        "courthouse"
+      ],
+      "address": "40111 Dodge Park Rd., Sterling Heights, MI 48313",
+      "phone": "586-446-2500",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "08:30",
+          "close": "12:00",
+          "note": "Lobby hours (morning)"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "13:00",
+          "close": "16:00",
+          "note": "Lobby hours (afternoon), closed noon to 1 p.m. for lunch"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "08:30",
+          "close": "12:00",
+          "note": "Telephone hours (morning)"
+        },
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "open": "13:00",
+          "close": "16:30",
+          "note": "Telephone hours (afternoon)"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/421/41-A-District-Court",
+        "quote": "The 41-A District Court is open to the public Monday - Friday except federal holidays. Lobby Hours: 8:30 a.m. to 12:00 p.m., and 1:00 p.m. to 4:00 p.m. Telephone Hours: 8:30 a.m. to 12:00 p.m., and 1:00 p.m. to 4:30 p.m. Closed daily during 12 - 1 p.m. lunch hour."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/2170/Hours-of-Operation",
+          "quote": "41-A District Court | Monday - Friday, 8:30 a.m. - 4 p.m. (closed 12-1 p.m. for lunch)"
+        }
+      ],
+      "conflicts": [
+        "The Facilities module (/Facilities/Facility/Details/33) says 'Monday - Friday 8:30 a.m. - 4:30 p.m. Closed Daily Noon - 1 p.m.'",
+        "The court is 'open ... Monday - Friday except federal holidays'; federal holidays absent from the city's closure list (for example Juneteenth) are not addressed."
+      ]
+    },
+    {
+      "id": "dodge-park-ice-rink",
+      "name": "Dodge Park Ice Rink",
+      "aliases": [
+        "ice rink",
+        "Dodge Park rink",
+        "skating rink"
+      ],
+      "address": "Dodge Park, 40620 Utica Road, Sterling Heights, MI 48313",
+      "phone": "586-446-2711",
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu"
+          ],
+          "open": "12:00",
+          "close": "21:00",
+          "note": "Winter season (opened Tuesday, Dec. 1, 2026)"
+        },
+        {
+          "days": [
+            "Fri"
+          ],
+          "open": "12:00",
+          "close": "22:00",
+          "note": ""
+        },
+        {
+          "days": [
+            "Sat"
+          ],
+          "open": "11:00",
+          "close": "22:00",
+          "note": ""
+        },
+        {
+          "days": [
+            "Sun"
+          ],
+          "open": "11:00",
+          "close": "20:00",
+          "note": ""
+        }
+      ],
+      "holiday_hours": [
+        {
+          "date": "2026-12-24",
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "date": "2026-12-25",
+          "closed": true
+        },
+        {
+          "date": "2026-12-31",
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "date": "2027-01-01",
+          "closed": true
+        },
+        {
+          "date": "2027-02-14",
+          "open": "11:00",
+          "close": "17:00"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/1650/Dodge-Park-Ice-Rink",
+        "quote": "For up to the minute information regarding closures, call the Ice Rink Hotline at 586-446-2711. Dodge Park Ice Rink Hours Monday through Thursday: 12 – 9 p.m. Friday: 12 - 10 p.m. Saturday: 11 a.m. - 10 p.m. Sunday: 11 a.m. - 8 p.m. Holiday Hours Dec. 24: 11 a.m. - 3 p.m. Dec. 25: Closed Dec. 31: 11 a.m. - 3 p.m. Jan. 1: Closed Feb. 14: 11 a.m. - 5 p.m."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/m/NewsFlash/Home/Detail/2126",
+          "quote": "The Dodge Park Ice Rink officially opens for the season Tuesday, Dec. 1!"
+        },
+        {
+          "url": "https://www.sterlingheights.gov/Facilities/Facility/Details/11",
+          "quote": "Dodge Park 40620 Utica Road Sterling Heights, MI 48313 Contact Splash Pad/Ice Rink Weather Hotline 586-446-2711"
+        }
+      ]
+    },
+    {
+      "id": "upton-house",
+      "name": "Upton House Museum",
+      "aliases": [
+        "Upton House",
+        "historical museum"
+      ],
+      "address": "40433 Dodge Park Road, Sterling Heights, MI 48313",
+      "phone": "586-446-2495",
+      "hours": [
+        {
+          "days": [
+            "Wed"
+          ],
+          "open": "13:00",
+          "close": "16:00",
+          "note": "Tours by library staff; other tour dates set monthly by the Historical Commission"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/789/Upton-House-Museum",
+        "quote": "Library staff will be at the Upton House Museum every Wednesday from 1 to 4 p.m. for tours. Other tour dates are scheduled by the Historical Commission each month. Please see the Library's Program Calendar for dates. For more information please call 586-446-2495."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/Facilities/Facility/Details/35",
+          "quote": "Wed 1:00 PM — 4:00 PM ... Other Also open the second Sunday of the month from 1 to 4 p.m."
+        }
+      ]
+    },
+    {
+      "id": "city-parks",
+      "name": "City parks (general park hours)",
+      "aliases": [
+        "parks",
+        "Dodge Park",
+        "Delia Park",
+        "park hours"
+      ],
+      "address": "Various",
+      "phone": "586-446-2700",
+      "hours": [
+        {
+          "days": [
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "open": "07:00",
+          "close": "22:00",
+          "note": "",
+          "season": "April through September"
+        },
+        {
+          "days": [
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "open": "07:00",
+          "close": "20:00",
+          "note": "",
+          "season": "October through March"
+        }
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/Facilities/Facility/Details/11",
+        "quote": "Parks are open 7 a.m. to 10 p.m. April through September. Parks are open 7 a.m. to 8 p.m. October through March."
+      }
+    }
+  ],
+  "holiday_closures": [
+    {
+      "date": "2026-12-17",
+      "name": "Staff training day (the city's 'in-service day')",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "library",
+        "district-court",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "partial": {
+        "community-center": "opens 17:00 for evening activities",
+        "senior-center": "opens 17:00 for evening activities",
+        "athletic-hub": "opens 17:00 for evening activities (splash notice only)"
+      },
+      "refuse": "not delayed",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=10227",
+        "quote": "City buildings will be closed on Thursday, Dec. 17 for an in-service day. City buildings include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center and Butterfly Conservatory. Community Center and Senior Center will open at 5 p.m. for evening activities. Refuse collection will not be delayed."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/api/v1/SplashModal/Get?targetId=1&targetType=1&requestMode=0",
+          "quote": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day. City facilities include City Hall, DPW, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Dec. 17 - Staff In-Service Day"
+        }
+      ],
+      "note": "The splash notice adds the Athletic Hub (opening at 5 p.m.) and omits the court; the calendar event names the court and the Butterfly Conservatory and omits the Athletic Hub."
+    },
+    {
+      "date": "2026-12-24",
+      "name": "Christmas Eve",
+      "facilities": [
+        "city-hall",
+        "library",
+        "dpw",
+        "district-court",
+        "community-center",
+        "nature-center",
+        "conservatory",
+        "senior-center",
+        "athletic-hub"
+      ],
+      "partial": {
+        "dodge-park-ice-rink": "open 11:00-15:00"
+      },
+      "refuse": "no delay this day, and the Christmas Day delay moves only Friday collection by one day",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=10045",
+        "quote": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays. City facilities include City Hall, Library, DPW, 41-A District Court, Community Center, Nature Center, Butterfly Conservatory and Senior Center. Please note, refuse collection will be delayed one day on Friday only."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/m/NewsFlash/Home/Detail/2126",
+          "quote": "Sterling Heights Parks and Recreation offices and facilities will be closed Dec. 24-25 and Dec. 31-Jan. 1 for the holidays. The Dodge Park Ice Rink will be open from 11 a.m. to 3 p.m. Dec. 24 and 31 and closed Dec. 25 and Jan. 1."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Dec. 24-27 – Christmas Eve & Day"
+        }
+      ],
+      "note": "The Athletic Hub is not named in this event, which was created in Nov. 2025 or Jan. 2026 before the Hub opened, but the Parks and Recreation News Flash says P&R facilities are closed these days."
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "facilities": [
+        "city-hall",
+        "library",
+        "dpw",
+        "district-court",
+        "community-center",
+        "nature-center",
+        "conservatory",
+        "senior-center",
+        "athletic-hub",
+        "dodge-park-ice-rink"
+      ],
+      "refuse": "delayed one day on Friday only (Friday pickups move to Saturday Dec. 26)",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=10046",
+        "quote": "City buildings will be closed Dec. 24 and 25 for the upcoming holidays. City facilities include City Hall, Library, DPW, 41-A District Court, Community Center, Nature Center, Butterfly Conservatory and Senior Center. Please note, refuse collection will be delayed one day on Friday only."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/m/NewsFlash/Home/Detail/2126",
+          "quote": "Sterling Heights Parks and Recreation offices and facilities will be closed Dec. 24-25 and Dec. 31-Jan. 1 for the holidays. The Dodge Park Ice Rink will be open from 11 a.m. to 3 p.m. Dec. 24 and 31 and closed Dec. 25 and Jan. 1."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/226/Refuse-Collection",
+          "quote": "Christmas Day - Friday, Dec. 25, 2026, one day delay Friday only"
+        }
+      ],
+      "note": "The Athletic Hub is not named in this event, which was created in Nov. 2025 or Jan. 2026 before the Hub opened, but the Parks and Recreation News Flash says P&R facilities are closed these days."
+    },
+    {
+      "date": "2026-12-26",
+      "name": "Christmas holiday (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "Friday Dec. 25 routes are collected this Saturday after the one day delay",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 24-27 – Christmas Eve & Day"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "name": "Christmas holiday (library only; library is open Sundays in winter)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 24-27 – Christmas Eve & Day"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "name": "New Year's Eve",
+      "facilities": [
+        "city-hall",
+        "library",
+        "dpw",
+        "district-court",
+        "community-center",
+        "nature-center",
+        "senior-center",
+        "athletic-hub"
+      ],
+      "partial": {
+        "dodge-park-ice-rink": "open 11:00-15:00"
+      },
+      "refuse": "no delay this day, and the New Year's Day delay moves only Friday collection by one day",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=10375",
+        "quote": "City buildings will be closed Dec. 31 and Jan. 1. City facilities include City Hall, Library, DPW, 41-A District Court, Community Center, Nature Center, and Senior Center. Please note, refuse collection will be delayed one day on Friday only."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/m/NewsFlash/Home/Detail/2126",
+          "quote": "Sterling Heights Parks and Recreation offices and facilities will be closed Dec. 24-25 and Dec. 31-Jan. 1 for the holidays. The Dodge Park Ice Rink will be open from 11 a.m. to 3 p.m. Dec. 24 and 31 and closed Dec. 25 and Jan. 1."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Dec. 31 - Jan. 3 –New Year’s Eve & Day"
+        }
+      ],
+      "note": "The Athletic Hub is not named in this event, which was created in Nov. 2025 or Jan. 2026 before the Hub opened, but the Parks and Recreation News Flash says P&R facilities are closed these days. The Conservatory is not named either, and it is seasonal from May to October."
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "facilities": [
+        "city-hall",
+        "library",
+        "dpw",
+        "district-court",
+        "community-center",
+        "nature-center",
+        "senior-center",
+        "athletic-hub",
+        "dodge-park-ice-rink"
+      ],
+      "refuse": "delayed one day on Friday only (Friday pickups move to Saturday Jan. 2)",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=10376",
+        "quote": "City Buildings Closed Friday, January 1, 2027"
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=10375",
+          "quote": "City buildings will be closed Dec. 31 and Jan. 1. City facilities include City Hall, Library, DPW, 41-A District Court, Community Center, Nature Center, and Senior Center. Please note, refuse collection will be delayed one day on Friday only."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/m/NewsFlash/Home/Detail/2126",
+          "quote": "Sterling Heights Parks and Recreation offices and facilities will be closed Dec. 24-25 and Dec. 31-Jan. 1 for the holidays. The Dodge Park Ice Rink will be open from 11 a.m. to 3 p.m. Dec. 24 and 31 and closed Dec. 25 and Jan. 1."
+        },
+        {
+          "url": "https://www.sterlingheights.gov/226/Refuse-Collection",
+          "quote": "New Year's Day - Friday, Jan. 1, 2027, one day delay Friday only"
+        }
+      ],
+      "note": "This event has no description, and the Dec. 31 event (EID 10375) says the buildings close on both Dec. 31 and Jan. 1."
+    },
+    {
+      "date": "2027-01-02",
+      "name": "New Year's holiday (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "Friday Jan. 1 routes are collected this Saturday after the one day delay",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 31 - Jan. 3 –New Year’s Eve & Day"
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "name": "New Year's holiday (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 31 - Jan. 3 –New Year’s Eve & Day"
+      }
+    },
+    {
+      "date": "2027-01-18",
+      "name": "Martin Luther King Jr. Day",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "not delayed",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11169",
+        "quote": "City buildings will be closed Monday, Jan. 18, in observance of Martin Luther King Jr. Day. City facilities include City Hall, DPW, 41-A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Refuse collection will not be delayed."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Jan. 18 – Martin Luther King Jr. Day"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-15",
+      "name": "Staff training day (the city's 'in-service day', called Presidents' Day in the Fifty Plus Post)",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "partial": {
+        "community-center": "opens 17:00",
+        "senior-center": "opens 17:00",
+        "athletic-hub": "opens 17:00"
+      },
+      "refuse": "not delayed",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11200",
+        "quote": "City buildings will be closed on Monday, Feb. 15 for an in-service day. City facilities include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities. Refuse collection will not be delayed."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/22396/Winter-2027-Fifty-Plus-Post",
+          "quote": "February 15: Presidents’ Day (until 5 p.m.)"
+        },
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Feb. 15 – Staff In-Service Day"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "not delayed",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11202",
+        "quote": "City buildings will be closed on Friday, March 26, in observance of Good Friday. City facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Refuse collection will not be delayed."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "March 26-28 – Easter"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-27",
+      "name": "Easter (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "March 26-28 – Easter"
+      }
+    },
+    {
+      "date": "2027-03-28",
+      "name": "Easter (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "March 26-28 – Easter"
+      }
+    },
+    {
+      "date": "2027-05-09",
+      "name": "Mother's Day (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "May 9 – Mother's Day"
+      }
+    },
+    {
+      "date": "2027-05-29",
+      "name": "Memorial Day weekend (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "May 29-31 – Memorial Day Weekend"
+      }
+    },
+    {
+      "date": "2027-05-30",
+      "name": "Memorial Day weekend (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "May 29-31 – Memorial Day Weekend"
+      }
+    },
+    {
+      "date": "2027-05-31",
+      "name": "Memorial Day",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "delayed one day all week",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11203",
+        "quote": "City buildings will be closed Monday, May 31, in observance of Memorial Day. City facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Refuse collection will be delayed one day all week."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/226/Refuse-Collection",
+          "quote": "Memorial Day - Monday, May 31, 2027, one day delay all week"
+        },
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "May 29-31 – Memorial Day Weekend"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-03",
+      "name": "Fourth of July (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 3-5 – Fourth of July"
+      }
+    },
+    {
+      "date": "2027-07-04",
+      "name": "Fourth of July (library only; Sunday)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 3-5 – Fourth of July"
+      }
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Independence Day (observed)",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "delayed one day all week (calendar event; NOT listed in the 2026/27 table on /226)",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11204",
+        "quote": "City buildings will be closed Monday, July 5, in observance of Independence Day. City facilities include City Hall, Library, 41A District Court, DPW, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Refuse collection will be delayed one day all week."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "July 3-5 – Fourth of July"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-26",
+      "name": "Sterlingfest (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 26-31 – Sterlingfest"
+      }
+    },
+    {
+      "date": "2027-07-27",
+      "name": "Sterlingfest (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 26-31 – Sterlingfest"
+      }
+    },
+    {
+      "date": "2027-07-28",
+      "name": "Sterlingfest (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 26-31 – Sterlingfest"
+      }
+    },
+    {
+      "date": "2027-07-29",
+      "name": "Sterlingfest (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 26-31 – Sterlingfest"
+      }
+    },
+    {
+      "date": "2027-07-30",
+      "name": "Sterlingfest (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 26-31 – Sterlingfest"
+      }
+    },
+    {
+      "date": "2027-07-31",
+      "name": "Sterlingfest (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "July 26-31 – Sterlingfest"
+      }
+    },
+    {
+      "date": "2027-09-04",
+      "name": "Labor Day weekend (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Sept. 4-6 – Labor Day Weekend"
+      }
+    },
+    {
+      "date": "2027-09-05",
+      "name": "Labor Day weekend (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Sept. 4-6 – Labor Day Weekend"
+      }
+    },
+    {
+      "date": "2027-09-06",
+      "name": "Labor Day",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "delayed one day all week",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11205",
+        "quote": "City offices will be closed Monday, Sept. 6, in observance of Labor Day. City facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Refuse collection will be delayed one day all week."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/226/Refuse-Collection",
+          "quote": "Labor Day - Monday, Sept. 6, 2027, one day delay all week"
+        },
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Sept. 4-6 – Labor Day Weekend"
+        }
+      ]
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Staff training day (the city's 'in-service day')",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "partial": {
+        "community-center": "opens 17:00",
+        "senior-center": "opens 17:00",
+        "athletic-hub": "opens 17:00"
+      },
+      "refuse": "not delayed",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11201",
+        "quote": "City buildings will be closed on Monday, Oct. 11 for an in-service day. City facilities include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities. Refuse collection will not be delayed."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Oct. 11 – Staff In-Service Day"
+        }
+      ]
+    },
+    {
+      "date": "2027-11-11",
+      "name": "Veterans Day",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "not delayed",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11206",
+        "quote": "City buildings will be closed on Thursday, Nov. 11, in observance of Veterans Day. City facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Refuse collection will not be delayed."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Nov. 11 – Veterans Day"
+        }
+      ]
+    },
+    {
+      "date": "2027-11-24",
+      "name": "Day before Thanksgiving (library closes at 5 p.m.)",
+      "facilities": [
+        "library"
+      ],
+      "partial": {
+        "library": "closes 17:00"
+      },
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Nov. 24 – Close at 5 p.m."
+      }
+    },
+    {
+      "date": "2027-11-25",
+      "name": "Thanksgiving Day",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "Thursday collection picked up Friday; Friday collection picked up Saturday",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11207",
+        "quote": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday. Normal operations will resume on Monday, Nov. 29. City facilities include City Hall, DPW, 41A District Court, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Refuse collection will be delayed one day. Thursday collection will be picked up Friday, and Friday collection will be pick up on Saturday."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Nov. 25-28 – Thanksgiving Weekend"
+        }
+      ]
+    },
+    {
+      "date": "2027-11-26",
+      "name": "Day after Thanksgiving",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "refuse": "Friday collection picked up Saturday",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11208",
+        "quote": "City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday. Normal operations will resume on Monday, Nov. 29. ... Refuse collection will be delayed one day. Thursday collection will be picked up Friday, and Friday collection will be pick up on Saturday."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Nov. 25-28 – Thanksgiving Weekend"
+        }
+      ]
+    },
+    {
+      "date": "2027-11-27",
+      "name": "Thanksgiving weekend (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "Friday Nov. 26 routes collected this Saturday",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Nov. 25-28 – Thanksgiving Weekend"
+      }
+    },
+    {
+      "date": "2027-11-28",
+      "name": "Thanksgiving weekend (library only)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "n/a",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Nov. 25-28 – Thanksgiving Weekend"
+      }
+    },
+    {
+      "date": "2027-12-16",
+      "name": "Staff training day (the city's 'in-service day')",
+      "facilities": [
+        "city-hall",
+        "dpw",
+        "district-court",
+        "library",
+        "community-center",
+        "senior-center",
+        "nature-center",
+        "conservatory",
+        "athletic-hub"
+      ],
+      "partial": {
+        "community-center": "opens 17:00",
+        "senior-center": "opens 17:00",
+        "athletic-hub": "opens 17:00"
+      },
+      "refuse": "not delayed",
+      "source": {
+        "url": "https://www.sterlingheights.gov/Calendar.aspx?EID=11209",
+        "quote": "City buildings will be closed on Thursday, Dec. 16 for an in-service day. City facilities include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub. Community Center, Senior Center and Athletic Hub will open at 5 p.m. for evening activities. Refuse collection will not be delayed."
+      },
+      "other_sources": [
+        {
+          "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+          "quote": "Dec. 16 – Staff In-Service Day"
+        }
+      ]
+    },
+    {
+      "date": "2027-12-23",
+      "name": "Christmas Eve and Christmas Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 23-26 – Christmas Eve and Christmas Day"
+      }
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve and Christmas Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 23-26 – Christmas Eve and Christmas Day"
+      }
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Eve and Christmas Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 23-26 – Christmas Eve and Christmas Day"
+      }
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Christmas Eve and Christmas Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 23-26 – Christmas Eve and Christmas Day"
+      }
+    },
+    {
+      "date": "2027-12-30",
+      "name": "New Year's Eve and New Year's Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 30-Jan. 2 – New Year's Eve and New Year's Day"
+      }
+    },
+    {
+      "date": "2027-12-31",
+      "name": "New Year's Eve and New Year's Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 30-Jan. 2 – New Year's Eve and New Year's Day"
+      }
+    },
+    {
+      "date": "2028-01-01",
+      "name": "New Year's Eve and New Year's Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 30-Jan. 2 – New Year's Eve and New Year's Day"
+      }
+    },
+    {
+      "date": "2028-01-02",
+      "name": "New Year's Eve and New Year's Day (library list only; no citywide event posted yet)",
+      "facilities": [
+        "library"
+      ],
+      "refuse": "not published",
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Dec. 30-Jan. 2 – New Year's Eve and New Year's Day"
+      }
+    }
+  ],
+  "recurring_closures": [
+    {
+      "rule": "Library closed Sundays between Memorial Day and Labor Day",
+      "facilities": [
+        "library"
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/1433/Hours-Location",
+        "quote": "Closed Sundays between Memorial Day and Labor Day"
+      }
+    },
+    {
+      "rule": "Senior Center 50+ program and building closure on the day of A Sterling Christmas (Dec. 5, 2026, past)",
+      "facilities": [
+        "senior-center"
+      ],
+      "source": {
+        "url": "https://www.sterlingheights.gov/DocumentCenter/View/22396/Winter-2027-Fifty-Plus-Post",
+        "quote": "December 5: Sterling Christmas"
+      }
+    }
+  ],
+  "refuse": {
+    "collector": "Priority Waste (contract approved 2023, service since May 1, 2024); missed pickups 586-228-1200, DPW 586-446-2440 (Option 8)",
+    "delays": [
+      {
+        "holiday": "Thanksgiving Day",
+        "date": "2026-11-26",
+        "rule_verbatim": "Thanksgiving Day - Thursday, Nov. 26, 2026, one day delay Thursday & Friday only",
+        "affected_days": [
+          "Thu",
+          "Fri"
+        ],
+        "shift_days": 1,
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "holiday": "Christmas Day",
+        "date": "2026-12-25",
+        "rule_verbatim": "Christmas Day - Friday, Dec. 25, 2026, one day delay Friday only",
+        "affected_days": [
+          "Fri"
+        ],
+        "shift_days": 1,
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "holiday": "New Year's Day",
+        "date": "2027-01-01",
+        "rule_verbatim": "New Year's Day - Friday, Jan. 1, 2027, one day delay Friday only",
+        "affected_days": [
+          "Fri"
+        ],
+        "shift_days": 1,
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "holiday": "Memorial Day",
+        "date": "2027-05-31",
+        "rule_verbatim": "Memorial Day - Monday, May 31, 2027, one day delay all week",
+        "affected_days": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "shift_days": 1,
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "holiday": "Labor Day",
+        "date": "2027-09-06",
+        "rule_verbatim": "Labor Day - Monday, Sept. 6, 2027, one day delay all week",
+        "affected_days": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "shift_days": 1,
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "holiday": "Independence Day (observed)",
+        "date": "2027-07-05",
+        "rule_verbatim": "Refuse collection will be delayed one day all week.",
+        "affected_days": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "shift_days": 1,
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11204",
+        "note": "From the city calendar event, NOT from the 2026/27 table on /226, which omits Independence Day. Priority Waste lists Independence Day among observed holidays."
+      },
+      {
+        "holiday": "Thanksgiving Day 2027",
+        "date": "2027-11-25",
+        "rule_verbatim": "Refuse collection will be delayed one day. Thursday collection will be picked up Friday, and Friday collection will be pick up on Saturday.",
+        "affected_days": [
+          "Thu",
+          "Fri"
+        ],
+        "shift_days": 1,
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11207",
+        "note": "From the city calendar event (outside the 2026/27 table)."
+      }
+    ],
+    "table_heading_verbatim": "2026/27 Refuse Collection Delays",
+    "no_delay_closure_days": [
+      {
+        "date": "2026-12-17",
+        "quote": "Refuse collection will not be delayed.",
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=10227"
+      },
+      {
+        "date": "2027-01-18",
+        "quote": "Refuse collection will not be delayed.",
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11169"
+      },
+      {
+        "date": "2027-02-15",
+        "quote": "Refuse collection will not be delayed.",
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11200"
+      },
+      {
+        "date": "2027-03-26",
+        "quote": "Refuse collection will not be delayed.",
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11202"
+      },
+      {
+        "date": "2027-10-11",
+        "quote": "Refuse collection will not be delayed.",
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11201"
+      },
+      {
+        "date": "2027-11-11",
+        "quote": "Refuse collection will not be delayed.",
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11206"
+      },
+      {
+        "date": "2027-12-16",
+        "quote": "Refuse collection will not be delayed.",
+        "source": "https://www.sterlingheights.gov/Calendar.aspx?EID=11209"
+      }
+    ],
+    "contractor_rule": {
+      "text": "We observe the following holidays: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day If your service day is on or after the holiday, that week, your service day will be delayed one day.",
+      "source": "https://www.prioritywaste.com/municipality/sterling-heights-mi/"
+    },
+    "rules": [
+      {
+        "text": "Your curbside refuse is collected Monday through Friday. View the Refuse Collection Map to see which day your residence will have curbside refuse collection.",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "Residents are reminded that no refuse or yard waste should be placed at curbside earlier than 1 p.m. the day before collection.",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "No items should be placed in the street.",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "All refuse must be out by 7 a.m. on your scheduled collection day. Even if the trucks usually come later in the day, schedules sometimes change. Remember, you can put everything out the night before.",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "Make sure the refuse and recycling cart lids are closed to avoid littering and rodent access.",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "Place carts at the curb with the lid opening facing toward the street.",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "All containers must be removed from curbside no later than 10 hours following collection.",
+        "source": "https://www.sterlingheights.gov/229/Yard-Waste-Collection"
+      },
+      {
+        "text": "Trash Carts | 95-Gallon | 60 Pounds (maximum capacity | weight limit when full)",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "Yard Waste Carts | 95-Gallon | 100 Pounds; Paper Bags | 30-Gallon (Heavy Duty) | 50 Pounds",
+        "source": "https://www.sterlingheights.gov/226/Refuse-Collection"
+      },
+      {
+        "text": "Please do not dispose of any recyclable items inside a plastic bag. All items should be deposited loosely into your recycle cart.",
+        "source": "https://www.sterlingheights.gov/219/Recycling"
+      },
+      {
+        "text": "Place your cart on the curb after 1 p.m. the day before your collection day or no later than 7 a.m. on your collection day.",
+        "source": "https://www.prioritywaste.com/wp-content/uploads/2024/04/RECYCLE-Educational-Packet-20240403.pdf"
+      },
+      {
+        "text": "Bulk items will be serviced on the same day as regular collection without an additional cost.",
+        "source": "https://www.sterlingheights.gov/2272/Were-on-a-Roll"
+      },
+      {
+        "text": "There is a FIVE-ITEM LIMIT for bulk refuse pick up each week. ... Each individually bundled item will count as one bulk item. Bundled items must be no more than 4 feet long and weigh no more than 50 pounds.",
+        "source": "https://www.sterlingheights.gov/2272/Were-on-a-Roll"
+      },
+      {
+        "text": "NO CHARGE bulk items include: appliances (refrigerators and freezers must have doors removed), furniture, carpet that is rolled and tied in bundles of four feet or shorter, small home remodel projects like doors and mirrors (taped as much as possible to avoid shattering), drained hot water tanks, mattresses (must be in a mattress bag if soiled or has any bug infestation), wood boards with no nails or screws tied in bundles of four feet or shorter and large cardboard boxes broken down in bundles of four feet or shorter.",
+        "source": "https://www.sterlingheights.gov/2272/Were-on-a-Roll"
+      },
+      {
+        "text": "Items that DO NOT qualify as bulk refuse include: dirt/soil, brick/block, wet paint cans/oils, wood with nails/screws, fully intact basketball poles and backboards, hot tubs, pool tables, trash bags of any kind, boxes filled with refuse, yard waste in plastic bags and any non-approved containers.",
+        "source": "https://www.sterlingheights.gov/2272/Were-on-a-Roll"
+      },
+      {
+        "text": "A special pick-up ranges from $137.50 to $275, depending on the size. ... If you want to schedule a Special Pickup from Priority Waste, please call 586-228-1200.",
+        "source": "https://www.sterlingheights.gov/2272/Were-on-a-Roll"
+      },
+      {
+        "text": "Bulk Pick Up/Special Pick Up: Weekly pick up – Limit (5) Items.",
+        "source": "https://www.prioritywaste.com/municipality/sterling-heights-mi/"
+      },
+      {
+        "text": "For the week of Dec. 28, 2026 - Jan. 2, 2027, Priority Waste will collect bagged refuse placed outside of the cart to accommodate holiday refuse overflow. This applies to refuse only. All recycling material must still be placed in the cart, and bulk items will still be limited to five items. Anything placed outside your cart must be bagged and will not be recycled. After Jan. 2, all refuse must go back to being placed in the cart.",
+        "source": "https://www.sterlingheights.gov/1636/Refuse-disposal-tips-for-odds-and-ends"
+      },
+      {
+        "text": "The City will be recycling Christmas trees left at the curb by 7 a.m. on residents’ normal trash day! This program, which runs Dec. 26, 2026 - Jan. 22, 2027, allows the trees to be turned into wood chips ... All ornaments, tinsel, hooks and decorations, as well as any plastic bags used to carry the tree outside, must be removed in order for the trees to be picked up. Trees placed at the curb after Jan. 15 will be picked up with the regular trash and placed into a landfill.",
+        "source": "https://www.sterlingheights.gov/1636/Refuse-disposal-tips-for-odds-and-ends"
+      },
+      {
+        "text": "Christmas trees - January 2 through February 2 (listed under Acceptable Yard Waste)",
+        "source": "https://www.sterlingheights.gov/229/Yard-Waste-Collection"
+      },
+      {
+        "text": "Christmas trees to be picked during Christmas week and for the four weeks following the Holiday.",
+        "source": "https://www.prioritywaste.com/municipality/sterling-heights-mi/"
+      },
+      {
+        "text": "Place yard waste at the curb (not in the street) for pick-up on your regular trash day prior to 7 a.m. Yard waste should be set several feet away or on the opposite side of the driveway from regular trash to distinguish it for separate collection.",
+        "source": "https://www.sterlingheights.gov/1636/Refuse-disposal-tips-for-odds-and-ends"
+      },
+      {
+        "text": "Yard waste will not be picked up in clear, colored or black bags of any type.",
+        "source": "https://www.sterlingheights.gov/229/Yard-Waste-Collection"
+      },
+      {
+        "text": "The City of Sterling Heights requires residents to properly mulch or remove leaves from their yards. Raking or blowing leaves into the street can cause leaves and debris to collect in storm drains, blocking water flow and potentially causing flooding. ... Residents are encouraged to mulch leaves into their lawns or place them in approved yard waste bags or containers for collection.",
+        "source": "https://www.sterlingheights.gov/2534/Leaf-Removal-Disposal"
+      },
+      {
+        "text": "Backdoor service is available for qualified residents over the age of 67 years or residents with a doctor-verified permanent disability.",
+        "source": "https://www.prioritywaste.com/municipality/sterling-heights-mi/"
+      }
+    ],
+    "recycling_follows_delays": "unknown",
+    "recycling_follows_delays_note": "No city page says so explicitly, because the city's table and calendar events speak only of 'refuse collection'. Priority Waste says 'If your service day is on or after the holiday, that week, your service day will be delayed one day', and recycling is collected on the same service day as trash, since the 2024 recycling packet says 'There will be no change to the current collection schedule'. For yard waste the Yard Waste page links its 'Delayed Collection Schedule' ('a delayed schedule due to observed holidays by Priority Waste') to the Priority Waste page, so yard waste does follow the delays.",
+    "yard_waste_season": "The 2026 season ran weekly from March 30 to December 11, 2026. Priority Waste says 'Compost Pickup Period: 03/30/2026 – 12/11/2026 Weekly pick up beginning March 30th through December 11th.', and the city says 'Yard waste collection ends Dec. 11, 2026!' and 'The final week of yard waste collection in Sterling Heights is Dec. 7-11, 2026.' The 2027 start date is not published, and the 2024 brochure said 'Weekly collection starts April 1 and ends the second week of December.'",
+    "leaf_collection": "No separate city leaf pickup is described, so leaves go in approved yard waste containers on the regular collection day during the yard waste season, which ended Dec. 11, 2026, and the city requires residents to mulch or remove leaves rather than rake them into the street, according to https://www.sterlingheights.gov/2534/Leaf-Removal-Disposal",
+    "gis_layer": {
+      "url": "https://maps.sterling-heights.net/arcgis/rest/services/Hosted/Trash_Collection/FeatureServer/0",
+      "day_field": null,
+      "values": [],
+      "feature_count": null,
+      "saved_geojson": false,
+      "status": "Unreachable for the whole session, with HTTP 500 'Could not access any server machines. Please contact your system administrator.' from the ArcGIS Web Adaptor at 19:16, 19:28, 19:32, 19:34, 19:35, 19:41 and 19:44 EST on 2026-12-16 and on background retries every 90 seconds after that. The paths /arcgis/rest/services, /arcgis/rest/info and /portal/sharing/rest fail the same way, so the whole ArcGIS Enterprise site is down rather than this one layer.",
+      "lookup_app": "https://maps.sterling-heights.net/portal/apps/instant/lookup/index.html?appid=3cbac6bd0a2a426794ae1cb8231f4950 ('Find My Trash Collection Day', linked from https://www.sterlingheights.gov/171/Maps; same down server)",
+      "no_public_copy": "There is no copy on ArcGIS Online, because the city's hosted services at https://services8.arcgis.com/1fbuib72CmL0soAq/arcgis/rest/services (26 services) include no trash or refuse layer and an arcgis.com search finds none, and the Wayback Machine was offline with HTTP 503.",
+      "map_zones_observed": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "map_zones_source": "Priority Waste collection map https://www.prioritywaste.com/wp-content/uploads/2024/04/Sterling-Heights-Collection-Map.jpg and the city's 'REFUSE COLLECTION DAY' PDF https://www.sterlingheights.gov/DocumentCenter/View/102 (prepared by the Engineering Department, revised 2016) both show five zones labelled MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY. These are map labels, not the layer's attribute values."
+    }
+  },
+  "feeds": [
+    {
+      "name": "SplashModal API (sitewide popup notice)",
+      "url": "https://www.sterlingheights.gov/api/v1/SplashModal/Get?targetId=1&targetType=1&requestMode=0",
+      "returns": "JSON for the sitewide popup notice, which today has Id 1, Title 'Building Closures', StartDate 12/16/2026 08:00 AM, EndDate 12/17/2026 08:00 PM, LastModifiedOn 2026-12-08T12:10:36.107, Visibility 1, TargetId '' and TargetType 0 (sitewide). Each page calls it with filter {targetId: '<pageId>', targetType: 1}; module pages (calendar, News Flash) call it with {targetId: '', targetType: 0}. Every targetType=1 ID tested (1, 2170, 2136, 1433, 189, 226, 233, 229, 302, 1736, 2180, 2502, 1574, 2137, 1980, 642, 452, 399, 418 and the nonexistent 99999) and targetType=0 with an empty targetId returned the same sitewide notice, while targetType=0 with an ID, and targetType 2, 3 or 4, returned an empty object (Id 0, Title null), so no notice specific to a department exists today. The page script (SplashModalRender.js) hides the notice in the browser unless the browser clock is between StartDate+StartTime and EndDate+EndTime, Visibility > 0 and Content is non-empty, so a poller must apply the same date check itself.",
+      "cors": false,
+      "cors_detail": "A GET with an Origin header of https://roboht.github.io returns no Access-Control-Allow-Origin, and an OPTIONS preflight returns 405 Method Not Allowed.",
+      "example": "{\"Id\":1,\"TargetId\":\"\",\"TargetType\":0,\"Title\":\"Building Closures\",\"Content\":\"<p dir=\\\"auto\\\">City buildings will be closed on Thursday, Dec. 17 for a staff in-service day.</p>...\",\"StartDate\":\"12/16/2026\",\"StartTime\":\"08:00 AM\",\"EndDate\":\"12/17/2026\",\"EndTime\":\"08:00 PM\",\"Visibility\":1,\"DateFormat\":\"mm/dd/yyyy\",\"LastModifiedOn\":\"2026-12-08T12:10:36.107\",\"Inherited\":false}"
+    },
+    {
+      "name": "Alert Center RSS",
+      "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=63&CID=All-0",
+      "returns": "RSS 2.0 channel 'Sterling Heights, MI - Alert Center' with no items today (lastBuildDate Wed, 16 Dec 2026 19:18:51 -0500). The Alert Center page (/AlertCenter.aspx) says 'There are no active alerts.' and lists no categories; the Dec. 17 closure was not posted here.",
+      "cors": false,
+      "example": "<rss version=\"2.0\"><channel><title>Sterling Heights, MI - Alert Center</title><link>https://www.sterlingheights.gov/AlertCenter.aspx</link>...</channel></rss> (no <item>)"
+    },
+    {
+      "name": "News Flash RSS (all categories)",
+      "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
+      "returns": "RSS 2.0, 14 items today (newest 'Coffeehouse Concerts are Your Ticket to a Cozy Night Out', Mon, 14 Dec 2026). <description> is empty; items carry an <enclosure> image. Category feeds exist (Library CID=Library-15, Parks & Recreation CID=Parks-Recreation-16, Look No Further-19, Sterlingfest-14, Trending in Sterling Heights-18). Closure details live in the article body (e.g. /m/NewsFlash/Home/Detail/2126 and /2128), which needs an HTML fetch.",
+      "cors": false,
+      "example": "<item><title>Have Your-Shelf a Merry Little December at the Library</title><link>https://www.sterlingheights.gov/CivicAlerts.aspx?aid=2128</link><pubDate>Tue, 08 Dec 2026 11:52:00 -0500</pubDate><description> </description>...</item>"
+    },
+    {
+      "name": "Calendar RSS (all calendars)",
+      "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=58&CID=All-calendar.xml",
+      "returns": "RSS 2.0 with namespace calendarEvent (https://www.sterlingheights.gov/Calendar.aspx); 23 items covering only about two weeks ahead (Dec. 17 to 30, 2026). Each item has calendarEvent:EventDates, EventTimes and Location, but not the event body, so the facility list and refuse note need the HTML event page.",
+      "cors": false,
+      "example": "<item><title>City Buildings Closed</title><link>https://www.sterlingheights.gov/Calendar.aspx?EID=10227</link><pubDate>Thu, 18 Dec 2025 09:56:07 -0500</pubDate><calendarEvent:EventDates> December 17, 2026 </calendarEvent:EventDates><calendarEvent:EventTimes>08:30 AM - 05:00 PM</calendarEvent:EventTimes><calendarEvent:Location>40555 Utica RoadSterling Heights, MI 48311</calendarEvent:Location></item>"
+    },
+    {
+      "name": "Calendar RSS (Main Calendar, where 'City Buildings Closed' events live)",
+      "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=58&CID=Main-Calendar-14",
+      "returns": "Same format, with 6 items today (City Buildings Closed on Dec. 17, 24 and 25 plus meetings). The other calendars are Library CID=Library-31, Parks and Recreation CID=Parks-and-Recreation-35, Community Calendar CID=Community-Calendar-45, Garage Sales CID=Garage-Sales-37.",
+      "cors": false,
+      "example": "City Buildings Closed | EventDates ' December 25, 2026 ' | 08:30 AM - 05:00 PM | link Calendar.aspx?EID=10046"
+    },
+    {
+      "name": "iCalendar feed for the Main Calendar, the best source for future closures",
+      "url": "https://www.sterlingheights.gov/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
+      "returns": "text/calendar (attachment CurrentEvents.ics), 145 VEVENTs from 2026-05-21 to 2027-12-20, including all 16 'City Buildings Closed' events from 2026-12-17 to 2027-12-16 (UID = EID). DESCRIPTION holds only the event URL; the facility list and refuse note are on the HTML event page. catID=31 (Library) and catID=35 (Parks and Recreation) also carry the closure events; catID=45 returns 0 events; the URL without catID returned an empty body.",
+      "cors": false,
+      "example": "BEGIN:VEVENT DTSTART;TZID=America/New_York:20270705T083000 DTEND;TZID=America/New_York:20270705T170000 SUMMARY:City Buildings Closed UID:11204 DESCRIPTION: https://www.sterlingheights.gov/calendar.aspx?EID=11204 LAST-MODIFIED;TZID=America/New_York:20261016T100916 END:VEVENT"
+    },
+    {
+      "name": "Calendar event detail page (HTML)",
+      "url": "https://www.sterlingheights.gov/Calendar.aspx?EID={EID}",
+      "returns": "HTML; the only place with the closure text (facilities covered, 5 p.m. reopenings, refuse delay). Event text sits in div[itemprop=description].",
+      "cors": false,
+      "example": "EID=11204: 'City buildings will be closed Monday, July 5, in observance of Independence Day. ... Refuse collection will be delayed one day all week.'"
+    },
+    {
+      "name": "Facilities module detail pages (HTML)",
+      "url": "https://www.sterlingheights.gov/Facilities/Facility/Details/{id}",
+      "returns": "HTML with address and an 'Hours' block for 53 facility IDs (1 to 54, where 52 returns 404). Useful IDs are 25 City Hall, 27 Library, 28 Nature Center, 29 Police, 30 Public Works, 31 Parks and Recreation office, 32 Senior Activity Center, 33 41-A District Court, 35 Upton House, 46 Community Center, 54 Athletic Hub. Several hours here disagree with the department pages (see conflicts).",
+      "cors": false,
+      "example": "/Facilities/Facility/Details/25 -> 'City Hall 40555 Utica Road Sterling Heights, MI 48311-8009 ... Hours Monday - Friday 8:30 a.m. - 5:00 p.m.'"
+    },
+    {
+      "name": "Other /api/v1/ endpoints",
+      "url": "https://www.sterlingheights.gov/api/v1/",
+      "returns": "Only /api/v1/SplashModal/Get is referenced in the scripts loaded by the home and News Flash pages (APIClient.js, SplashModalRender.js, the bundled scripts and the NewsFlash scripts). Other AJAX paths in those scripts are internal (/GetBearerToken, /Utility/GetDate, /MyAccount/...) and were not called.",
+      "cors": false,
+      "example": ""
+    },
+    {
+      "name": "Priority Waste Sterling Heights page (contractor)",
+      "url": "https://www.prioritywaste.com/municipality/sterling-heights-mi/",
+      "returns": "HTML with the holiday rule, the compost (yard waste) season, the bulk limit and links to the collection map and brochures.",
+      "cors": false,
+      "example": "If your service day is on or after the holiday, that week, your service day will be delayed one day."
+    },
+    {
+      "name": "Trash_Collection GIS layer",
+      "url": "https://maps.sterling-heights.net/arcgis/rest/services/Hosted/Trash_Collection/FeatureServer/0",
+      "returns": "HTTP 500 HTML ('Could not access any server machines') all session.",
+      "cors": null,
+      "example": ""
+    }
+  ],
+  "library_and_other_sites": {
+    "own_website": false,
+    "detail": "shpl.net and www.shpl.net answer 301 to /2136/Library on www.sterlingheights.gov (https://shpl.net resets the connection). Library hours and closures are published only on the city page /1433/Hours-Location (and repeated in News Flash posts). Library programs run on a separate platform, https://sterling-heights.events.mylibrary.digital/ ('Events & Bookings | Sterling Heights Public Library'), which is behind a Cloudflare challenge (curl gets 403 'Just a moment...'); in a browser it lists programs and room bookings, shows no closure notices, and its 'LOCATIONS & HOURS' link goes back to the city page 1433. The catalog is https://shl-slc.na2.iiivega.com/.",
+    "nature_center_conservatory": "No separate websites. myshpr.net (Parks and Recreation) answers 301 to /2137/Parks-Recreation on the city site. Program registration links go to https://misterlinghghtsweb.myvscloud.com/webtrac/ (WebTrac). Conservatory weather closures go to the Parks and Recreation Weather Hotline 586-446-2693."
+  },
+  "uncertainties": [
+    "The GIS layer at maps.sterling-heights.net returned HTTP 500 'Could not access any server machines' on every try this session, so the pickup day field name, its distinct values and the feature count are unknown and no GeoJSON was saved. The maps show five zones, Monday through Friday, but those labels are not the layer's attribute values.",
+    "No city page says whether recycling follows the holiday delays. Priority Waste's 'your service day will be delayed one day' and the same day collection of trash and recycling suggest that it does, but no page confirms it.",
+    "For Independence Day 2027 the 2026/27 delay table on /226 has no entry, while the city calendar event (EID 11204) says 'Refuse collection will be delayed one day all week.' Treat July 5 to 9, 2027 as delayed per the event and flag the conflict.",
+    "For Christmas and New Year's 2027 the Main Calendar's last 'City Buildings Closed' event is Dec. 16, 2027, and no citywide closure is posted yet for Dec. 23 and 24 or Dec. 30 and 31, 2027. Only the library lists Dec. 23 to 26, 2027 and Dec. 30, 2027 to Jan. 2, 2028, and the refuse delay for Christmas 2027, which falls on a Saturday, is not published.",
+    "The Athletic Hub is not named in the city calendar events for Dec. 24 and 25 or Dec. 31 and Jan. 1, which were created before the Hub opened. The Parks and Recreation News Flash says P&R 'offices and facilities will be closed', which covers the Hub by implication rather than by name.",
+    "The Dec. 17, 2026 facility list differs by source, because the popup notice names the Athletic Hub (opening at 5 p.m.) and the 'Conservatory' but omits the 41-A District Court, while the calendar event names the court and the 'Butterfly Conservatory' and omits the Athletic Hub.",
+    "The Dec. 31, 2026 event omits the Conservatory, which is closed in winter anyway because its published season is May to October, and the Jan. 1, 2027 event (EID 10376) has an empty description.",
+    "The Facilities module and the department pages disagree for the Senior Center (Monday to Friday 9 to 4:30 in the module against an office open 9 to 5 and a building open until 9 p.m.), Police (9 to 5 against 8:30 to 5), Fire headquarters (8:30 to 4:30 against 8 to 4:30), the 41-A District Court (8:30 to 4:30 against a lobby open 8:30 to 4), the Parks and Recreation office (a 1 to 2 p.m. lunch closure appears only in the module) and Sunday at the library (the module's grid says closed while every text says 1 to 5 p.m. from Labor Day to Memorial Day). This file uses the department pages.",
+    "For the 41-A District Court the Hours page says 'Monday - Friday, 8:30 a.m. - 4 p.m.' while the court page gives a lobby open 8:30 to noon and 1 to 4 with phones answered until 4:30. The court closes on 'federal holidays', and federal holidays that are not on the city's list, such as Juneteenth, are not addressed.",
+    "The City Hall counters (Treasury, Clerk, Building, Assessing and Community Relations) publish no separate hours, so City Hall's Monday to Friday 8:30 to 5 schedule presumably applies, but no page says so. Passports are by appointment only.",
+    "The Nature Center publishes no summer hours for Memorial Day to Labor Day 2027, and the Conservatory publishes no hours for May before Memorial Day although its season is May to October.",
+    "Library Friday hours of 1 to 5 p.m. appear on every city source (/1433, /2170 and the Facilities module), which is unusual but consistent.",
+    "ZIP codes differ between sources, with City Hall at 48313 in the footer against 48311 and 48311-8009 on the calendar and in the Facilities module, the DPW at 48314 on its page against 48310 in the module, and the Nature Center at 48314 on its page against 48313 in the module and on the calendar.",
+    "The Christmas tree pickup window conflicts, because /1636 says Dec. 26, 2026 to Jan. 22, 2027 but also 'Trees placed at the curb after Jan. 15 will be picked up with the regular trash', /229 says 'Christmas trees - January 2 through February 2', and Priority Waste says 'during Christmas week and for the four weeks following the Holiday.'",
+    "The yard waste start date for 2027 is not published, after a 2026 season of March 30 to December 11 and a 2024 brochure that said April 1 to the second week of December.",
+    "The Christmas 2026 delay text says 'one day delay Friday only' without naming Saturday, so Saturday Dec. 26 (and Saturday Jan. 2 for New Year's) follows from 'delayed one day' and matches the Thanksgiving 2027 wording 'Friday collection will be pick up on Saturday'.",
+    "The SplashModal API may keep returning a notice after its EndDate, because the page script enforces expiry in the browser, and the server's behavior after Dec. 17 at 8 p.m. could not be observed today.",
+    "The calendar RSS covers only about two weeks, and the iCal feed reached Dec. 20, 2027 today under a horizon rule the city does not document.",
+    "No feed sends CORS headers, so a browser app on roboht.github.io cannot read any of them directly and needs a fetch on a server or a saved snapshot."
+  ]
+}

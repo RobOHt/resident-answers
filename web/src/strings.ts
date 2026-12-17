@@ -26,6 +26,7 @@ const STRINGS = {
   copied: { en: 'copied', ar: 'نُسخت' },
   documents: { en: 'Documents', ar: 'المستندات' },
   trace: { en: 'How this was answered', ar: 'كيف تمت الإجابة' },
+  toolCall: { en: 'tool call', ar: 'استدعاء أداة' },
   toolCalls: { en: 'tool calls', ar: 'استدعاءات أدوات' },
   readOnly: { en: 'read only', ar: 'قراءة فقط' },
   showData: { en: 'Show data', ar: 'عرض البيانات' },

@@ -90,3 +90,35 @@ describe('text helpers', () => {
     expect(htmlToText('<p>New Year&apos;s Day</p><p>A &amp; B</p>')).toBe("New Year's Day\nA & B");
   });
 });
+
+describe('calendar closure events', () => {
+  it('treats "City offices" as every listed facility and the holiday name as a reason, not a date', () => {
+    const { effects, dates } = extractNotice(
+      'City Buildings Closed',
+      'City buildings will be closed Monday, July 5, in observance of Independence Day. City facilities include City Hall, Library, 41A District Court, DPW, Community Center and Senior Center.',
+      '2027-07-05',
+    );
+    expect(dates).toEqual(['2027-07-05']);
+    expect(new Set(effects.map((e) => e.facility))).toEqual(new Set(['city-hall', 'library', 'district-court', 'dpw', 'community-center', 'senior-center']));
+    const labor = extractNotice(
+      'City Buildings Closed',
+      'City offices will be closed Monday, Sept. 6, in observance of Labor Day. City facilities include City Hall, DPW, 41A District Court, Library, Community Center and Nature Center.',
+      '2027-09-06',
+    );
+    expect(new Set(labor.effects.map((e) => e.facility))).toEqual(new Set(['city-hall', 'dpw', 'district-court', 'library', 'community-center', 'nature-center']));
+  });
+
+  it('reads "Dec. 24 and 25" as two days', () => {
+    const { effects } = extractNotice('City Buildings Closed', 'City buildings will be closed Dec. 24 and 25 for the upcoming holidays.', '2026-12-24');
+    expect([...new Set(effects.map((e) => e.date))]).toEqual(['2026-12-24', '2026-12-25']);
+  });
+
+  it('does not turn collection route weekdays into closure dates', () => {
+    const { dates } = extractNotice(
+      'City Buildings Closed',
+      'City buildings will be closed on Thursday, Nov. 25 and Friday, Nov. 26 for the Thanksgiving holiday. Thursday collection will be picked up Friday and Friday collection will be picked up on Saturday.',
+      '2027-11-25',
+    );
+    expect(dates).toEqual(['2027-11-25', '2027-11-26']);
+  });
+});

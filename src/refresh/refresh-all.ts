@@ -9,7 +9,11 @@ import type { NoticesFile, RefuseFile, TrashDistrictsFile } from '../core/types'
 import { fetchNotices } from './fetch-notices';
 import { fetchRefuse } from './fetch-refuse';
 import { fetchStreets, fetchTrashDistricts } from './fetch-gis';
-import { readData, writeData } from './http';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { readData, ROOT, writeData } from './http';
+
+const EVENT_CACHE = join(ROOT, '.cache', 'calendar-events.json');
 
 interface SourceStatus {
   name: string;
@@ -46,7 +50,10 @@ async function main() {
 
   if (jobs.includes('notices')) {
     try {
-      const n: NoticesFile = await fetchNotices(city, now);
+      const cache = existsSync(EVENT_CACHE) ? JSON.parse(readFileSync(EVENT_CACHE, 'utf8')) : {};
+      const n: NoticesFile = await fetchNotices(city, now, cache);
+      mkdirSync(join(ROOT, '.cache'), { recursive: true });
+      writeFileSync(EVENT_CACHE, JSON.stringify(cache, null, 1));
       const changed = writeData('notices.json', n, ['checkedAt']);
       const failed = n.feeds.filter((f) => !f.ok);
       record('notices', 'City notices', failed.length === 0, failed.map((f) => `${f.name}: ${f.error}`).join('; ') || undefined, changed);

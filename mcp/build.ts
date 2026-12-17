@@ -25,7 +25,13 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const LOCAL_DATA = join(HERE, '..', 'web', 'public', 'data');
 const REMOTE_DATA = process.env.RESIDENT_ANSWERS_DATA_URL ?? 'https://roboht.github.io/resident-answers/data';
 
+/** RESIDENT_ANSWERS_REPLAY=2026-12-16 serves the notices captured that evening, for reproducible runs. */
+const REPLAY = process.env.RESIDENT_ANSWERS_REPLAY;
+
 async function load(name: DataName): Promise<unknown> {
+  if (REPLAY && name === 'notices') {
+    return JSON.parse(await readFile(join(LOCAL_DATA, 'replay', REPLAY, 'notices.json'), 'utf8'));
+  }
   if (REMOTE_DATA !== 'local') {
     try {
       const controller = new AbortController();
@@ -40,8 +46,16 @@ async function load(name: DataName): Promise<unknown> {
   return JSON.parse(await readFile(join(LOCAL_DATA, `${name}.json`), 'utf8'));
 }
 
+/** RESIDENT_ANSWERS_NOW=2026-12-16T19:07:00-05:00 pins the clock, so "tomorrow" means 17 December. */
+function envNow(): (() => Date) | undefined {
+  const v = process.env.RESIDENT_ANSWERS_NOW;
+  if (!v || Number.isNaN(Date.parse(v))) return undefined;
+  const fixed = new Date(v);
+  return () => fixed;
+}
+
 export function nodeProvider(now?: () => Date): DataProvider {
-  return createProvider({ city: STERLING_HEIGHTS, fetch: (url, init) => fetch(url, init), load, now });
+  return createProvider({ city: STERLING_HEIGHTS, fetch: (url, init) => fetch(url, init), load, now: now ?? envNow() });
 }
 
 const ANNOTATIONS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } as const;

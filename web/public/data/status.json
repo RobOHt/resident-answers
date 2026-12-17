@@ -1,12 +1,12 @@
 {
   "city": "sterling-heights",
-  "updatedAt": "2026-12-17T00:42:02.368Z",
+  "updatedAt": "2026-12-17T00:51:33.449Z",
   "sources": {
     "notices": {
       "name": "City notices",
       "ok": true,
-      "lastAttempt": "2026-12-17T00:42:02.368Z",
-      "lastSuccess": "2026-12-17T00:42:02.368Z",
+      "lastAttempt": "2026-12-17T00:51:33.449Z",
+      "lastSuccess": "2026-12-17T00:51:33.449Z",
       "changed": true
     },
     "refuse": {

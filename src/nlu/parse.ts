@@ -44,7 +44,8 @@ const DISTANCE_AR = /حدود|خط الملكية|خط الأرض|الحد ال�
 const PERMIT_EN = /\bpermits?\b|\bdo i need (?:a |an |to (?:get|apply|file) )?(?:permit|approval|license)|\bneed approval\b/i;
 const PERMIT_AR = /تصريح|ترخيص|رخصة|إذن|اذن|موافقة/u;
 
-const ZONING_EN = /\b(zoning|zoned|zone|district)\b/i;
+// "district" alone would also match "district court".
+const ZONING_EN = /\b(zoning|zoned|zone)\b|\bdistrict\b(?!\s+court)/i;
 const ZONING_AR = /تقسيم المناطق|التصنيف|المنطقة التنظيمية|زونينغ|زوننج|التنظيم/u;
 
 const NOTICES_EN = /\b(closures?|anything closed|what(?:'s| is) closed|alerts?|notices?|announcements?)\b/i;

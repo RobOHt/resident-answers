@@ -92,9 +92,9 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
   let out: AnswerSection;
   switch (s.status) {
     case 'closed': {
-      const reason = s.holiday
-        ? tr(lang, ` for ${s.holiday.name}`, ` بمناسبة ${s.holiday.name}`)
-        : '';
+      // A closure the city explains in a notice is quoted below; the holiday name is only added when the
+      // published holiday list is the sole reason.
+      const reason = s.holiday && !s.noticeSentences.length ? tr(lang, ` for ${s.holiday.name}`, ` بمناسبة ${s.holiday.name}`) : '';
       out = section('facility_status', 'no', tr(lang, `**No.** ${Name} is closed on ${date}${reason}.`, `**لا.** ${name} ${fem ? 'مغلقة' : 'مغلق'} يوم ${date}${reason}.`));
       if (s.nextOpen) {
         out.details.push(
@@ -109,13 +109,14 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
     }
     case 'partial': {
       if (s.opensAt) {
+        const close = s.regularHours.map((h) => h.close).filter((c) => c > s.opensAt!).sort().pop();
         out = section(
           'facility_status',
           'partial',
           tr(
             lang,
-            `**Only in the evening.** ${Name} is closed during the day on ${date} and opens at ${formatClock(s.opensAt)}.`,
-            `**مساءً فقط.** ${name} ${fem ? 'مغلقة' : 'مغلق'} خلال النهار يوم ${date} و${fem ? 'تفتح' : 'يفتح'} الساعة ${formatClock(s.opensAt, 'ar')}.`,
+            `**Only in the evening.** ${Name} is closed during the day on ${date} and opens at ${formatClock(s.opensAt)}${close ? `, until ${formatClock(close)}` : ''}.`,
+            `**مساءً فقط.** ${name} ${fem ? 'مغلقة' : 'مغلق'} خلال النهار يوم ${date} و${fem ? 'تفتح' : 'يفتح'} الساعة ${formatClock(s.opensAt, 'ar')}${close ? ` حتى ${formatClock(close, 'ar')}` : ''}.`,
           ),
         );
       } else {
@@ -148,6 +149,19 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
           `لا يوجد إشعار إغلاق لذلك اليوم على موقع البلدية${checked ? ` (آخر تحقق ${checked})` : ''}.`,
         ),
       );
+      break;
+    }
+    case 'closed-season': {
+      out = section(
+        'facility_status',
+        'no',
+        tr(lang, `**No.** ${Name} is closed for the season on ${date}.`, `**لا.** ${name} ${fem ? 'مغلقة' : 'مغلق'} خارج الموسم يوم ${date}.`),
+      );
+      if (s.season?.length) {
+        out.details.push(
+          tr(lang, `The city publishes hours only for ${s.season.join(' and ')}.`, `تنشر البلدية ساعات العمل للمواسم التالية فقط: ${s.season.join('، ')}.`),
+        );
+      }
       break;
     }
     case 'closed-regular': {

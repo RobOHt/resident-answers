@@ -121,6 +121,11 @@ export interface FacilityHours {
   open: string;
   close: string;
   note?: string;
+  /** Seasonal hours apply only between these dates, inclusive (YYYY-MM-DD). */
+  from?: string;
+  to?: string;
+  /** The season as the city writes it, for example "Labor Day to Memorial Day". */
+  season?: string;
 }
 
 export interface Facility {

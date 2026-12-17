@@ -84,6 +84,15 @@ export const FACILITY_LEXICON: FacilityLexiconEntry[] = [
     aliasesAr: ['البيت الزجاجي', 'الدفيئة'],
   },
   {
+    id: 'district-court',
+    name: '41-A District Court',
+    inSentence: 'the 41-A District Court',
+    nameAr: 'محكمة المقاطعة 41-A',
+    genderAr: 'f',
+    aliases: ['41-?a district court', 'district court'],
+    aliasesAr: ['محكمة المقاطعة', 'المحكمة'],
+  },
+  {
     id: 'athletic-hub',
     name: 'Athletic Hub',
     inSentence: 'the Athletic Hub',
@@ -146,6 +155,7 @@ export type FacilityStatusKind =
   | 'partial' // closed for part of the day by a notice
   | 'open' // regular hours apply and no notice changes them
   | 'closed-regular' // not a regular opening day (for example Sunday)
+  | 'closed-season' // opens only in another season (for example May to October)
   | 'unknown'; // no hours on file and no notice
 
 export interface FacilityStatus {
@@ -161,6 +171,8 @@ export interface FacilityStatus {
   noticeSentences: string[];
   notices: Pick<Notice, 'id' | 'title' | 'url' | 'source' | 'displayFrom' | 'displayUntil' | 'lastModified'>[];
   holiday?: HolidayClosure;
+  /** For closed-season: the seasons the city publishes hours for. */
+  season?: string[];
   /** Next date the facility opens, when it is closed on the requested date. */
   nextOpen?: { date: string; open: string };
   noticesCheckedAt: string | null;
@@ -178,7 +190,9 @@ function effectsFor(notices: Notice[], facilityId: string, date: string): { effe
 function regularHoursFor(f: Facility | undefined, date: string) {
   if (!f) return [];
   const wd = weekdayIndex(date);
-  return f.hours.filter((h) => h.days.includes(wd)).map((h) => ({ open: h.open, close: h.close, note: h.note }));
+  return f.hours
+    .filter((h) => h.days.includes(wd) && (!h.from || date >= h.from) && (!h.to || date <= h.to))
+    .map((h) => ({ open: h.open, close: h.close, note: h.note }));
 }
 
 /**
@@ -255,13 +269,16 @@ export function facilityStatus(
     status.status = 'unknown';
   } else if (regular.length > 0) {
     status.status = 'open';
+  } else if (f && f.hours.some((h) => h.days.includes(weekdayIndex(date)) && ((h.from && date < h.from) || (h.to && date > h.to)))) {
+    status.status = 'closed-season';
+    status.season = [...new Set(f.hours.filter((h) => h.season).map((h) => h.season!))];
   } else if (f && f.hours.length > 0) {
     status.status = 'closed-regular';
   } else {
     status.status = 'unknown';
   }
 
-  if (status.status === 'closed' || status.status === 'closed-regular') {
+  if (status.status === 'closed' || status.status === 'closed-regular' || status.status === 'closed-season') {
     status.nextOpen = nextOpenDate(facilityId, date, facilities, noticeList);
   }
   return status;

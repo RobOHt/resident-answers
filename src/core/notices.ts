@@ -114,6 +114,13 @@ export function expandRanges(sentence: string, mentions: { date: string; text: s
     if (span <= 0 || span > 31) continue;
     for (let k = 1; k < span; k++) out.push(addDays(a.date, k));
   }
+  // "Dec. 24 and 25": a second bare day number in the same month.
+  for (const m of sentence.matchAll(/\b((?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}))(?:st|nd|rd|th)?\s+(?:and|&)\s+(\d{1,2})(?:st|nd|rd|th)?\b(?!\s*(?:a\.?m|p\.?m|:|\/))/gi)) {
+    const start = mentions.find((x) => x.index === m.index);
+    if (!start) continue;
+    const gap = +m[3] - +m[2];
+    if (gap > 0 && gap <= 31) out.push(addDays(start.date, gap));
+  }
   // "Dec. 24-26": a month day followed by a bare day number.
   for (const m of sentence.matchAll(/\b((?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}))\s*[-–]\s*(\d{1,2})\b(?!\s*(?:a\.?m|p\.?m|:))/gi)) {
     const start = mentions.find((x) => x.index === m.index);
@@ -140,14 +147,22 @@ export function extractNotice(title: string, text: string, refDate: string): Ext
   const specific = new Map<string, Set<string>>();
 
   for (const sentence of sentences) {
-    const dates = expandRanges(sentence, findDates(sentence, refDate, { mode: 'notice' }).filter((d) => d.kind !== 'relative'));
+    // In a notice, explicit dates carry the meaning. A holiday name next to one is the reason
+    // ("closed Monday, July 5, in observance of Independence Day"), and a bare weekday names a collection
+    // route ("Thursday collection will be picked up Friday"), so neither adds a date of its own.
+    const found = findDates(sentence, refDate, { mode: 'notice' }).filter((d) => d.kind !== 'relative' && d.kind !== 'weekday');
+    const hasExplicit = found.some((d) => d.kind === 'absolute');
+    const dates = expandRanges(sentence, found.filter((d) => !(hasExplicit && d.kind === 'holiday')));
     dates.forEach((d) => allDates.add(d));
     if (definitionOfAll(sentence)) continue;
     const effectDates = dates.length ? dates : carried;
     if (dates.length) carried = dates;
     const cls = classify(sentence);
-    let facilities = [...new Set(findFacilities(sentence).map((f) => f.id))];
-    const collective = mentionsAllCityBuildings(sentence);
+    // "City offices will be closed" in a notice that lists the city's facilities means all of them.
+    const collective = mentionsAllCityBuildings(sentence) || (allDefinition !== null && /\bcity offices\b/i.test(sentence));
+    let facilities = [...new Set(findFacilities(sentence).map((f) => f.id))].filter(
+      (id) => !(collective && id === 'city-hall' && /\bcity offices\b/i.test(sentence) && !/\bcity hall\b/i.test(sentence)),
+    );
     const others = /\ball other\b|\bother city\b/i.test(sentence);
     if (collective) {
       const base = others
