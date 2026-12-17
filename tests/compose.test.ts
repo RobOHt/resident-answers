@@ -184,3 +184,14 @@ describe('answers for the questions askSterling missed on 16 December 2026', () 
     expect(a.sections[0].intent).toBe('unsupported');
   });
 });
+
+describe('Arabic numbers', () => {
+  it('agrees feet with the number', async () => {
+    const { feetAr } = await import('../src/answer/compose');
+    expect(feetAr(5)).toBe('5 أقدام');
+    expect(feetAr(10)).toBe('10 أقدام');
+    expect(feetAr(15)).toBe('15 قدمًا');
+    expect(feetAr(20)).toBe('20 قدمًا');
+    expect(feetAr(35)).toBe('35 قدمًا');
+  });
+});

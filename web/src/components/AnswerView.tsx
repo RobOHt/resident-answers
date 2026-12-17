@@ -15,7 +15,7 @@ export function Rich({ text }: { text: string }) {
 }
 
 function SourceItem({ src, lang, timeZone }: { src: Source; lang: Lang; timeZone: string }) {
-  const when = src.checkedAt ? `${src.kind === 'gis' && /copied/i.test(src.title) ? s('copied', lang) : s('checked', lang)} ${formatCheckedAt(src.checkedAt, timeZone, lang)}` : null;
+  const when = src.checkedAt ? `${src.kind === 'gis' && /saved copy/i.test(src.title) ? s('copied', lang) : s('checked', lang)} ${formatCheckedAt(src.checkedAt, timeZone, lang)}` : null;
   return (
     <li>
       <a href={src.url} target="_blank" rel="noreferrer" dir="auto">

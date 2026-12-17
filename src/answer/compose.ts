@@ -224,6 +224,17 @@ export function holidayLabel(id: string | undefined, lang: Lang): string | undef
   return h ? h[lang] : undefined;
 }
 
+/** Feet in Arabic with the right number agreement: 1 قدم، 2 قدمان، 3 to 10 أقدام، 11 to 99 قدمًا، 100 and up قدم. */
+export function feetAr(n: number): string {
+  const r = n % 100;
+  if (n === 1) return '1 قدم';
+  if (n === 2) return '2 قدمان';
+  if (r >= 3 && r <= 10 && n < 100) return `${n} أقدام`;
+  if (n >= 100 && (r === 0 || r <= 2)) return `${n} قدم`;
+  if (r >= 3 && r <= 10) return `${n} أقدام`;
+  return `${n} قدمًا`;
+}
+
 /** "Monday, Tuesday and Friday", or the Arabic equivalent. */
 function listJoin(items: string[], lang: Lang): string {
   if (lang === 'ar') return items.join(' و');
@@ -242,9 +253,14 @@ function cityHolidayName(name: string, lang: Lang): string {
  * The tools speak English, because their output also goes to agents over MCP. An Arabic answer shows their
  * errors and warnings in Arabic; anything not listed here stays in English rather than being guessed at.
  */
-const ARABIC: [RegExp, string][] = [
+type Arabic = string | ((...groups: string[]) => string);
+const ARABIC: [RegExp, Arabic][] = [
   [/^I could not find a (.+?) street address in "(.*)"\. Please give the house number and street, for example (.+)\.$/, 'لم أجد عنوانًا في ستيرلنغ هايتس في «$2». اكتب رقم المنزل واسم الشارع، مثل $3.'],
-  [/^(.+?) is a (.+?) street, but no parcel has that house number\.$/, 'الشارع في $1 موجود في ستيرلنغ هايتس، لكن لا يوجد عقار يحمل هذا الرقم.'],
+  [
+    /^The city's parcel records have no (\d+) on (.+?)\.(?: The closest numbers on that street are (.+)\.)?$/,
+    (_m, n, street, near) =>
+      `لا يوجد في سجلات العقارات لدى البلدية الرقم ${n} على ${street}.${near ? ` أقرب الأرقام على هذا الشارع هي ${near.replace(/ and /g, ' و')}.` : ''}`,
+  ],
   [/^The city's parcel layer did not answer \((.*)\)\.$/, 'طبقة العقارات لدى البلدية لم تستجب ($1).'],
   [/^The city notices could not be loaded\.$/, 'تعذر تحميل إشعارات البلدية.'],
   [/^I don't know a city building called "(.*)"\.$/, 'لا أعرف مبنى تابعًا للبلدية باسم «$1».'],
@@ -259,7 +275,10 @@ const ARABIC: [RegExp, string][] = [
 
 export function localize(text: string, lang: Lang): string {
   if (lang === 'en') return text;
-  for (const [re, ar] of ARABIC) if (re.test(text)) return text.replace(re, ar);
+  for (const [re, ar] of ARABIC) {
+    if (!re.test(text)) continue;
+    return typeof ar === 'string' ? text.replace(re, ar) : text.replace(re, (...m: string[]) => ar(...m));
+  }
   return text;
 }
 
@@ -502,14 +521,14 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
           tr(
             lang,
             `**${a.minFromRearLotLineFt} feet.** At ${d.address} (zoned ${a.district}), a deck can come within ${a.minFromRearLotLineFt} feet of the rear lot line.`,
-            `**${a.minFromRearLotLineFt} قدمًا.** في ${d.address} (التصنيف ${a.district})، يمكن أن يقترب السطح الخشبي (Deck) حتى ${a.minFromRearLotLineFt} قدمًا من خط الملكية الخلفي.`,
+            `**${feetAr(a.minFromRearLotLineFt)}.** في ${d.address} (التصنيف ${a.district})، يمكن أن يقترب السطح الخشبي (Deck) حتى ${feetAr(a.minFromRearLotLineFt)} من خط الملكية الخلفي.`,
           ),
         );
         s.details.push(
           tr(
             lang,
             `${a.district} requires a ${a.rearYardFt} foot rear yard, and Section 28.10 lets a decorative deck project up to ${a.maxProjectionFt} feet into it, which leaves ${a.minFromRearLotLineFt} feet.`,
-            `يشترط التصنيف ${a.district} فناءً خلفيًا بعمق ${a.rearYardFt} قدمًا، وتسمح المادة 28.10 بأن يمتد السطح الخشبي حتى ${a.maxProjectionFt} قدمًا داخل هذا الفناء، فيبقى ${a.minFromRearLotLineFt} قدمًا.`,
+            `يشترط التصنيف ${a.district} فناءً خلفيًا بعمق ${feetAr(a.rearYardFt)}، وتسمح المادة 28.10 بأن يمتد السطح الخشبي حتى ${feetAr(a.maxProjectionFt)} داخل هذا الفناء، فيبقى ${feetAr(a.minFromRearLotLineFt)}.`,
           ),
         );
         // A district exception (such as two sections that disagree) changes the number, so it goes first.
@@ -586,7 +605,7 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
           ['Rear yard', 'الفناء الخلفي', rl.rearYardFt],
           ['Maximum height', 'الارتفاع الأقصى', rl.maxHeightFt],
         ];
-        for (const [en, ar, v] of rows) if (typeof v === 'number') s.details.push(tr(lang, `${en}: ${v} feet`, `${ar}: ${v} قدمًا`));
+        for (const [en, ar, v] of rows) if (typeof v === 'number') s.details.push(tr(lang, `${en}: ${v} feet`, `${ar}: ${feetAr(v)}`));
       }
       s.sources = dedupeSources(r.sources);
       s.warnings = r.warnings;

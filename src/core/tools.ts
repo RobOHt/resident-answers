@@ -5,7 +5,7 @@
 import type { CityConfig } from '../city/sterling-heights';
 import { findDates } from '../nlu/dates';
 import { findAddress, lookupParcels, StreetIndex, titleCaseStreet, type AddressMention } from './address';
-import { arcgisQuery, type FetchLike } from './arcgis';
+import { arcgisQuery, sqlString, type FetchLike } from './arcgis';
 import { facilityStatus, findFacilities, lexiconEntry, type FacilityStatus } from './facilities';
 import { holidayEffect, nextPickup, parseWeekday, pickupInWeek, routeDayAt, type PickupResult } from './refuse';
 import { clipQuote } from './text';
@@ -77,6 +77,20 @@ export interface AddressToolData {
   query: string;
   match: AddressMention | null;
   parcels: ParcelMatch[];
+  /** When the number has no parcel, the closest numbers on the same street. */
+  nearby?: number[];
+}
+
+/** The two house numbers on a street closest to one that has no parcel. Only the number field is requested. */
+async function nearbyNumbers(dp: DataProvider, street: string, number: number): Promise<number[]> {
+  const { features } = await arcgisQuery(dp.fetch, dp.city.endpoints.parcels, {
+    where: `property_address_street = ${sqlString(street)} AND property_address_number BETWEEN ${Math.max(0, number - 400)} AND ${number + 400}`,
+    outFields: 'property_address_number',
+    returnGeometry: 'false',
+    resultRecordCount: '200',
+  });
+  const nums = [...new Set(features.map((f) => Number(f.attributes.property_address_number)).filter((n) => n > 0))];
+  return nums.sort((a, b) => Math.abs(a - number) - Math.abs(b - number) || a - b).slice(0, 2).sort((a, b) => a - b);
 }
 
 export async function findAddressTool(dp: DataProvider, input: { address: string }): Promise<ToolResult<AddressToolData>> {
@@ -94,10 +108,14 @@ export async function findAddressTool(dp: DataProvider, input: { address: string
   try {
     const parcels = await lookupParcels(dp.fetch, dp.city.endpoints.parcels, dp.city.parcelFields, match);
     if (!parcels.length) {
+      // The street is real but the number is not, which happens with campus addresses (the Library's published
+      // 40255 Dodge Park is recorded as 40250). Offer the closest numbers on the same street.
+      const near = await nearbyNumbers(dp, match.street, match.number).catch(() => []);
+      const street = titleCaseStreet(match.street);
       return {
         ok: false,
-        error: `${match.number} ${titleCaseStreet(match.street)} is a ${dp.city.shortName} street, but no parcel has that house number.`,
-        data: { query: input.address, match, parcels },
+        error: `The city's parcel records have no ${match.number} on ${street}.${near.length ? ` The closest numbers on that street are ${near.map((n) => `${n} ${street}`).join(' and ')}.` : ''}`,
+        data: { query: input.address, match, parcels, nearby: near },
         sources: [parcelSource(dp)],
         warnings: [],
       };
@@ -216,7 +234,7 @@ export async function trashPickupTool(
     if (r) routeWeekday = r.weekday;
     sources.push({
       kind: 'gis',
-      title: `${dp.city.shortName} refuse collection districts (copied ${districts.snapshotAt.slice(0, 10)})`,
+      title: `${dp.city.shortName} refuse collection districts (saved copy of the city's map)`,
       url: dp.city.endpoints.trashLookupApp,
       checkedAt: districts.snapshotAt,
     });

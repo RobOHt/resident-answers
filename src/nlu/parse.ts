@@ -147,7 +147,8 @@ export function parseQuestion(rawText: string, todayYmd: string, streets: Street
   if (permit && project) intents.push('permit');
   if (deck && (distance || (address && !permit))) intents.push('deck_setback');
 
-  const zoningWords = (has(ZONING_EN, text) && !has(ZONING_NOT_PARCEL_EN, text)) || has(ZONING_AR, text);
+  // "تصنيف" alone means any classification, so without the article it counts only next to an address.
+  const zoningWords = (has(ZONING_EN, text) && !has(ZONING_NOT_PARCEL_EN, text)) || has(ZONING_AR, text) || (Boolean(address) && /تصنيف/u.test(text));
   if (zoningWords && (address || has(ZONING_ASK_EN, text) || has(ZONING_AR, text))) intents.push('zoning');
 
   return { text, lang, intents, facilities, allBuildings, dates, weeks, address, project };

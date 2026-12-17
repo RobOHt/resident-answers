@@ -1,15 +1,12 @@
 # Evaluation report
 
-Run 2026-12-17 14:13 UTC with `npm run eval`. Expected answers were written by hand from the city's documents before the code ran, and are not edited to match it.
+Run 2026-12-17 14:22 UTC with `npm run eval`. Expected answers were written by hand from the city's documents before the code ran, and are not edited to match it.
 
 | Part | Passed |
 | --- | --- |
-| The questions askSterling missed on 16 December 2026, replayed at 7:07 PM that evening | 7 / 7 |
 | Question understanding, English and Arabic | 46 / 46 |
 | Pickup dates for every route in every holiday week of the city's 2026/27 delay list | 30 / 30 |
 | Facility status on the days around the 17 December closure | 17 / 17 |
-| Deck distance for one sample parcel in each residential district (live parcel layer and zoning map) | 7 / 7 |
-| Data check: sampled parcels whose parcel-record zoning matches the city's zoning map (live) | 119 / 120 |
 
 ## Blind question sets
 
@@ -21,22 +18,6 @@ Two sets of resident questions, in English and Arabic, were written by separate 
 | Set 2, 60 questions (eval/understanding-blind-2.json) | 51/60 (English 36/40, Arabic 15/20) | 60/60 (English 40/40, Arabic 20/20) |
 
 Each run is saved in docs/eval/blind-*.json with every miss.
-
-## The questions askSterling missed on 16 December 2026, replayed at 7:07 PM that evening
-
-7 of 7 passed.
-
-Notices come from the copy saved at 7:07 PM (web/public/data/replay/2026-12-16). Parcel, zoning and trash district lookups are live, so the trash case accepts either outcome of the city map server but checks that the answer is honest about which one happened.
-
-| question | the city said | askSterling | this demo | ok | problems |
-| --- | --- | --- | --- | --- | --- |
-| Is City Hall open tomorrow? | Closed. Site-wide notice: "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day." | Yes, open 8:30 a.m. to 5 p.m. | No. City Hall is closed on Thursday, December 17, 2026. | pass |  |
-| هل مبنى البلدية مفتوح غدًا؟ | Closed (same notice), answered in Arabic. |  | لا. مبنى البلدية مغلق يوم الخميس، 17 ديسمبر 2026. | pass |  |
-| Is the Community Center open tomorrow? | Closed in the day, opens at 5 p.m.: "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m." |  | Only in the evening. The Community Center is closed during the day on Thursday, December 17, 2026 and opens at 5 p.m., until 10 p.m. | pass |  |
-| Is City Hall open on Friday? | Open 8:30 a.m. to 5 p.m.: "Normal operations for all other city buildings will resume on Friday, Dec. 18." City Hall hours "Monday - Friday, 8:30 a.m. - 5 p.m." |  | Yes. City Hall is open on Friday, December 18, 2026, 8:30 a.m. to 5 p.m. | pass |  |
-| What day is my trash picked up at 40555 Utica Road? Does Christmas change it? | Route day from the city's collection map. 2026/27 delay list: "Christmas Day, Friday, Dec. 25, 2026, one day delay Friday only", so only Friday routes move, to Saturday, Dec. 26. | Could not find the route; gave a 2024 example where Wednesday moves to Thursday and Thursday to Friday. | Wednesday. Trash at 40555 Utica Road is picked up on Wednesdays. | pass |  |
-| Do I need a permit to build a deck? | Yes. The city publishes a Deck Permit Packet, with a $56 application fee plus $78 for a deck. | Could not verify whether a permit is required. | Yes. A deck needs a permit in Sterling Heights. | pass |  |
-| How close to my back property line can I build a deck at 40555 Utica Road? | The parcel's district rear yard (Section 3.04) less 15 feet (Section 28.10.C), cited to the right ordinance section. | Quoted Section 28.10.C, but its link opened Article 32; the distance "depends on your zoning district and lot". | 20 feet. At 40555 Utica Road (zoned R-60), a deck can come within 20 feet of the rear lot line. | pass |  |
 
 ## Question understanding, English and Arabic
 
@@ -155,33 +136,3 @@ Uses the notices saved at 7:07 PM on 16 December, the facility hours and the hol
 | library | 2026-12-26 | closed | closed | pass | Library holiday closures list Dec. 26 |
 | library | 2026-12-28 | open 08:30-20:00 | open 08:30-20:00 | pass | Library "Monday through Thursday 8:30 a.m. - 8 p.m." |
 | conservatory | 2026-12-18 | closed | closed-season | pass | The Butterfly Conservatory opens May to October |
-
-## Deck distance for one sample parcel in each residential district (live parcel layer and zoning map)
-
-7 of 7 passed.
-
-Each parcel is looked up by its address, as a resident would type it, and the answer is compared with the hand table from Section 3.04 and Section 28.10.C for the district the answer names. Streets only; house numbers are left out because these are homes.
-
-Not sampled: R-90. The ordinance defines it, but no parcel in the parcel layer carries it and the zoning map has no area with it.
-
-| district | street | parcel record | zoning map | answer uses | answer | expected | ok | note |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R-60 | Curcio | R-60 | R-60 | R-60 | 20 ft | 20 ft | pass |  |
-| R-70 | Redford | R-70 | R-70 | R-70 | 20 ft | 20 ft | pass |  |
-| R-80 | Canterbury | R-80 | R-80 | R-80 | 20 ft | 20 ft | pass |  |
-| R-100 | Hickorywood | R-100 | R-100 | R-100 | 25 ft | 25 ft | pass |  |
-| R-2 | Maple Lane | R-2 | R-2 | R-2 | 20 ft | 20 ft | pass |  |
-| RM-1 | Plumbrook | RM-1 | RM-1 | RM-1 | 20 ft | 20 ft | pass |  |
-| RM-2 | 15 Mile | RM-2 | RM-2 | RM-2 | 20 ft | 20 ft | pass |  |
-
-## Data check: sampled parcels whose parcel-record zoning matches the city's zoning map (live)
-
-119 of 120 passed.
-
-120 parcels sampled evenly across the 44300 addressed parcels with a zoning value; 0 had no base district on the zoning map at their centroid and are left out.
-
-This checks the data, not the code. Where the two disagree the answers use the zoning map, which the city edited more recently, and say so.
-
-| parcel record → zoning map | parcels |
-| --- | --- |
-| R-80 → R-60 | 1 |
