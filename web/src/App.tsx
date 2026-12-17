@@ -57,6 +57,7 @@ export function App() {
   const [askNonce, setAskNonce] = useState(initial.q ? 1 : 0);
   const askId = useRef(0);
   const addressRef = useRef<HTMLInputElement>(null);
+  const fromLink = useRef(Boolean(initial.q));
 
   useEffect(() => {
     document.documentElement.lang = uiLang;
@@ -77,6 +78,15 @@ export function App() {
         setAnswer(res);
         setUiLang(res.lang);
         if (res.needsAddress) setTimeout(() => addressRef.current?.focus(), 0);
+        // A shared link that already holds the question should show its answer, which on a phone sits
+        // below the fold. Only then, and only once, so a desktop visitor keeps the banner in view.
+        if (fromLink.current) {
+          fromLink.current = false;
+          setTimeout(() => {
+            const el = document.querySelector('section.answer');
+            if (el && el.getBoundingClientRect().top > window.innerHeight - 120) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
+        }
       })
       .catch((e) => {
         if (id === askId.current) setError((e as Error).message);
