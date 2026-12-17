@@ -8,6 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FACILITY_LEXICON } from '../core/facilities';
+import { clipQuote } from '../core/text';
 import type { FacilitiesFile, Facility, FacilityHours, HolidayClosure, OrdinanceFile, PermitRule, PermitsFile } from '../core/types';
 import { ROOT, writeData } from './http';
 
@@ -87,7 +88,7 @@ function buildFacilities(): FacilitiesFile {
       address: rf.address,
       phone: rf.phone,
       hours: pickHours(rf),
-      source: rf.source ? { kind: 'page', title: `${lex.name} hours on sterlingheights.gov`, url: rf.source.url, quote: rf.source.quote?.slice(0, 300), checkedAt: `${r.retrieved}T12:00:00Z` } : undefined,
+      source: rf.source ? { kind: 'page', title: `${lex.name} hours on sterlingheights.gov`, url: rf.source.url, quote: clipQuote(rf.source.quote), checkedAt: `${r.retrieved}T12:00:00Z` } : undefined,
     });
   }
   const holidayClosures: HolidayClosure[] = r.holiday_closures
@@ -95,7 +96,7 @@ function buildFacilities(): FacilitiesFile {
       date: h.date,
       name: h.name,
       facilities: h.facilities.filter((id) => known.has(id)),
-      source: { kind: 'schedule' as const, title: h.name, url: h.source.url, quote: h.source.quote?.slice(0, 300), checkedAt: `${r.retrieved}T12:00:00Z` },
+      source: { kind: 'schedule' as const, title: h.name, url: h.source.url, quote: clipQuote(h.source.quote), checkedAt: `${r.retrieved}T12:00:00Z` },
     }))
     .filter((h) => h.facilities.length > 0);
   return { city: 'sterling-heights', retrieved: r.retrieved, facilities, holidayClosures };
@@ -180,7 +181,7 @@ function buildOrdinance(): OrdinanceFile {
   const districts: OrdinanceFile['districts'] = {};
   for (const [code, d] of Object.entries(r.districts)) {
     const num = (v: number | null) => (typeof v === 'number' ? v : undefined);
-    const quote = /^R-(60|70|80|90|100)$/.test(code) ? REAR_ROW_QUOTE : d.source.quote.slice(0, 280);
+    const quote = /^R-(60|70|80|90|100)$/.test(code) ? REAR_ROW_QUOTE : clipQuote(d.source.quote, 280)!;
     districts[code] = {
       code,
       name: DISTRICT_NAMES[code],
@@ -283,7 +284,7 @@ function buildPermits(): PermitsFile {
         kind: 'document' as const,
         title: i === 0 ? `${project[0].toUpperCase()}${project.slice(1)} permit rules (city document)` : `${project[0].toUpperCase()}${project.slice(1)} fees and inspections`,
         url: s.url,
-        quote: s.quote?.slice(0, 280),
+        quote: clipQuote(s.quote, 280),
         checkedAt,
       })),
     });

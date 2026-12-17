@@ -1,33 +1,33 @@
 {
   "city": "sterling-heights",
-  "checkedAt": "2026-12-17T04:57:02.753Z",
+  "checkedAt": "2026-12-17T14:12:03.661Z",
   "feeds": [
     {
       "name": "Homepage pop-up notice",
       "url": "https://www.sterlingheights.gov/api/v1/SplashModal/Get?targetId=1&targetType=1&requestMode=0",
       "ok": true,
-      "checkedAt": "2026-12-17T04:57:02.753Z",
+      "checkedAt": "2026-12-17T14:12:03.661Z",
       "items": 1
     },
     {
       "name": "Alert Center",
       "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=63&CID=All-0",
       "ok": true,
-      "checkedAt": "2026-12-17T04:57:02.753Z",
+      "checkedAt": "2026-12-17T14:12:03.661Z",
       "items": 0
     },
     {
       "name": "News Flash",
       "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
       "ok": true,
-      "checkedAt": "2026-12-17T04:57:02.753Z",
+      "checkedAt": "2026-12-17T14:12:03.661Z",
       "items": 0
     },
     {
       "name": "City calendar closures",
       "url": "https://www.sterlingheights.gov/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar",
       "ok": true,
-      "checkedAt": "2026-12-17T04:57:02.753Z",
+      "checkedAt": "2026-12-17T14:12:03.661Z",
       "items": 14
     }
   ],

@@ -8,6 +8,7 @@ import { findAddress, lookupParcels, StreetIndex, titleCaseStreet, type AddressM
 import { arcgisQuery, type FetchLike } from './arcgis';
 import { facilityStatus, findFacilities, lexiconEntry, type FacilityStatus } from './facilities';
 import { holidayEffect, nextPickup, parseWeekday, pickupInWeek, routeDayAt, type PickupResult } from './refuse';
+import { clipQuote } from './text';
 import { diffDays, mondayOf, WEEKDAYS, ymdInZone } from './time';
 import type {
   FacilitiesFile,
@@ -134,7 +135,7 @@ export async function cityNoticesTool(dp: DataProvider, input: { date?: string }
     ok: Boolean(notices),
     error: notices ? undefined : 'The city notices could not be loaded.',
     data: { date: input.date ?? null, notices: list, checkedAt: notices?.checkedAt ?? null },
-    sources: list.map((n) => ({ kind: 'notice', title: n.title, url: n.url, checkedAt: notices?.checkedAt, quote: n.text.slice(0, 280) })),
+    sources: list.map((n) => ({ kind: 'notice', title: n.title, url: n.url, checkedAt: notices?.checkedAt, quote: clipQuote(n.text, 280) })),
     warnings: noticeFreshnessWarning(dp, notices),
   };
 }

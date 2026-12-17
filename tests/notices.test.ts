@@ -122,3 +122,14 @@ describe('calendar closure events', () => {
     expect(dates).toEqual(['2027-11-25', '2027-11-26']);
   });
 });
+
+describe('quotes', () => {
+  it('cuts a long quote at a sentence end, never mid word', async () => {
+    const { clipQuote } = await import('../src/core/text');
+    const t =
+      'City buildings will be closed on Thursday, Dec. 17 for an in-service day. City buildings include City Hall, DPW, Library, 41A District Court, Community Center, Senior Center, Nature Center and Butterfly Conservatory. Community Center and Senior Center will open at 5 p.m. for evening activities. Refuse collection will not be delayed.';
+    expect(clipQuote(t)).toBe(t);
+    expect(clipQuote(t, 300)).toBe(t.slice(0, t.indexOf(' Refuse')));
+    expect(clipQuote('one two three four five six seven', 12)).toBe('one two…');
+  });
+});

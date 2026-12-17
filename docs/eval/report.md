@@ -1,6 +1,6 @@
 # Evaluation report
 
-Run 2026-12-17 14:09 UTC with `npm run eval`. Expected answers were written by hand from the city's documents before the code ran, and are not edited to match it.
+Run 2026-12-17 14:13 UTC with `npm run eval`. Expected answers were written by hand from the city's documents before the code ran, and are not edited to match it.
 
 | Part | Passed |
 | --- | --- |
@@ -10,6 +10,17 @@ Run 2026-12-17 14:09 UTC with `npm run eval`. Expected answers were written by h
 | Facility status on the days around the 17 December closure | 17 / 17 |
 | Deck distance for one sample parcel in each residential district (live parcel layer and zoning map) | 7 / 7 |
 | Data check: sampled parcels whose parcel-record zoning matches the city's zoning map (live) | 119 / 120 |
+
+## Blind question sets
+
+Two sets of resident questions, in English and Arabic, were written by separate agents that never saw the parser, with the intents and dates a correct reading must find. The first run on each set is the honest measure. After each first run the misses were fixed with general rules (a word list, a date form), never by matching a test question, and the sets were rerun, so the later numbers show only that nothing regressed.
+
+| Set | First run, before any fix | Now |
+| --- | --- | --- |
+| Set 1, 80 questions (eval/understanding-blind.json) | 65/80 (English 44/55, Arabic 21/25) | 80/80 (English 55/55, Arabic 25/25) |
+| Set 2, 60 questions (eval/understanding-blind-2.json) | 51/60 (English 36/40, Arabic 15/20) | 60/60 (English 40/40, Arabic 20/20) |
+
+Each run is saved in docs/eval/blind-*.json with every miss.
 
 ## The questions askSterling missed on 16 December 2026, replayed at 7:07 PM that evening
 

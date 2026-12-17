@@ -24,6 +24,7 @@ import { mondayOf } from '../src/core/time';
 import type { RefuseFile } from '../src/core/types';
 import { parseQuestion } from '../src/nlu/parse';
 import { ROOT } from '../src/refresh/http';
+import { scoreBlind } from './blind';
 
 const DATA = join(ROOT, 'web', 'public', 'data');
 const OUT = join(ROOT, 'docs', 'eval');
@@ -127,6 +128,36 @@ function table(rows: Record<string, unknown>[], cols: string[]): string {
   return [`| ${cols.join(' | ')} |`, `| ${cols.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${cols.map((c) => esc(c === 'ok' ? (r[c] ? 'pass' : '**fail**') : r[c])).join(' | ')} |`)].join('\n');
 }
 
+/**
+ * The two blind sets were written by fresh agents that never saw the parser. The first run on each is the
+ * honest measure; the parser was then improved with general rules and rerun, so later runs are not blind.
+ */
+function blindSection(): string[] {
+  const saved = (tag: string) => {
+    const d = read<{ passed: number; total: number; rows: { lang: string; ok: boolean }[] }>(join(OUT, `blind-${tag}.json`));
+    const by = (l: string) => `${d.rows.filter((r) => r.lang === l && r.ok).length}/${d.rows.filter((r) => r.lang === l).length}`;
+    return `${d.passed}/${d.total} (English ${by('en')}, Arabic ${by('ar')})`;
+  };
+  const now = (file: string) => {
+    const rows = scoreBlind(join(ROOT, 'eval', file));
+    const by = (l: string) => `${rows.filter((r) => r.lang === l && r.ok).length}/${rows.filter((r) => r.lang === l).length}`;
+    return `${rows.filter((r) => r.ok).length}/${rows.length} (English ${by('en')}, Arabic ${by('ar')})`;
+  };
+  return [
+    '## Blind question sets',
+    '',
+    'Two sets of resident questions, in English and Arabic, were written by separate agents that never saw the parser, with the intents and dates a correct reading must find. The first run on each set is the honest measure. After each first run the misses were fixed with general rules (a word list, a date form), never by matching a test question, and the sets were rerun, so the later numbers show only that nothing regressed.',
+    '',
+    '| Set | First run, before any fix | Now |',
+    '| --- | --- | --- |',
+    `| Set 1, 80 questions (eval/understanding-blind.json) | ${saved('v1')} | ${now('understanding-blind.json')} |`,
+    `| Set 2, 60 questions (eval/understanding-blind-2.json) | ${saved('set2-first')} | ${now('understanding-blind-2.json')} |`,
+    '',
+    'Each run is saved in docs/eval/blind-*.json with every miss.',
+    '',
+  ];
+}
+
 async function main() {
   const parts: PartResult[] = [];
   const extra = await import('./live-parts').catch(() => null);
@@ -149,6 +180,7 @@ async function main() {
     ...parts.map((p) => `| ${p.title} | ${p.passed} / ${p.total} |`),
     '',
   ];
+  md.push(...blindSection());
   for (const p of parts) {
     md.push(`## ${p.title}`, '', `${p.passed} of ${p.total} passed.`, '');
     for (const n of p.notes) md.push(n, '');
