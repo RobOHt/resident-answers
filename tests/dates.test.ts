@@ -108,3 +108,13 @@ describe('forms found by the second blind set', () => {
     expect(findDates('hours mon-fri', TODAY)).toHaveLength(0);
   });
 });
+
+describe('weekends', () => {
+  it('reads this weekend and next weekend as both days', () => {
+    // TODAY is Wednesday 16 December 2026.
+    expect(findDates('Is the library open this weekend?', TODAY).map((d) => d.date)).toEqual(['2026-12-19', '2026-12-20']);
+    expect(findDates('open next weekend?', TODAY).map((d) => d.date)).toEqual(['2026-12-26', '2026-12-27']);
+    expect(findDates('هل المكتبة مفتوحة نهاية الأسبوع؟', TODAY).map((d) => d.date)).toEqual(['2026-12-19', '2026-12-20']);
+    expect(findDates('is it open this weekend', '2026-12-20').map((d) => d.date)).toEqual(['2026-12-20']);
+  });
+});

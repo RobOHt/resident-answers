@@ -192,9 +192,7 @@ function facilitySection(s: FacilityStatus, lang: Lang, timeZone: string): Answe
       }
     }
   }
-  for (const sentence of s.noticeSentences) {
-    out.quotes.push({ text: sentence, source: s.notices[0]?.title ?? 'City notice' });
-  }
+  for (const q of s.noticeQuotes) out.quotes.push({ text: q.text, source: q.notice });
   out.sources = dedupeSources(s.sources);
   return out;
 }
@@ -308,8 +306,9 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
   for (const intent of parsed.intents) {
     if (intent === 'facility_status') {
       const ids = parsed.facilities.length ? parsed.facilities : ['city-hall'];
-      const date = firstDate?.date ?? day;
-      for (const id of ids) {
+      // Every date asked about ("Thursday and Friday", "this weekend"), up to three.
+      const dates = parsed.dates.length ? [...new Set(parsed.dates.map((d) => d.date))].slice(0, 3) : [day];
+      for (const id of ids) for (const date of dates) {
         const r = await traced(trace, 'facility_status', { facility: id, date }, () => facilityStatusTool(dp, { facility: id, date }), (x) => `${x.data!.facility.name}: ${x.data!.status} on ${date}`);
         if (!r.ok || !r.data) {
           sections.push(errorSection(intent, lang, r));

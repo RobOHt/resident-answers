@@ -5,6 +5,7 @@
  */
 import {
   addDays,
+  compareYmd,
   diffDays,
   HolidayId,
   holidayDate,
@@ -13,6 +14,7 @@ import {
   nextWeekday,
   partsOf,
   upcomingHoliday,
+  weekdayIndex,
   ymd,
 } from '../core/time';
 
@@ -221,6 +223,23 @@ export function findDates(rawText: string, today: string, opts: FindDatesOptions
     if (!isYmd(date)) continue;
     const start = m.index! + m[0].indexOf(m[1]);
     add({ date, text: m[0].trim(), index: start, kind: 'absolute' }, m.index!, m.index! + m[0].length);
+  }
+
+  // "this weekend" is the coming Saturday and Sunday (today and tomorrow on a Saturday, just today on a
+  // Sunday); "next weekend" is the one after. Both days are reported, from the same words.
+  const weekend = (next: boolean, text: string, start: number, end: number) => {
+    const wd = weekdayIndex(today);
+    let sat = wd === 0 ? addDays(today, -1) : nextWeekday(today, 6);
+    if (next) sat = addDays(sat, 7);
+    const days = [sat, addDays(sat, 1)].filter((d) => compareYmd(d, today) >= 0);
+    if (found.some((f) => overlaps(f, { start, end }))) return;
+    for (const d of days) found.push({ date: d, text, index: start, kind: 'weekday', start, end });
+  };
+  for (const m of text.matchAll(/\b(?:(this|next|coming|the)\s+)?week-?end\b/gi)) {
+    weekend(m[1]?.toLowerCase() === 'next', m[0], m.index!, m.index! + m[0].length);
+  }
+  for (const m of text.matchAll(/(?:عطلة\s+)?نهاية\s+(?:هذا\s+)?(?:الأسبوع|الاسبوع)(?:\s+(القادم|المقبل|الجاي))?|(?:ال)?ويك\s?[اإ]ند(?:\s+(القادم|المقبل|الجاي))?|(?:ال)?ويكند(?:\s+(القادم|المقبل|الجاي))?/gu)) {
+    weekend(Boolean(m[1] || m[2] || m[3]), m[0], m.index!, m.index! + m[0].length);
   }
 
   // Relative words.

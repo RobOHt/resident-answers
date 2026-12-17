@@ -169,6 +169,8 @@ export interface FacilityStatus {
   closesAt?: string;
   /** Notice sentences that decided the status, verbatim. */
   noticeSentences: string[];
+  /** The same sentences with the notice each came from. Near copies (the pop-up and the calendar often say the same thing) appear once. */
+  noticeQuotes: { text: string; notice: string; url: string }[];
   notices: Pick<Notice, 'id' | 'title' | 'url' | 'source' | 'displayFrom' | 'displayUntil' | 'lastModified'>[];
   holiday?: HolidayClosure;
   /** For closed-season: the seasons the city publishes hours for. */
@@ -177,6 +179,24 @@ export interface FacilityStatus {
   nextOpen?: { date: string; open: string };
   noticesCheckedAt: string | null;
   sources: Source[];
+}
+
+const STOP = new Set(['a', 'an', 'the', 'for', 'on', 'will', 'be', 'is', 'are', 'and', 'of', 'to', 'at', 'staff']);
+const wordSet = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w)));
+
+/** Sentences in order, without exact or near copies ("for a staff in-service day" and "for an in-service day"). */
+export function distinctSentences(sentences: string[]): string[] {
+  const out: string[] = [];
+  for (const s of sentences) {
+    const w = wordSet(s);
+    const near = out.some((o) => {
+      const v = wordSet(o);
+      const shared = [...w].filter((x) => v.has(x)).length;
+      return shared / Math.max(1, Math.max(w.size, v.size)) >= 0.85;
+    });
+    if (!near) out.push(s);
+  }
+  return out;
 }
 
 function effectsFor(notices: Notice[], facilityId: string, date: string): { effect: NoticeEffect; notice: Notice }[] {
@@ -235,7 +255,11 @@ export function facilityStatus(
     date,
     status: 'unknown',
     regularHours: regular,
-    noticeSentences: [...new Set(hits.map((h) => h.effect.sentence))],
+    noticeSentences: distinctSentences(hits.map((h) => h.effect.sentence)),
+    noticeQuotes: distinctSentences(hits.map((h) => h.effect.sentence)).map((text) => {
+      const n = hits.find((h) => h.effect.sentence === text)!.notice;
+      return { text, notice: n.title, url: n.url };
+    }),
     notices: [...new Map(hits.map((h) => [h.notice.id, h.notice])).values()].map((n) => ({
       id: n.id,
       title: n.title,
