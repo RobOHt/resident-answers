@@ -428,7 +428,17 @@ export async function answerQuestion(dp: DataProvider, question: string, opts: A
           );
         }
       } else {
-        const p = d.pickup;
+        // A week whose pickup day has already passed gets the next pickup as well.
+        const p = d.next ?? d.pickup;
+        if (d.next) {
+          s.details.push(
+            tr(
+              lang,
+              `${week?.which === 'this' ? 'This' : 'That'} week's pickup was on **${formatShortDate(d.pickup.date)}**, which has passed.`,
+              `كان الجمع ${week?.which === 'this' ? 'هذا الأسبوع' : 'في ذلك الأسبوع'} يوم **${formatShortDate(d.pickup.date, 'ar')}**، وقد مضى.`,
+            ),
+          );
+        }
         if (p.delay) {
           s.tone = 'warn';
           s.details.push(

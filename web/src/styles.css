@@ -258,6 +258,24 @@ input.needs {
   margin: 6px 0;
 }
 
+.group {
+  margin: 8px 0;
+}
+.group summary {
+  cursor: pointer;
+  color: var(--ink, inherit);
+}
+.group summary .count {
+  color: var(--faint);
+}
+.group ul {
+  margin: 6px 0 2px;
+  padding-inline-start: 22px;
+}
+.group li {
+  margin: 4px 0;
+}
+
 .bullet {
   margin: 4px 0;
   padding-inline-start: 18px;

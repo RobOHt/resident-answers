@@ -167,6 +167,8 @@ export interface TrashToolData {
   /** "snapshot" when the copied districts answered, "live" when the city's server did. */
   via: 'snapshot' | 'live';
   pickup: PickupResult | null;
+  /** When the week asked about has already had its pickup, the next one after today. */
+  next?: PickupResult;
   holiday?: { date: string; name: string; listed: boolean; delay?: RefuseDelay; pickup: PickupResult | null };
   upcomingDelays: RefuseDelay[];
   rules: string[];
@@ -267,6 +269,7 @@ export async function trashPickupTool(
   const day = today(dp);
   const from = input.date ?? day;
   const pickup = input.date ? pickupInWeek(routeWeekday, mondayOf(input.date), delays) : nextPickup(routeWeekday, from, delays);
+  const next = diffDays(day, pickup.date) < 0 ? nextPickup(routeWeekday, day, delays) : undefined;
   let holiday: TrashToolData['holiday'];
   if (input.holiday && refuse) {
     const h = holidayEffect(routeWeekday, input.holiday.date, refuse);
@@ -283,6 +286,7 @@ export async function trashPickupTool(
       routeDay: WEEKDAYS[routeWeekday],
       via,
       pickup,
+      next,
       holiday,
       upcomingDelays,
       rules: refuse?.rules.map((r) => r.text) ?? [],

@@ -26,17 +26,48 @@ function SourceItem({ src, lang, timeZone }: { src: Source; lang: Lang; timeZone
   );
 }
 
+type Block = { kind: 'text'; text: string } | { kind: 'group'; title: string; items: string[] };
+
+/** A line ending in ":" followed by bullet lines becomes a group that starts folded, so long rules stay out of the way. */
+function blocks(details: string[]): Block[] {
+  const out: Block[] = [];
+  for (let i = 0; i < details.length; i++) {
+    const d = details[i];
+    if (d.trimEnd().endsWith(':') && details[i + 1]?.startsWith('•')) {
+      const items: string[] = [];
+      while (details[i + 1]?.startsWith('•')) items.push(details[++i].replace(/^•\s*/, ''));
+      out.push({ kind: 'group', title: d.trimEnd().replace(/:$/, ''), items });
+    } else out.push({ kind: 'text', text: d.replace(/^•\s*/, '') });
+  }
+  return out;
+}
+
 function Section({ sec, lang, timeZone }: { sec: AnswerSection; lang: Lang; timeZone: string }) {
   return (
     <article className={`card tone-${sec.tone}`}>
       <p className="headline" dir="auto">
         <Rich text={sec.headline} />
       </p>
-      {sec.details.map((d, i) => (
-        <p key={i} className={d.startsWith('•') ? 'bullet' : 'detail'} dir="auto">
-          <Rich text={d.replace(/^•\s*/, '')} />
-        </p>
-      ))}
+      {blocks(sec.details).map((b, i) =>
+        b.kind === 'text' ? (
+          <p key={i} className="detail" dir="auto">
+            <Rich text={b.text} />
+          </p>
+        ) : (
+          <details key={i} className="group">
+            <summary dir="auto">
+              {b.title} <span className="count">({b.items.length})</span>
+            </summary>
+            <ul>
+              {b.items.map((t, j) => (
+                <li key={j} dir="auto">
+                  <Rich text={t} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        ),
+      )}
       {sec.quotes.map((q, i) => (
         <blockquote key={i} lang="en" dir="ltr">
           <span className="qsrc">

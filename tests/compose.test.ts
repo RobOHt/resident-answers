@@ -147,6 +147,13 @@ describe('answers for the questions askSterling missed on 16 December 2026', () 
     expect(s.links.some((l) => l.url === STERLING_HEIGHTS.endpoints.trashLookupApp)).toBe(true);
   });
 
+  it("gives the next pickup when this week's has already passed", async () => {
+    const a = await answerQuestion(provider('2026-12-17T09:00:00-05:00'), 'When is trash pickup at 40555 Utica Road this week?');
+    const text = a.sections[0].details.join(' ');
+    expect(text).toContain("This week's pickup was on **Wednesday, December 16**, which has passed.");
+    expect(text).toContain('Next pickup: **Wednesday, December 23**.');
+  });
+
   it('asks for an address when the question needs one', async () => {
     const a = await answerQuestion(provider(WEDNESDAY_EVENING), 'What day is my trash picked up?');
     expect(a.needsAddress).toBe(true);

@@ -14,7 +14,7 @@ const STRINGS = {
   askLabel: { en: 'Ask a question', ar: 'اطرح سؤالًا' },
   askPlaceholder: { en: 'Is City Hall open tomorrow?', ar: 'هل مبنى البلدية مفتوح غدًا؟' },
   addressLabel: { en: 'Your address (optional)', ar: 'عنوانك (اختياري)' },
-  addressPlaceholder: { en: '43260 Fortner Drive', ar: '43260 Fortner Drive' },
+  addressPlaceholder: { en: '40555 Utica Road', ar: '40555 Utica Road' },
   ask: { en: 'Ask', ar: 'اسأل' },
   asking: { en: 'Checking…', ar: 'جارٍ التحقق…' },
   examples: { en: 'Try one', ar: 'جرّب سؤالًا' },
