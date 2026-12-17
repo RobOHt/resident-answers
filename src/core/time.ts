@@ -116,8 +116,12 @@ export function formatClock(hhmm: string, lang: 'en' | 'ar' = 'en'): string {
 }
 
 /** Format an ISO timestamp as a local "Dec 16, 7:02 PM" style string in the city's zone. */
+/** "Dec 17, 9:09 AM". A date with no time (hand-collected pages carry only the day) shows as "Dec 16". */
 export function formatCheckedAt(iso: string, timeZone: string, lang: 'en' | 'ar' = 'en'): string {
   const locale = lang === 'ar' ? 'ar-u-nu-latn' : 'en-US';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(`${iso}T12:00:00Z`));
+  }
   return new Intl.DateTimeFormat(locale, {
     timeZone,
     month: 'short',

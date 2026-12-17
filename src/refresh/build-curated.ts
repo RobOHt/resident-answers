@@ -88,7 +88,7 @@ function buildFacilities(): FacilitiesFile {
       address: rf.address,
       phone: rf.phone,
       hours: pickHours(rf),
-      source: rf.source ? { kind: 'page', title: `${lex.name} hours on sterlingheights.gov`, url: rf.source.url, quote: clipQuote(rf.source.quote), checkedAt: `${r.retrieved}T12:00:00Z` } : undefined,
+      source: rf.source ? { kind: 'page', title: `${lex.name} hours on sterlingheights.gov`, url: rf.source.url, quote: clipQuote(rf.source.quote), checkedAt: r.retrieved } : undefined,
     });
   }
   const holidayClosures: HolidayClosure[] = r.holiday_closures
@@ -96,7 +96,7 @@ function buildFacilities(): FacilitiesFile {
       date: h.date,
       name: h.name,
       facilities: h.facilities.filter((id) => known.has(id)),
-      source: { kind: 'schedule' as const, title: h.name, url: h.source.url, quote: clipQuote(h.source.quote), checkedAt: `${r.retrieved}T12:00:00Z` },
+      source: { kind: 'schedule' as const, title: h.name, url: h.source.url, quote: clipQuote(h.source.quote), checkedAt: r.retrieved },
     }))
     .filter((h) => h.facilities.length > 0);
   return { city: 'sterling-heights', retrieved: r.retrieved, facilities, holidayClosures };
@@ -177,7 +177,8 @@ function buildOrdinance(): OrdinanceFile {
     districts: Record<string, ResearchDistrict>;
     projections: { section: string; url: string; text_verbatim: string };
   };
-  const checkedAt = `${r.retrieved}T12:00:00Z`;
+  // The research gives the day each page was read, not the time, so only the day is kept.
+  const checkedAt: string = r.retrieved;
   const districts: OrdinanceFile['districts'] = {};
   for (const [code, d] of Object.entries(r.districts)) {
     const num = (v: number | null) => (typeof v === 'number' ? v : undefined);
@@ -268,7 +269,8 @@ function buildPermits(): PermitsFile {
     retrieved: string;
     permits: Record<string, { required: string; sources?: { url: string; quote?: string }[] }>;
   };
-  const checkedAt = `${r.retrieved}T12:00:00Z`;
+  // The research gives the day each page was read, not the time, so only the day is kept.
+  const checkedAt: string = r.retrieved;
   const rules: PermitRule[] = [];
   for (const [project, text] of Object.entries(PERMIT_TEXT)) {
     const p = r.permits[project];
