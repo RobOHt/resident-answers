@@ -1,0 +1,185 @@
+{
+  "city": "sterling-heights",
+  "checkedAt": "2026-12-16",
+  "url": "https://www.sterlingheights.gov/1998/Homeowner-Permit-Packets",
+  "rules": [
+    {
+      "project": "deck",
+      "required": "yes",
+      "summary": "The city reviews it against the zoning rules too. Its fee table lists a $56 application fee plus $78 for a deck, and inspections of the post holes and ledger board, the open framing, and the finished deck.",
+      "summaryAr": "تراجع البلدية الطلب وفق قواعد التنظيم أيضًا. تبلغ رسوم الطلب 56 دولارًا إضافة إلى 78 دولارًا للسطح الخشبي، مع فحوصات للحفر والعارضة، ثم الهيكل المكشوف، ثم السطح بعد الانتهاء.",
+      "conditions": "No exemption for small or low decks appears in the city’s deck packet, deck guide or Building pages.",
+      "documents": [
+        {
+          "title": "Deck Permit Packet",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11116/Deck-Packet"
+        },
+        {
+          "title": "Deck Construction Guide",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/10459/Deck-Brochure"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "document",
+          "title": "Deck permit rules (city document)",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11116/Deck-Packet",
+          "quote": "Deck Permit Packet / General Rules: See Deck Guide for additional rules / Documents Required: Building Permit Application: Complete the application sections o Skip the contractor information if you are applying as a the homeowner / Plans: Use the provided template or use a…",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "kind": "document",
+          "title": "Deck fees and inspections",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11116/Deck-Packet",
+          "quote": "APPLICATION FEE (NON REFUNDABLE) $56.00; Deck/Porch $78.00; Misc. plan review $76.00; Re-Inspection Fee $75.00",
+          "checkedAt": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "project": "fence",
+      "required": "yes",
+      "summary": "Every fence needs a city fence permit. The 2026 fee is $46 for wood, metal, wire or PVC and $134 for masonry, and the application needs a plot plan showing the fence lengths and distances to the lot lines.",
+      "summaryAr": "يحتاج كل سياج إلى تصريح من البلدية. الرسوم لعام 2026 هي 46 دولارًا للخشب أو المعدن أو الأسلاك أو PVC، و134 دولارًا للبناء الحجري، ويجب إرفاق مخطط يبين أطوال السياج وبعده عن حدود العقار.",
+      "documents": [
+        {
+          "title": "Fence Packet",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11117/Fence-Packet"
+        },
+        {
+          "title": "Fence Permit Application",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/29/Fence-Permit-Application-"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "document",
+          "title": "Fence permit rules (city document)",
+          "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-67620#JD_19-3",
+          "quote": "It shall be unlawful for any person, firm or corporation to construct or cause to be constructed any fence or privacy screen upon any property within the limits of the City of Sterling Heights without first having obtained a permit therefor in the manner hereinafter provided.",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "kind": "document",
+          "title": "Fence fees and inspections",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11117/Fence-Packet",
+          "quote": "A fully completed fence permit application, including the proposed fence material and height. The submitted plan or image shall label all proposed fence lengths and distances to lot lines.",
+          "checkedAt": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "project": "shed",
+      "required": "conditional",
+      "summary": "A shed of 50 square feet or smaller needs no permit, although the location rules still apply. A larger shed needs a building permit and a concrete pad with a rat wall, and one over 200 square feet also needs construction drawings.",
+      "summaryAr": "المخزن الخارجي بمساحة 50 قدمًا مربعًا أو أقل لا يحتاج إلى تصريح، مع بقاء قواعد الموقع سارية. المخزن الأكبر يحتاج إلى تصريح بناء وقاعدة خرسانية، وما يزيد على 200 قدم مربع يحتاج أيضًا إلى رسومات إنشائية.",
+      "documents": [
+        {
+          "title": "Shed Packet",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11119/Shed-Packet"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "document",
+          "title": "Shed permit rules (city document)",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11119/Shed-Packet",
+          "quote": "If shed is 50 square feet ( 7 x7 or 8 x 6 ) or smaller / No permit is required. ... If shed is large than 50 square feet / Requires a Building Permit / It requires a concrete pad and rat wall.",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "kind": "document",
+          "title": "Shed fees and inspections",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11119/Shed-Packet",
+          "quote": "If the proposed shed is less than 50 square feet, no permit is required, but must meet the requirements for the location of the shed. ... Permits for Sheds 51-200 Square Feet ... Permit(s) for Sheds/ Garage > 200 Square Feet ...",
+          "checkedAt": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "project": "pool",
+      "required": "conditional",
+      "summary": "Pools and hot tubs with walls over 24 inches need a building permit, plus an electrical permit for wiring and a mechanical permit for a heater. The fee is $78 above ground or $160 in ground, plus the $56 application fee.",
+      "summaryAr": "المسابح وأحواض المياه الساخنة التي يزيد ارتفاع جدرانها على 24 بوصة تحتاج إلى تصريح بناء، إضافة إلى تصريح كهرباء للتمديدات وتصريح ميكانيكي للسخان. الرسوم 78 دولارًا للمسبح فوق الأرض أو 160 دولارًا للمسبح الأرضي، إضافة إلى رسوم الطلب البالغة 56 دولارًا.",
+      "conditions": "The city’s guide does not say outright that shallower pools are exempt.",
+      "documents": [
+        {
+          "title": "Pool Packet",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11118/Pool-Packet"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "document",
+          "title": "Pool permit rules (city document)",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11118/Pool-Packet",
+          "quote": "Permit(s) for Pools/Hot Tubs with Side Walls > 24\" ... In most cases, an electrical permit is not required for a storable pool provided the pool pump motor is plugged into an existing GFCI receptacle. ... Mechanical Permit Application: Required if installing pool heater. ...",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "kind": "document",
+          "title": "Pool fees and inspections",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11116/Deck-Packet",
+          "quote": "Swimming pool (Above Ground) $78.00; Swimming pool (Below Ground) $160.00; Swimming pool (Storable) $78.00",
+          "checkedAt": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "project": "driveway",
+      "required": "yes",
+      "summary": "Installing or changing a driveway, approach or public sidewalk needs a permit, and all concrete work gets a plan review. Paving may cover at most 45% of the front yard.",
+      "summaryAr": "إنشاء ممر السيارات أو تعديله أو مدخله أو الرصيف العام يحتاج إلى تصريح، وتخضع جميع أعمال الخرسانة لمراجعة المخطط. ولا يجوز أن تغطي الأرضيات المرصوفة أكثر من 45% من الفناء الأمامي.",
+      "documents": [
+        {
+          "title": "Concrete Packet",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11115/Concrete-Packet"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "document",
+          "title": "Driveway permit rules (city document)",
+          "url": "https://codelibrary.amlegal.com/codes/sterlingheights/latest/sterlinghts_mi/0-0-0-70823#JD_48-63",
+          "quote": "(A) It shall be unlawful for any person to install, construct or improve any curb, approach, public sidewalk or driveway within the city without first having obtained a permit, except contractors working under the terms of a contract with the city.",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "kind": "document",
+          "title": "Driveway fees and inspections",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11115/Concrete-Packet",
+          "quote": "All proposed concrete work requires plan review ... For residential properties, the pavement cannot be more than 45% of their FRONT yard, unless they qualify for an exemption. ... Inspection for Concrete Permits: ...",
+          "checkedAt": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "project": "roof",
+      "required": "yes",
+      "summary": "A permit is needed for a full tear-off or for adding a second layer, and no more than two layers of roofing are allowed.",
+      "summaryAr": "يلزم تصريح لإزالة السقف القديم بالكامل أو لإضافة طبقة ثانية، ولا يُسمح بأكثر من طبقتين من مواد السقف.",
+      "documents": [
+        {
+          "title": "Building Division page",
+          "url": "https://www.sterlingheights.gov/150/Building"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "document",
+          "title": "Roof permit rules (city document)",
+          "url": "https://www.sterlingheights.gov/150/Building",
+          "quote": "Is a permit required to re-roof my home? Yes, a permit is required to re-roof your house whether it is a complete tear off and re-roof or just adding a second layer of roofing to an existing roof. It is important to note that only 2 layers of roofing may be applied.",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "kind": "document",
+          "title": "Roof fees and inspections",
+          "url": "https://www.sterlingheights.gov/DocumentCenter/View/11116/Deck-Packet",
+          "quote": "Roof or Re-roof $78.00",
+          "checkedAt": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
