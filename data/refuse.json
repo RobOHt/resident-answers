@@ -1,0 +1,80 @@
+{
+  "city": "sterling-heights",
+  "checkedAt": "2026-12-24T14:57:03.710Z",
+  "url": "https://www.sterlingheights.gov/226/Refuse-Collection",
+  "ok": true,
+  "delays": [
+    {
+      "holiday": "Thanksgiving Day",
+      "date": "2026-11-26",
+      "ruleVerbatim": "one day delay Thursday & Friday only",
+      "affectedWeekdays": [
+        4,
+        5
+      ],
+      "shiftDays": 1
+    },
+    {
+      "holiday": "Christmas Day",
+      "date": "2026-12-25",
+      "ruleVerbatim": "one day delay Friday only",
+      "affectedWeekdays": [
+        5
+      ],
+      "shiftDays": 1
+    },
+    {
+      "holiday": "New Year's Day",
+      "date": "2027-01-01",
+      "ruleVerbatim": "one day delay Friday only",
+      "affectedWeekdays": [
+        5
+      ],
+      "shiftDays": 1
+    },
+    {
+      "holiday": "Memorial Day",
+      "date": "2027-05-31",
+      "ruleVerbatim": "one day delay all week",
+      "affectedWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shiftDays": 1
+    },
+    {
+      "holiday": "Labor Day",
+      "date": "2027-09-06",
+      "ruleVerbatim": "one day delay all week",
+      "affectedWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shiftDays": 1
+    }
+  ],
+  "rules": [
+    {
+      "text": "Residents are reminded that no refuse or yard waste should be placed at curbside earlier than 1 p.m. the day before collection.",
+      "url": "https://www.sterlingheights.gov/226/Refuse-Collection"
+    },
+    {
+      "text": "All refuse must be out by 7 a.m. on your scheduled collection day.",
+      "url": "https://www.sterlingheights.gov/226/Refuse-Collection"
+    },
+    {
+      "text": "Make sure the refuse and recycling cart lids are closed to avoid littering and rodent access.",
+      "url": "https://www.sterlingheights.gov/226/Refuse-Collection"
+    },
+    {
+      "text": "Place carts at the curb with the lid opening facing toward the street.",
+      "url": "https://www.sterlingheights.gov/226/Refuse-Collection"
+    }
+  ]
+}

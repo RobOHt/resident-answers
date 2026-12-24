@@ -1,0 +1,163 @@
+{
+  "city": "sterling-heights",
+  "checkedAt": "2026-12-17T00:07:00.000Z",
+  "replayNote": "Captured from the city API at 7:07 PM EST on 16 December 2026, five minutes after askSterling answered that City Hall would be open on 17 December.",
+  "feeds": [
+    {
+      "name": "Homepage pop-up notice",
+      "url": "https://www.sterlingheights.gov/api/v1/SplashModal/Get?targetId=1&targetType=1&requestMode=0",
+      "ok": true,
+      "checkedAt": "2026-12-17T00:07:00.000Z",
+      "items": 1
+    },
+    {
+      "name": "Alert Center",
+      "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=63&CID=All-0",
+      "ok": true,
+      "checkedAt": "2026-12-17T00:07:00.000Z",
+      "items": 0
+    },
+    {
+      "name": "News Flash",
+      "url": "https://www.sterlingheights.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
+      "ok": true,
+      "checkedAt": "2026-12-17T00:07:00.000Z",
+      "items": 0
+    }
+  ],
+  "notices": [
+    {
+      "id": "splash-1-20261208121036",
+      "source": "splash",
+      "title": "Building Closures",
+      "text": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day.\nCity facilities include City Hall, DPW, Library, Community Center, Senior Center, Nature Center, Conservatory and Athletic Hub.\nThe Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m. Normal operations for all other city buildings will resume on Friday, Dec. 18.",
+      "url": "https://www.sterlingheights.gov/",
+      "displayFrom": "2026-12-16T08:00",
+      "displayUntil": "2026-12-17T20:00",
+      "lastModified": "2026-12-08T12:10:36",
+      "dates": [
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "effects": [
+        {
+          "facility": "city-hall",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "dpw",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "library",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2026-12-17",
+          "kind": "closed",
+          "sentence": "City buildings will be closed on Thursday, Dec. 17 for a staff in-service day."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2026-12-17",
+          "kind": "opens_at",
+          "time": "17:00",
+          "sentence": "The Community Center, Senior Center and Athletic Hub will open for evening activities at 5 p.m."
+        },
+        {
+          "facility": "city-hall",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "dpw",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "library",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "community-center",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "senior-center",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "nature-center",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "conservatory",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        },
+        {
+          "facility": "athletic-hub",
+          "date": "2026-12-18",
+          "kind": "normal",
+          "sentence": "Normal operations for all other city buildings will resume on Friday, Dec. 18."
+        }
+      ]
+    }
+  ]
+}
